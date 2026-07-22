@@ -1,6 +1,6 @@
 # T-GUIDE
 
-**A web platform for TnpB guide RNA (ωRNA) design, off-target analysis, and validation-primer design across 36 genomes.**
+**A web server for guide RNA design and specificity analysis in TnpB-based genome editing.**
 
 🌐 **Live server:** https://tguide.abrl.in/
 
