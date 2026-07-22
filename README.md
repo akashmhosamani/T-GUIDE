@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21487017.svg)](https://doi.org/10.5281/zenodo.21487017)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**A web platform for TnpB guide RNA (ωRNA) design, off-target analysis, and validation-primer design across 36 genomes.**
+**A web server for guide RNA design and specificity analysis in TnpB-based genome editing.**
 
 🌐 **Live server:** https://tguide.abrl.in/
 
