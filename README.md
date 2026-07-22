@@ -1,5 +1,8 @@
 # T-GUIDE
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21487017.svg)](https://doi.org/10.5281/zenodo.21487017)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **A web platform for TnpB guide RNA (ωRNA) design, off-target analysis, and validation-primer design across 36 genomes.**
 
 🌐 **Live server:** https://tguide.abrl.in/
@@ -105,9 +108,14 @@ and **Primer3** (Untergasser *et al.*, *NAR* 2012).
 
 ## Citing T-GUIDE
 
-A citation will be added here upon publication. In the meantime, please cite the
-repository (see [CITATION.cff](CITATION.cff)) and the archived release DOI
-(added after the first Zenodo release).
+If you use T-GUIDE, please cite the archived release:
+
+> Hosamani, A. M., Molla, K. A., Sarika, Iquebal, M. A., & Angadi, U. B. (2026).
+> *T-GUIDE: a web platform for TnpB guide RNA design, off-target analysis, and
+> primer design.* Zenodo. https://doi.org/10.5281/zenodo.21487017
+
+A journal citation will be added upon publication. Please also cite the TEEP model
+(Nature Methods 2024) — see *Third-party model & citation* above.
 
 ---
 
