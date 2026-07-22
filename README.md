@@ -24,7 +24,7 @@ gene name, an NCBI accession, or a pasted sequence, T-GUIDE:
 
 ## Key features
 
-- **36 genomes** spanning animals, plants, fungi, and bacteria.
+- **33 genomes** spanning vertebrates, invertebrates, plants, fungi, oomycetes, and bacteria.
 - **51 TnpB orthologs** covering 18 unique TAM specificities.
 - Three input modes: **gene symbol**, **NCBI accession**, or **pasted sequence** (FASTA/plain).
 - Genome-wide **off-target** search and per-guide **primer** design in one place.
@@ -97,8 +97,8 @@ original source at install time (`scripts/download_teep_model.sh`).
 
 If you use T-GUIDE, please cite TEEP:
 
-> Sun, W. *et al.* Effective genome editing with an enhanced ISDra2 TnpB system
-> and deep learning-predicted ωRNAs. *Nature Methods* (2024).
+> Marquart, K.F. *et al.* Effective genome editing with an enhanced ISDra2 TnpB
+> system and deep learning-predicted ωRNAs. *Nature Methods* 21, 2084–2093 (2024).
 > https://doi.org/10.1038/s41592-024-02418-z
 
 T-GUIDE also relies on **Cas-OFFinder** (Bae *et al.*, *Bioinformatics* 2014)

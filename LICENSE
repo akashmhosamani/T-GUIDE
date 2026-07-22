@@ -34,8 +34,8 @@ this repository and is NOT covered by the MIT license above. Users must obtain
 it directly from the original authors (see docs/INSTALL.md) and comply with the
 TEEP license terms. If you use T-GUIDE, you must also cite the TEEP publication:
 
-  Sun et al. "Effective genome editing with an enhanced ISDra2 TnpB system and
-  deep learning-predicted omega-RNAs." Nature Methods (2024).
+  Marquart et al. "Effective genome editing with an enhanced ISDra2 TnpB system
+  and deep learning-predicted omega-RNAs." Nature Methods 21, 2084-2093 (2024).
   https://doi.org/10.1038/s41592-024-02418-z
 
 Other bundled tools (Cas-OFFinder, Primer3) are used under their respective

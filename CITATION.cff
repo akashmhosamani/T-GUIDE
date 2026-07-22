@@ -4,7 +4,7 @@ title: "T-GUIDE: a web platform for TnpB guide RNA design, off-target analysis, 
 abstract: >-
   T-GUIDE is a web tool for designing guide RNAs (omega-RNAs) for the compact
   RNA-guided nuclease TnpB. It finds candidate guides adjacent to user-selected
-  TAM motifs across 36 genomes, predicts editing efficiency with the TEEP deep
+  TAM motifs across 33 genomes, predicts editing efficiency with the TEEP deep
   learning model, performs genome-wide off-target analysis with Cas-OFFinder,
   and designs validation primers with Primer3.
 type: software
