@@ -1,0 +1,53 @@
+No,TnpB,Source_organism,TAM_5prime,TAM_length,Spacer_length,TAM_orientation
+1,ISAs26,Aeromonas salmonicida,CCAT,4,20,5' upstream
+2,ISEc41,Escherichia coli,CCAT,4,20,5' upstream
+3,ISKpn69,Klebsiella pneumoniae,CCAT,4,20,5' upstream
+4,ISSen6,Salmonella enterica,CCAT,4,20,5' upstream
+5,ISSoc3,Synechococcus sp.,CCAT,4,20,5' upstream
+6,ISCbt2,Clostridium botulinum,TACAT,5,20,5' upstream
+7,ISHwa17,Haloquadratum walsbyi,TCTA,4,20,5' upstream
+8,ISCysp13,Cyanothece sp.,TGAA,4,20,5' upstream
+9,ISAba30,Acinetobacter baumannii,TGAC,4,20,5' upstream
+10,ISSis2,Sulfolobus islandicus,TGAC,4,20,5' upstream
+11,ISSto1,Sulfurisphaera tokodaii,TGAC,4,20,5' upstream
+12,ISTel2,Thermosynechococcus elongatus,TGAC,4,20,5' upstream
+13,ISNamo18,Natronomonas moolapensis,TGAT,4,20,5' upstream
+14,ISTfu1,Thermobifida fusca,TGAT,4,20,5' upstream
+15,ISAepa1,Aeribacillus pallidus,TTAA,4,20,5' upstream
+16,ISClsp11,Clostridium sp. Marseille-P7770,TTAA,4,20,5' upstream
+17,ISRor9,Raoultella ornithinolytica,TTAA,4,20,5' upstream
+18,ISBce3,Bacillus cereus,TTAC,4,20,5' upstream
+19,ISCbt1,Clostridium botulinum,TTAC,4,20,5' upstream
+20,ISHp608,Helicobacter pylori,TTAC,4,20,5' upstream
+21,ISNsp2,Nostoc sp.,TTAC,4,20,5' upstream
+22,ISNsp3,Nostoc sp.,TTAC,4,20,5' upstream
+23,ISAeme8,Aeromonas media,TTAG,4,20,5' upstream
+24,ISNsp7,Nostoc sp. NIES-4103,TTAG,4,20,5' upstream
+25,ISCco1,Campylobacter coli,TTAT,4,20,5' upstream
+26,ISCvi1,Clostridium vitabionis,TTAT,4,20,5' upstream
+27,ISDge10,Deinococcus geothermalis,TTAT,4,20,5' upstream
+28,ISVgsp2,Vagococcus sp. BWB3-3,TTAT,4,20,5' upstream
+29,ISViha1,Virgibacillus halodenitrificans,TTAT,4,20,5' upstream
+30,ISMmu1,Mitsuokella multacida,TTCAA,5,20,5' upstream
+31,ISHall1,Halostagnicola larsenii,TTCTAA,6,20,5' upstream
+32,ISDra2,Deinococcus radiodurans,TTGAT,5,20,5' upstream
+33,ISTva1,Trichormus variabilis NIES-23,TTGAT,5,20,5' upstream
+34,ISYmu1,Youngiibacter multivorans,TTGAT,5,20,5' upstream
+35,ISBth16,Bacillus thuringiensis,TTTA,4,20,5' upstream
+36,ISEfa4,Enterococcus faecium,TTTA,4,20,5' upstream
+37,IS605,Helicobacter pylori,TTTAA,5,20,5' upstream
+38,ISAam1,Anoxybacillus amylolyticus,TTTAA,5,20,5' upstream
+39,ISCno2,Clostridium novyi,TTTAA,5,20,5' upstream
+40,ISCvi2,Clostridium vitabionis,TTTAA,5,20,5' upstream
+41,ISCytsp1,Cytobacillus sp. CY-G,TTTAA,5,20,5' upstream
+42,ISLjo5,Lactobacillus johnsonii,TTTAA,5,20,5' upstream
+43,ISClte2,Clostridium tetani,TTTAC,5,20,5' upstream
+44,ISHma12,Haloarcula marismortui,TTTAG,5,20,5' upstream
+45,ISMma22,Methanosarcina mazei,TTTAG,5,20,5' upstream
+46,IS606,Helicobacter pylori,TTTAT,5,20,5' upstream
+47,ISBsp10,Bacillus sp. FJAT-49711,TTTAT,5,20,5' upstream
+48,ISCath1,Caldibacillus thermoamylovorans,TTTAT,5,20,5' upstream
+49,ISCpe2,Clostridium perfringens,TTTAT,5,20,5' upstream
+50,ISMac7,Methanosarcina acetivorans,TTTAT,5,20,5' upstream
+51,ISMba17,Methanosarcina barkeri,TTTAT,5,20,5' upstream
+52,ISCsa5,Caldicellulosiruptor saccharolyticus,TTTTA,5,20,5' upstream

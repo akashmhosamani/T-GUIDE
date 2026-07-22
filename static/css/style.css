@@ -1,0 +1,3644 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* =====================================================
+   NAVIGATION BAR - T-GUIDE (Inlined for reliability)
+   ===================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e2e8f0;
+    height: 56px;
+}
+
+.nav-container {
+    min-width: 1200px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-logo {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #000000;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.logo-img {
+    height: 36px;
+    width: auto;
+    border-radius: 4px;
+}
+
+.nav-logo::before {
+    display: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    align-items: center;
+}
+
+.nav-links li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 0.75rem;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.nav-links a:hover {
+    color: #0f172a;
+    background: #fff7ed;
+}
+
+.nav-links a.active {
+    color: #ea580c;
+    background: #fff7ed;
+    font-weight: 600;
+}
+
+/* =====================================================
+   FIXED DESKTOP LAYOUT (Non-Responsive)
+   ===================================================== */
+.container {
+    min-width: 1200px;
+    max-width: 1600px;
+    padding: 0 3rem;
+    margin: 0 auto;
+    display: block;
+}
+
+/* Footer Styles - Professional Minimalist */
+.footer {
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 2.5rem 0;
+    margin-top: 4rem;
+    border-top: 1px solid #1e293b;
+    width: 100%;
+    position: relative;
+}
+
+.footer-content {
+    min-width: 1200px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.footer-institutes-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-mini-logo {
+    height: 42px;
+    width: auto;
+    opacity: 0.95;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.footer-mini-logo:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.footer-divider-v {
+    width: 1px;
+    height: 40px;
+    background: #334155;
+}
+
+.footer-credits {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.footer-credits strong {
+    color: #cbd5e1;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.footer-right {
+    text-align: center;
+}
+
+.footer-tool-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-tool-logo-small {
+    height: 24px;
+    border-radius: 4px;
+}
+
+.footer-tool-name-small {
+    font-weight: 700;
+    color: #f1f5f9;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+}
+
+.footer-copyright {
+    font-size: 0.75rem;
+    color: #475569;
+    letter-spacing: 0.02em;
+}
+
+/* Globe in footer right */
+.footer-globe {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+#globe-el {
+    width: 90px;
+    height: 90px;
+    display: block;
+}
+
+.footer-visit-count {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    letter-spacing: 0.04em;
+}
+
+.footer-visit-count svg { width: 11px; height: 11px; flex-shrink: 0; }
+.footer-visit-count strong { color: #f1f5f9; font-weight: 700; }
+
+/* Navbar - Keep desktop style always */
+.navbar {
+    min-width: 1200px;
+}
+
+.nav-container {
+    min-width: 1200px;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+/* Remove or Disable Mobile Overrides */
+/* @media (max-width: 768px) is no longer used to shrink the UI */
+
+/* =====================================================
+   T-GUIDE DESIGN SYSTEM
+   Professional Bioinformatics Tool - Flat Design
+   ===================================================== */
+
+:root {
+    /* Primary Palette - Navy Blue */
+    --primary: #1e3a5f;
+    /* Navy - Main brand color */
+    --primary-dark: #0f172a;
+    /* Slate 900 - Hover states */
+    --primary-light: #3b5998;
+    /* Lighter navy - Accents */
+
+    /* Secondary - Deep Navy */
+    --secondary: #1e3a5f;
+    /* Navy - Headers, contrast */
+    --secondary-dark: #0f172a;
+    /* Slate 900 - Strong text */
+
+    /* Semantic Colors - Flat */
+    --success: #059669;
+    /* Emerald 600 */
+    --warning: #d97706;
+    /* Amber 600 */
+    --danger: #dc2626;
+    /* Red 600 */
+    --info: #0284c7;
+    /* Sky 600 */
+
+    /* Genomic Feature Colors */
+    --cds-color: #1e3a5f;
+    /* Navy - Coding sequences */
+    --utr-color: #64748b;
+    /* Slate - UTR regions */
+    --intron-color: #94a3b8;
+    /* Slate 400 - Introns */
+    --forward-strand: #2563eb;
+    /* Blue 600 */
+    --reverse-strand: #db2777;
+    /* Pink 600 */
+    --pam-color: #dc2626;
+    /* Red - PAM highlight */
+
+    /* Backgrounds */
+    --bg-body: #f8fafc;
+    /* Slate 50 - Page background */
+    --bg-card: #ffffff;
+    /* White - Cards */
+    --bg-section: #f1f5f9;
+    /* Slate 100 - Section backgrounds */
+    --bg-hover: #e2e8f0;
+    /* Slate 200 - Hover states */
+    --bg-browser: #0f172a;
+    /* Dark - Genome browser */
+
+    /* Text */
+    --text-primary: #0f172a;
+    /* Slate 900 */
+    --text-secondary: #475569;
+    /* Slate 600 */
+    --text-muted: #64748b;
+    /* Slate 500 */
+    --text-light: #94a3b8;
+    /* Slate 400 */
+    --text-inverse: #ffffff;
+
+    /* Borders */
+    --border-light: #e2e8f0;
+    /* Slate 200 */
+    --border-medium: #cbd5e1;
+    /* Slate 300 */
+    --border-focus: #1e3a5f;
+    /* Primary */
+
+    /* Shadows - Minimal */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+
+    /* Spacing Scale - Compact */
+    --space-1: 0.25rem;
+    /* 4px */
+    --space-2: 0.5rem;
+    /* 8px */
+    --space-3: 0.75rem;
+    /* 12px */
+    --space-4: 1rem;
+    /* 16px */
+    --space-5: 1.25rem;
+    /* 20px */
+    --space-6: 1.5rem;
+    /* 24px */
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.2s ease;
+}
+
+/* =====================================================
+   RESET & BASE STYLES
+   ===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: block;
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    /* Modern mesh gradient background */
+    background:
+        radial-gradient(ellipse at 20% 0%, rgba(30, 58, 95, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 0%, rgba(30, 58, 95, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(30, 58, 95, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding-top: 56px;
+    /* Navbar height */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================================
+   LAYOUT
+   ===================================================== */
+.container {
+    min-width: 1200px;
+    max-width: 1600px;
+    padding: 0 3rem;
+    margin: 0 auto;
+    display: block;
+}
+
+/* =====================================================
+   HERO HEADER - Modern & Attractive
+   ===================================================== */
+.hero-header {
+    text-align: center;
+    padding: 1rem 1.5rem !important;
+    margin-bottom: var(--space-4);
+}
+
+.hero-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+}
+
+.hero-logo-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(30, 58, 95, 0.2);
+    transition: transform var(--transition-fast);
+}
+
+.hero-logo-img:hover {
+    transform: scale(1.05);
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    letter-spacing: -0.03em;
+}
+
+.hero-tagline {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   TWO-COLUMN INPUT LAYOUT (CRISPOR-inspired)
+   ===================================================== */
+.input-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-5);
+    margin-bottom: var(--space-5);
+    /* No max-width — let the form fill the wider container. */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 900px) {
+    .input-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.input-column {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+}
+
+/* columns use clean styling from .input-column */
+
+/* Section Headers */
+.section-header {
+    padding: 1rem 1.5rem !important;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--secondary-dark);
+    margin: 0 0 var(--space-1) 0;
+}
+
+.section-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Input Type Toggle (Radio buttons) */
+.input-toggle {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+}
+
+.toggle-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+}
+
+.toggle-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.toggle-option span {
+    font-weight: 500;
+}
+
+/* Input Areas */
+.input-area {
+    margin-bottom: var(--space-2);
+}
+
+/* Large Gene Input */
+.gene-input-large {
+    width: 100%;
+    padding: var(--space-4) var(--space-4);
+    font-size: 1.25rem;
+    font-family: 'Courier New', monospace;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: white;
+    transition: all var(--transition-fast);
+}
+
+.gene-input-large:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.1);
+}
+
+.gene-input-large::placeholder {
+    color: var(--text-muted);
+}
+
+/* Gene Input Wrapper for Autocomplete */
+.gene-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Autocomplete Dropdown */
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+    border: 2px solid var(--border-light);
+    border-top: none;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: none;
+    z-index: 1000;
+}
+
+.autocomplete-item {
+    padding: var(--space-3) var(--space-4);
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-item:hover {
+    background: var(--bg-section);
+}
+
+.autocomplete-item .gene-symbol {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.autocomplete-item .gene-id {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.autocomplete-item .gene-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.autocomplete-loading {
+    padding: var(--space-3) var(--space-4);
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+}
+
+/* Gene Input Help Row */
+.gene-input-help {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-2);
+    font-size: 0.85rem;
+}
+
+.help-icon {
+    cursor: help;
+    color: var(--text-muted);
+}
+
+.browse-genes-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.browse-genes-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* Large Sequence Textarea */
+.sequence-textarea-large {
+    width: 100%;
+    min-height: 200px;
+    padding: var(--space-3);
+    font-size: 1rem;
+    font-family: 'Courier New', monospace;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: white;
+    resize: vertical;
+    transition: all var(--transition-fast);
+    line-height: 1.5;
+}
+
+.sequence-textarea-large:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.1);
+}
+
+.sequence-textarea-large::placeholder {
+    color: var(--text-muted);
+}
+
+/* NCBI Fetch Row */
+.ncbi-fetch-row {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.ncbi-fetch-row .gene-input-large {
+    flex: 1;
+}
+
+.fetch-btn {
+    padding: 0 var(--space-5);
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 100px;
+}
+
+.fetch-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.3);
+}
+
+.ncbi-status {
+    font-size: 0.875rem;
+    margin-bottom: var(--space-2);
+    min-height: 1.5em;
+}
+
+.error-text {
+    color: #dc2626;
+}
+
+.success-text {
+    color: #16a34a;
+}
+
+.loading-text {
+    color: var(--primary);
+}
+
+.loader-small {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Setting Blocks */
+.setting-block {
+    margin-bottom: var(--space-4);
+}
+
+.setting-title {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--secondary-dark);
+    margin-bottom: var(--space-2);
+}
+
+.setting-select {
+    width: 100%;
+    padding: var(--space-3);
+    font-size: 0.9375rem;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: white;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.setting-select:hover {
+    border-color: var(--primary);
+}
+
+.setting-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+.setting-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+    font-style: italic;
+}
+
+/* Submit Button - Orange like CRISPOR */
+.submit-btn {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    margin-top: var(--space-3);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* Legacy header styles */
+header {
+    text-align: center;
+    padding: 1rem 1.5rem !important;
+    margin-bottom: var(--space-3);
+}
+
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.header-logo {
+    height: 60px;
+    /* Adjust based on logo proportions */
+    width: auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+    /* Prominent title */
+    font-weight: 800;
+    color: #000000;
+    /* Pure black */
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #000000;
+    /* Solid black */
+    font-weight: 500;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* =====================================================
+   SEARCH SECTION - Compact
+   ===================================================== */
+.search-section {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    max-width: 1400px;
+    margin: 0 auto var(--space-4);
+    box-shadow: var(--shadow-xs);
+}
+
+/* Mode Toggle - Tab Style */
+.mode-toggle {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: var(--space-2);
+}
+
+.mode-btn {
+    padding: var(--space-1) 0;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    position: relative;
+    transition: color var(--transition-fast);
+}
+
+.mode-btn:hover {
+    color: var(--text-secondary);
+}
+
+.mode-btn.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.mode-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: calc(-1 * var(--space-2) - 1px);
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+}
+
+/* Settings Row - Professional Bioinformatics Layout */
+.settings-row {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+    min-width: 200px;
+}
+
+.setting-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--secondary-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.setting-label::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+/* Input Tabs - Cleaner Design */
+.input-tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    background: linear-gradient(135deg, rgba(30, 58, 95, 0.05) 0%, rgba(30, 58, 95, 0.05) 100%);
+    padding: 6px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(30, 58, 95, 0.1);
+}
+
+.input-tab {
+    flex: 1;
+    padding: var(--space-3) var(--space-4);
+    border: none;
+    background: transparent;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.input-tab:hover {
+    color: var(--primary);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.input-tab.active {
+    background: white;
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.15);
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: var(--space-4);
+}
+
+/* Large Gene Input - Professional */
+.gene-input {
+    width: 100%;
+    padding: var(--space-4);
+    font-size: 1.125rem;
+    font-family: 'Courier New', monospace;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: white;
+    transition: all var(--transition-fast);
+}
+
+.gene-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15);
+}
+
+.gene-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Large Primary Button */
+.btn-primary-large {
+    width: 100%;
+    padding: var(--space-4);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.3);
+    margin-top: var(--space-2);
+}
+
+.btn-primary-large:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30, 58, 95, 0.4);
+}
+
+.btn-primary-large:active {
+    transform: translateY(0);
+}
+
+/* Professional Sequence Textarea */
+.sequence-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: var(--space-3);
+    font-size: 0.9375rem;
+    font-family: 'Courier New', monospace;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: white;
+    resize: vertical;
+    transition: all var(--transition-fast);
+}
+
+.sequence-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+.sequence-textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Sequence Stats */
+.sequence-stats {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    padding: var(--space-2) 0;
+    font-family: 'Courier New', monospace;
+}
+
+/* Input Group - Horizontal */
+.input-group {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Professional Dropdown Selects */
+.protein-select {
+    padding: 0 var(--space-4);
+    height: 44px;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    background-color: white;
+    color: var(--text-primary);
+    cursor: pointer;
+    width: 100%;
+    transition: all var(--transition-fast);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236366f1' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+.protein-select:hover {
+    border-color: var(--primary);
+}
+
+.protein-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+}
+
+/* Legacy gene input style */
+#geneInput {
+    flex: 1;
+    min-width: 200px;
+    padding: 0 var(--space-3);
+    height: 36px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast);
+}
+
+#geneInput::placeholder {
+    color: var(--text-light);
+}
+
+#geneInput:focus {
+    outline: none;
+    border-color: var(--border-focus);
+}
+
+/* Large Search Buttons */
+#searchBtn,
+#searchBtnSeq {
+    height: 52px;
+    padding: 0 var(--space-6);
+    background: var(--primary);
+    color: var(--text-inverse);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+#searchBtn:hover,
+#searchBtnSeq:hover {
+    background: var(--primary-dark);
+}
+
+#searchBtn:active,
+#searchBtnSeq:active {
+    transform: translateY(1px);
+}
+
+.error-message {
+    color: var(--danger);
+    font-size: 0.8125rem;
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: #fef2f2;
+    border-radius: var(--radius-sm);
+    display: none;
+}
+
+.error-message:not(:empty) {
+    display: block;
+}
+
+/* =====================================================
+   SEQUENCE INPUT MODE
+   ===================================================== */
+.sequence-input-container {
+    margin: var(--space-3) 0;
+}
+
+.sequence-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.sequence-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: var(--space-3);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    resize: vertical;
+    transition: border-color var(--transition-fast);
+}
+
+.sequence-textarea:focus {
+    outline: none;
+    border-color: var(--border-focus);
+}
+
+.sequence-stats {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: var(--space-2);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* =====================================================
+   RESULTS SECTION
+   ===================================================== */
+.results-section {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Results Header - Compact */
+.results-header {
+    padding: 1rem 1.5rem !important;
+    background: var(--bg-section);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.gene-info h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.gene-info p {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin: var(--space-1) 0 0;
+}
+
+.stats {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-1);
+}
+
+.stat {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.stat strong {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.guide-count {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.count-number {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.count-label {
+    font-size: 0.6875rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: var(--space-1);
+}
+
+/* --- GENOME BROWSER SECTION --- */
+#browserSection,
+.genome-browser-section {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 100px;
+    /* Buffer for sticky navbar */
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+    padding: 1rem 1.5rem !important;
+    background: transparent;
+    border: none;
+}
+
+.section-header.collapsible {
+    cursor: pointer;
+}
+
+.section-header h3 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.quick-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.quick-btn {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-section);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.quick-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+
+.browser-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    background: var(--bg-section);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-2);
+}
+
+.browser-control-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.browser-control-group label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.browser-control-group select {
+    height: 28px;
+    padding: 0 var(--space-2);
+    font-size: 0.75rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+}
+
+#zoomDisplay {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.genome-browser-svg-container {
+    background: var(--bg-browser);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+#genomeBrowser {
+    display: block;
+    background: var(--bg-browser);
+}
+
+.svg-tooltip {
+    position: absolute;
+    background: var(--secondary-dark);
+    color: var(--text-inverse);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    pointer-events: none;
+    z-index: 100;
+    max-width: 300px;
+    box-shadow: var(--shadow-md);
+}
+
+.browser-legend {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    padding: var(--space-2) 0;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.legend-box {
+    display: inline-block;
+    border-radius: 2px;
+}
+
+/* =====================================================
+   GUIDES SECTION
+   ===================================================== */
+.guides-section {
+    background: var(--bg-card);
+}
+
+.guides-section .section-header {
+    padding: 1rem 1.5rem !important;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 0;
+}
+
+.view-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.analyze-all-btn {
+    padding: var(--space-1) var(--space-3);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-inverse);
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.analyze-all-btn:hover {
+    background: var(--primary-dark);
+}
+
+.progress-indicator {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.view-btn {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--bg-section);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.view-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+}
+
+.view-btn.active {
+    background: var(--primary);
+    color: var(--text-inverse);
+    border-color: var(--primary);
+}
+
+/* Filter Toolbar */
+.filter-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-section);
+    border-bottom: 1px solid var(--border-light);
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+}
+
+.filter-group input[type="text"] {
+    height: 30px;
+    padding: 0 var(--space-2);
+    font-size: 0.8125rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    min-width: 200px;
+    background: var(--bg-card);
+}
+
+.filter-group input[type="text"]:focus {
+    outline: none;
+    border-color: var(--border-focus);
+}
+
+.filter-group select {
+    height: 30px;
+    padding: 0 var(--space-2);
+    font-size: 0.8125rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    cursor: pointer;
+}
+
+.filter-clear-btn {
+    height: 30px;
+    padding: 0 var(--space-3);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filter-clear-btn:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* =====================================================
+   DATA TABLE - Compact & Dense
+   ===================================================== */
+.table-container {
+    overflow-x: auto;
+}
+
+.guides-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+}
+
+.guides-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.guides-table th.group-header {
+    background: #f1f5f9;
+    color: #1e3a8a;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Action Button - White Style */
+.action-btn-primers {
+    background: #ffffff !important;
+    color: #475569 !important;
+    border: 1px solid #d1d5db !important;
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.action-btn-primers:hover {
+    background: #f9fafb !important;
+    border-color: #9ca3af !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.guides-table td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+    text-align: center;
+}
+
+.guides-table tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
+.guides-table tbody tr:nth-child(even) {
+    background: var(--bg-section);
+}
+
+.guides-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+/* Selected Row - When clicking on a guide in the genome browser */
+.guides-table tbody tr.selected-row {
+    background: #f1f5f9 !important;
+    box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.guides-table tbody tr.selected-row:hover {
+    background: #e0e7ff !important;
+}
+
+/* Sequence Cell */
+.sequence-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+}
+
+.sequence-pam {
+    background: #fef2f2;
+    color: var(--pam-color);
+    padding: 1px 3px;
+    border-radius: 2px;
+    font-weight: 500;
+}
+
+/* Position Cell */
+.position-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Mismatch Cell */
+.mm-cell {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+}
+
+/* Badges */
+.strand-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+}
+
+.strand-badge.forward,
+.strand-plus {
+    background: #eff6ff;
+    color: var(--forward-strand);
+}
+
+.strand-badge.reverse,
+.strand-minus {
+    background: #fdf2f8;
+    color: var(--reverse-strand);
+}
+
+.gc-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    background: var(--bg-section);
+    color: var(--text-secondary);
+}
+
+.gc-optimal {
+    background: #ecfdf5;
+    color: var(--success);
+}
+
+.location-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+}
+
+.location-exon,
+.location-cds {
+    background: #ecfdf5;
+    color: var(--success);
+}
+
+.location-intron {
+    background: var(--bg-section);
+    color: var(--text-muted);
+}
+
+/* Action Buttons */
+.action-btn {
+    padding: 4px 8px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.action-btn:hover {
+    background: var(--bg-section);
+    color: var(--text-primary);
+}
+
+.action-btn.primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.action-btn.primary:hover {
+    background: var(--primary);
+    color: var(--text-inverse);
+}
+
+.action-btn-primers {
+    padding: 6px 14px !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    background: #ffffff !important;
+    color: #475569 !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 6px !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
+}
+
+.action-btn-primers:hover {
+    background: #f9fafb !important;
+    border-color: #9ca3af !important;
+    color: #1e293b !important;
+    transform: none !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+}
+
+.action-btn-primers:active {
+    transform: translateY(0);
+}
+
+/* =====================================================
+   CARD VIEW
+   ===================================================== */
+.guides-list {
+    padding: var(--space-3);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-3);
+}
+
+.guide-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    transition: all var(--transition-fast);
+}
+
+.guide-card:hover {
+    border-color: var(--border-medium);
+    box-shadow: var(--shadow-sm);
+}
+
+/* =====================================================
+   PAGINATION - Compact
+   ===================================================== */
+.pagination-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-light);
+}
+
+.pagination-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.pagination-info select {
+    height: 26px;
+    padding: 0 var(--space-2);
+    font-size: 0.75rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.pagination-buttons button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination-buttons button:hover {
+    background: var(--bg-section);
+    color: var(--text-primary);
+}
+
+.pagination-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#pageInfo {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    padding: 0 var(--space-2);
+}
+
+/* =====================================================
+   MODAL
+   ===================================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--space-4);
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 900px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem !important;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.modal-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+    background: var(--bg-section);
+    color: var(--text-primary);
+}
+
+.modal-body {
+    display: block;
+    margin: 0;
+    padding: 0;
+
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-4);
+}
+
+.modal-info {
+    margin-bottom: var(--space-4);
+}
+
+.modal-info p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.modal-info code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    background: var(--bg-section);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}
+
+.offtarget-table-container {
+    overflow-x: auto;
+}
+
+.offtarget-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+}
+
+.offtarget-table th {
+    background: var(--bg-section);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-align: left;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border-medium);
+}
+
+.offtarget-table td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+}
+
+.modal-footer {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+
+.btn-secondary {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-section);
+}
+
+/* =====================================================
+   LOADER
+   ===================================================== */
+.loader {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--text-inverse);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
+    body {
+    display: block;
+    margin: 0;
+    padding: 0;
+
+        font-size: 13px;
+    }
+
+    .container {
+    min-width: 1200px;
+    max-width: 1600px;
+    padding: 0 3rem;
+    margin: 0 auto;
+    display: block;
+}
+
+    .input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .protein-select,
+    #geneInput {
+        width: 100%;
+        min-width: auto;
+    }
+
+    #searchBtn,
+    #searchBtnSeq {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .results-header {
+    padding: 1rem 1.5rem !important;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .guide-count {
+        text-align: center;
+    }
+
+    .filter-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group input[type="text"] {
+        min-width: auto;
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   MODAL - Off-Target Details
+   ===================================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--space-4);
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 950px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-light);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem !important;
+    border-bottom: 1px solid var(--border-light);
+    background: var(--bg-section);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.modal-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.modal-body {
+    display: block;
+    margin: 0;
+    padding: 0;
+
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-4);
+}
+
+.modal-info {
+    background: var(--bg-section);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.modal-info p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.modal-info p:last-child {
+    margin-bottom: 0;
+}
+
+.modal-info code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    background: var(--bg-hover);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    color: var(--primary);
+}
+
+.offtarget-table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+.offtarget-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+}
+
+.offtarget-table th {
+    background: var(--bg-section);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-align: left;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border-medium);
+    position: sticky;
+    top: 0;
+}
+
+.offtarget-table td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+}
+
+.offtarget-table tbody tr:nth-child(even) {
+    background: var(--bg-section);
+}
+
+.offtarget-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.modal-footer {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    background: var(--bg-section);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.btn-secondary {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-medium);
+}
+
+/* =====================================================
+   SELECTED GUIDE CARD
+   ===================================================== */
+.guide-card.selected {
+    border-color: var(--primary);
+    background: #f1f5f9;
+    box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.2);
+}
+
+/* =====================================================
+   BROWSER LEGEND
+   ===================================================== */
+.browser-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-section);
+    border-top: 1px solid var(--border-light);
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.legend-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+/* Footer Institute Logos - Round */
+.institute-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e2e8f0;
+}
+
+/* =====================================================
+   TEAM PAGE - Integrated Styles
+   ===================================================== */
+.team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+    max-width: 900px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border-light);
+}
+
+@media (min-width: 600px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1000px) {
+    .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.team-member {
+    background: var(--bg-card);
+    border: none;
+    border-radius: 0;
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+    transition: background var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.team-member:hover {
+    background: var(--bg-section);
+}
+
+.team-member::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 1px;
+    background: var(--border-medium);
+}
+
+.member-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto var(--space-3);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    background: var(--bg-section);
+}
+
+.member-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.member-name::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--border-medium);
+    margin: var(--space-2) auto 0;
+}
+
+.member-role {
+    font-size: 0.825rem;
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+    line-height: 1.5;
+}
+
+.profile-link {
+    display: inline-block;
+    margin-top: var(--space-2);
+    padding: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border: none;
+    border-radius: 0;
+    transition: color var(--transition-fast);
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 1px;
+}
+
+.profile-link:hover {
+    color: var(--text-primary);
+    border-bottom-color: var(--text-primary);
+}
+
+/* =====================================================
+   DOCUMENTATION PAGE - Integrated Styles
+   ===================================================== */
+.docs-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: var(--space-5);
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .docs-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.docs-nav {
+    position: sticky;
+    top: 80px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2);
+    box-shadow: var(--shadow-sm);
+}
+
+.docs-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.docs-link {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.docs-link:hover {
+    background: var(--bg-section);
+    color: var(--text-primary);
+}
+
+.docs-link.active {
+    background: var(--bg-section);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.docs-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+}
+
+.docs-section {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.docs-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.docs-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+    position: relative;
+    padding-left: var(--space-3);
+}
+
+.docs-section h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 24px;
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+.docs-section p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+    line-height: 1.7;
+}
+
+.docs-section ul {
+    padding-left: var(--space-4);
+    margin-bottom: var(--space-3);
+}
+
+.docs-section li {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.step-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.step {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.step-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.step-content h3 {
+    margin: 0 0 var(--space-1);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* =====================================================
+   CONTACT PAGE - Integrated Styles
+   ===================================================== */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-5);
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--primary);
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-section);
+    border-radius: 50%;
+}
+
+.info-content h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.info-content a {
+    font-size: 0.9rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.info-content a:hover {
+    text-decoration: underline;
+}
+
+.contact-form-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: var(--space-3);
+    font-size: 0.9375rem;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+/* =====================================================
+   GENE BROWSER STYLES
+   ===================================================== */
+
+.gene-browser-card {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-6);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Search Controls */
+.search-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    background: var(--bg-section);
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+}
+
+.search-row {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-end;
+}
+
+.search-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.search-field label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.search-input-field {
+    flex: 2;
+}
+
+.gene-input-large {
+    padding: var(--space-3);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    width: 100%;
+    transition: all 0.2s;
+}
+
+.gene-input-large:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.search-btn {
+    height: 46px;
+    padding: 0 var(--space-6);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.search-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Results Table */
+.results-table-section {
+    margin-top: var(--space-6);
+}
+
+.results-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--border-light);
+}
+
+.table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+.gene-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.gene-table th,
+.gene-table td {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.gene-table th {
+    background: var(--bg-section);
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.gene-table tr:hover {
+    background: var(--bg-hover);
+}
+
+.symbol-cell {
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.id-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.type-badge {
+    background: var(--bg-section);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+    text-transform: capitalize;
+}
+
+.use-gene-btn {
+    background: white;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.use-gene-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* States */
+.initial-state,
+.loading-state,
+.no-results {
+    text-align: center;
+    padding: var(--space-6) 0;
+    color: var(--text-muted);
+}
+
+.initial-icon,
+.no-results-icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-4);
+    display: block;
+}
+
+.loader-large {
+    border: 4px solid var(--bg-section);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--space-4);
+}
+
+.example-searches {
+    margin-top: var(--space-5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.example-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.example-btn {
+    background: white;
+    border: 1px solid var(--border-medium);
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.example-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--bg-section);
+}
+
+/* Download Section */
+.gene-download-section {
+    margin-top: var(--space-6);
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+}
+
+.gene-download-section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.download-desc {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: var(--space-4);
+}
+
+.download-info {
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+    background: var(--bg-section);
+    border-radius: var(--radius-md);
+}
+
+.download-info p {
+    margin-bottom: var(--space-2);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.download-info p:last-child {
+    margin-bottom: 0;
+}
+
+.desc-cell {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.location-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.section-label {
+    margin: var(--space-6) 0 var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--border-light);
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-4);
+}
+
+.download-card {
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.download-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.download-card h4 {
+    margin: 0 0 var(--space-1);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.download-card p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: var(--space-3);
+}
+
+.download-btn {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    background: var(--bg-section);
+    color: var(--text-secondary);
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.download-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.sample-genes {
+    margin-top: var(--space-2);
+    font-size: 0.75rem;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    .search-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .gene-table {
+        min-width: 600px; /* Force scroll on mobile */
+    }
+}
+
+/* =====================================================
+   PRIMER MODAL STYLES
+   ===================================================== */
+.primer-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.primer-header {
+    padding: 1rem 1.5rem !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.primer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-4);
+}
+
+.primer-box {
+    background: var(--bg-section);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--secondary);
+}
+
+.primer-box .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.primer-seq {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    display: block;
+    word-break: break-all;
+}
+
+.primer-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.primer-box .value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    display: block;
+}
+/* 
+   T-GUIDE VPS PRODUCTION OVERRIDE 
+   This file forces the layout to be centered and the footer to be full-width.
+*/
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-width: 1200px !important;
+    display: block !important;
+    overflow-x: auto !important;
+    background-color: #f8fafc !important;
+}
+
+/* Force centering for all main containers */
+.container, 
+.team-section, 
+.team-hero {
+    padding-top: 100px !important;
+    min-width: 1200px !important;
+    max-width: 1600px !important; 
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    float: none !important;
+    display: flex !important; /* Most use flex for internal alignment */
+    flex-direction: column !important; /* Reset to column if it was row and shifted left */
+}
+
+/* Specific flex resets for nav and footer content */
+.nav-container, .footer-content {
+    flex-direction: row !important; /* Nav and footer content should be horizontal */
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+/* Force full-width for bars */
+.navbar, .footer {
+    width: 100% !important;
+    min-width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+}
+
+.footer {
+    background-color: #0f172a !important; /* Force the deep blue/black background */
+    padding: 3rem 0 !important;
+    border-top: 1px solid #1e293b !important;
+}
+
+/* Hero section in team page fix */
+.team-hero {
+    padding-top: 100px !important;
+    display: block !important;
+    padding-top: 100px !important;
+}
+
+/* Initial Loader Fix */
+#initialLoader {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: #f8fafc !important;
+    z-index: 10000 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Hide horizontal scrollbar if possible while maintaining min-width */
+body {
+    overflow-x: auto !important;
+}
+
+/* Reset nav and footer content padding to keep them visible inside their bars */
+.nav-container, .footer-content {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* T-GUIDE VPS PRODUCTION OVERRIDE - FINAL CLEAN VERSION */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background-color: #f8fafc !important;
+}
+
+body {
+    padding-top: 56px !important; /* Standard space for fixed navbar */
+}
+
+/* Navbar: Full width, fixed at top */
+.navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 56px !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    z-index: 2000 !important;
+    display: block !important;
+}
+
+/* Nav Container: Centered box inside full-width navbar */
+.nav-container {
+    width: 100% !important;
+    max-width: 1600px !important;
+    min-width: 1200px !important;
+    margin: 0 auto !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0 2rem !important;
+}
+
+/* Main Content Containers: Centered */
+.container, .team-section, .team-hero {
+    max-width: 1600px !important;
+    min-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 40px 2rem !important; /* Padding for breathing room below navbar */
+    display: block !important;
+}
+
+/* Specific fix for Team Hero */
+.team-hero {
+    padding-top: 80px !important;
+}
+
+/* Footer: Full width dark bar */
+.footer {
+    width: 100% !important;
+    background-color: #0f172a !important;
+    padding: 3rem 0 !important;
+    margin-top: 4rem !important;
+    border-top: 1px solid #1e293b !important;
+}
+
+/* Footer Content: Centered box inside dark bar */
+.footer-content {
+    max-width: 1600px !important;
+    min-width: 1200px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0 2rem !important;
+}
+
+/* Ensure navbar content is visible */
+.nav-logo, .nav-links {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Splash Loader Fix */
+#initialLoader {
+    z-index: 9999 !important;
+}
+
+/* Essential Table Badges and Colors */
+.mm-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.mm-0, .mm-0-bg { background-color: #dcfce7; color: #166534; } /* Success/High */
+.mm-1, .mm-1-bg { background-color: #fef9c3; color: #854d0e; } /* Warning/Medium */
+.mm-2, .mm-2-bg { background-color: #ffedd5; color: #9a3412; } /* Warning/Low */
+.mm-3, .mm-3-bg { background-color: #fee2e2; color: #991b1b; } /* Danger/Very Low */
+
+.mm-cell {
+    text-align: center;
+    font-weight: 500;
+}
+
+.guides-table th {
+    background-color: #f8fafc !important;
+    color: #475569 !important;
+    padding: 12px 10px !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    vertical-align: middle !important;
+}
+
+.guides-table td {
+    padding: 10px 10px !important;
+}
+\n
+.guides-table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    table-layout: auto !important;
+}
+
+.guides-table th, .guides-table td {
+    padding: 12px 15px !important;
+    white-space: nowrap !important;
+}
+
+.guides-table td.sequence-cell {
+    font-family: 'JetBrains Mono', monospace !important;
+    letter-spacing: 0.5px !important;
+}
+
+.guides-table thead tr {
+    background-color: #f8fafc !important;
+}
+
+/* =====================================================
+   WIDER PAGE LAYOUT
+   Expand the page container to use almost the full
+   viewport so the genome browser SVG, tables, input
+   form, and analysis dashboard all breathe instead of
+   sitting in a narrow 1600px column with empty gutters.
+
+   Selectors:
+   - .container:has(#results)        → tool.html in any state
+     (`#results` is always in the DOM on the tool page —
+      just hidden on landing/queue — so this matches the
+      landing, the analysis-queue dashboard, AND the
+      results view, giving them a consistent wide layout)
+   - .container.wide-container       → /offtargets primer
+     + off-target page (added in the template)
+
+   Home/genes/docs/team pages don't contain #results and
+   don't get the wide-container class, so they keep the
+   default 1600px container.
+   ===================================================== */
+.container:has(#results),
+.container.wide-container {
+    /* Take essentially the full viewport width — only a tiny
+       gutter on each side so the cards don't touch the edge. */
+    max-width: calc(100vw - 0.5rem) !important;
+    padding-left: 0.25rem !important;
+    padding-right: 0.25rem !important;
+}
+
+/* =====================================================
+   GLOBAL WIDER LAYOUT (all other pages)
+   --------------------------------------------------
+   The historical !important overrides earlier in this
+   file cap nav-container, footer-content, .container,
+   .team-section, and .team-hero at 1600 px. That makes
+   home / genes / docs / team feel narrow on modern
+   monitors next to the now edge-to-edge tool page.
+   This block lifts those caps:
+     - navbar + footer go fully edge-to-edge so the
+       brand bar lines up with the wide content below,
+     - content containers on home/genes/docs/team get
+       a generous 2000 px cap (still centered, still
+       comfortable for text content).
+   Tool page (`.container:has(#results)`) and
+   /offtargets page (`.container.wide-container`) keep
+   their own edge-to-edge rule above — the :not()s here
+   exclude them so their narrower padding (0.5 rem)
+   wins.
+   ===================================================== */
+.nav-container,
+.footer-content {
+    max-width: calc(100vw - 1rem) !important;
+}
+
+.container:not(:has(#results)):not(.wide-container),
+.team-section,
+.team-hero {
+    max-width: min(2000px, calc(100vw - 1rem)) !important;
+}
+
+/* =====================================================
+   SPLIT-CARD RESULTS LAYOUT
+   --------------------------------------------------
+   Removes the heavy outer "big card" wrapper around
+   the whole results / primer view, and instead gives
+   each child section (header, genome browser, guides
+   table, primer table, off-target table) its own
+   subtle white panel sitting on the page background
+   with vertical breathing-room between them.
+
+   Visually: one monolithic shadowed card → a stack
+   of lighter, distinct panels. Content spacing is
+   preserved.
+
+   Applies to:
+     - tool.html  →  .results-section  (outer wrapper
+       is flattened; its children become cards)
+     - /offtargets  →  .browser-container,
+       .primer-section, .table-card (made lighter)
+
+   To revert: delete this whole block.
+   ===================================================== */
+
+/* 1. Flatten the outer wrapper on tool.html results.
+      Convert it into a vertical stack with gap so the
+      child panels are visually separated.
+      Scoped with :not([style*="none"]) so the rule does NOT
+      override the inline `style="display:none"` that the
+      results section starts with — otherwise the empty
+      genome-browser / filter toolbar / table cards leak
+      onto the landing page and the job-queue/status page. */
+.results-section:not([style*="none"]) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+}
+
+/* 2. Promote each major child of .results-section into
+      its own subtle card. */
+.results-section > .results-header,
+.results-section > .genome-browser-section,
+.results-section > .guides-section {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    overflow: hidden !important;
+}
+
+/* The results header used to share a bottom-border with
+   the next section; now that they're separate cards, drop
+   that border. */
+.results-section > .results-header {
+    border-bottom: 1px solid var(--border-light) !important;
+}
+
+/* The genome-browser section had a bottom-border to
+   separate it from the table below. As its own card it
+   doesn't need that. */
+.results-section > .genome-browser-section {
+    border-bottom: 1px solid var(--border-light) !important;
+}
+
+/* 3. Primer / off-targets page: keep the existing
+      per-section cards but soften them to match the
+      new lighter aesthetic on the tool page. */
+.browser-container,
+.primer-section,
+.table-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Add a little breathing room between the stacked
+   primer-page sections (matches the 1rem gap we use
+   on the tool page). */
+.browser-container,
+.primer-section {
+    margin-bottom: 1rem !important;
+}
+
+/* =====================================================
+   TOOL PAGE: BIGGER HEADER + INPUT CARDS
+   --------------------------------------------------
+   Brings the tool-page heading in line with the home
+   page hero (5.5 rem title, 1.5 rem subtitle), bumps
+   the two input cards' padding, and scales up the
+   form labels / dropdowns so the page fills the wider
+   layout properly.
+   ===================================================== */
+
+/* T-GUIDE title — match home page hero size */
+#mainHeader .main-title,
+.container h1.main-title {
+    font-size: 5.5rem !important;
+    line-height: 1 !important;
+    letter-spacing: -0.05em !important;
+    margin-bottom: 0.4rem !important;
+    gap: 1.25rem !important;
+}
+
+/* Header logo scales with the bigger title */
+.header-logo {
+    height: 88px !important;
+}
+
+/* Subtitle — match home page hero subtitle */
+.container .subtitle,
+#mainHeader .subtitle {
+    font-size: 1.5rem !important;
+    font-weight: 500 !important;
+    color: #000 !important;
+    letter-spacing: -0.01em !important;
+    max-width: none !important;
+    margin: 0 auto 1.5rem !important;
+}
+
+/* Input form: two equal-width cards with a slim gap so each
+   card takes nearly half the viewport. Force full width + no
+   max-width so the cards fill the (now-wide) parent container
+   instead of sitting in a centered narrow strip. */
+.input-container {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Input cards — generous but not huge inner padding so the
+   content fills the now-wider card. */
+.input-column {
+    padding: 2rem 2.25rem !important;
+}
+
+/* "Enter Your Target" / "Settings" headings */
+.input-column .section-title {
+    font-size: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+/* Field labels ("Target Genome", "TnpB Variant", etc.) */
+.input-column .setting-title,
+.input-column .toggle-option span {
+    font-size: 1rem !important;
+}
+
+/* Dropdowns + text inputs.
+   IMPORTANT: override the default `.protein-select { height: 44px }`
+   to `height: auto` so the larger padding actually expands the
+   control instead of getting clipped by the fixed 44 px box —
+   that's what was hiding most of the "Target Genome" option text. */
+.input-column .setting-select,
+.input-column .gene-input-large,
+.input-column .sequence-textarea-large,
+.input-column .protein-select {
+    width: 100% !important;
+    height: auto !important;
+    font-size: 1.0625rem !important;
+    padding: 0.85rem 1rem !important;
+    box-sizing: border-box !important;
+}
+
+/* Submit button */
+.input-column .submit-btn {
+    font-size: 1.125rem !important;
+    padding: 1rem 1.25rem !important;
+}
+
+/* =====================================================
+   STICKY FOOTER  (tool, genes, docs, team)
+   --------------------------------------------------
+   On pages where the body content is shorter than the
+   viewport (notably the tool landing page before the
+   user runs anything), the footer was floating in the
+   middle of the screen with blank space below it. Make
+   <body> a flex column and push the footer to the
+   bottom with margin-top: auto so it always sticks to
+   the bottom edge regardless of content length.
+
+   Scoped with :has(> footer) so it ONLY applies to
+   pages where <footer> is a direct child of <body>
+   (tool / genes / docs / team). The home page nests
+   its footer inside .home-shell and already handles
+   sticky-footer behaviour itself, so we skip it here
+   to avoid stacking two min-height:100vh containers.
+   ===================================================== */
+body:has(> footer.footer),
+body:has(> .footer) {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+    /* border-box so the 56px navbar padding-top counts INSIDE
+       the 100vh min-height instead of stacking on top of it
+       (otherwise the page is taller than the viewport by 56px
+       and produces a tiny phantom scrollbar even when content
+       fits). */
+    box-sizing: border-box !important;
+}
+
+body > .footer,
+body > footer.footer {
+    margin-top: auto !important;
+}
+
+/* =====================================================
+   FINAL OVERRIDE — TOOL PAGE EDGE-TO-EDGE CARDS
+   --------------------------------------------------
+   Placed at the very end of the stylesheet so cascade
+   order is on our side regardless of specificity. The
+   tool page (.container.wide-container) gets nuked to
+   nearly full-viewport width, the older 1600 px cap +
+   1200 px min-width + 2 rem padding rules from above
+   are all overridden here. Two input cards (.input-column)
+   sit side-by-side filling the page with only a tiny
+   gap between them and minimal outer gutter.
+   ===================================================== */
+.container.wide-container {
+    /* Edge-to-edge, matching the tool/results page (.container:has(#results)).
+       The /offtargets (primer + off-target) page only carries .wide-container,
+       not #results, so without this it was being capped narrow here. */
+    max-width: calc(100vw - 0.5rem) !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding-left: 0.25rem !important;
+    padding-right: 0.25rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}
+
+.container.wide-container .input-container {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1.25rem !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 0 var(--space-5) 0 !important;
+}
+
+.container.wide-container .input-column {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 2rem 2.25rem !important;
+    box-sizing: border-box !important;
+}
+

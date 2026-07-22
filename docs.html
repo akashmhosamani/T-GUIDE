@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - T-GUIDE</title>
+    <link rel="stylesheet" href="static/css/nav_style.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <style>
+        .docs-wrapper {
+            background-color: #f1f5f9; /* Slightly darker background to make content pop */
+            min-height: calc(100vh - 56px);
+            padding: 2rem 1.5rem;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .docs-container {
+            max-width: 1150px; /* Increased width to reduce side gaps */
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem 3rem; /* Optimized padding */
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .docs-header {
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid #1e3a5f;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .docs-header h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .docs-header p {
+            color: #64748b;
+            font-size: 1rem;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Modern Navigation Strip */
+        .docs-nav {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 0.75rem 1.5rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .docs-nav a {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #64748b;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.2s;
+        }
+
+        .docs-nav a:hover {
+            color: #1e3a5f;
+        }
+
+        /* Section Layout */
+        .doc-section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 100px;
+        }
+
+        .section-heading-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-heading-wrap h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .section-line {
+            height: 1px;
+            background: #e2e8f0;
+            flex: 1;
+        }
+
+        .doc-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .doc-text p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #475569;
+            margin-bottom: 1.25rem;
+            text-align: justify;
+        }
+
+        .doc-text ul {
+            padding-left: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .doc-text li {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+        }
+
+        .doc-text strong {
+            color: #1e3a5f;
+            font-weight: 700;
+        }
+
+        /* Themed Boxes */
+        .feature-block {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .feature-block h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .feature-block p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .note-box {
+            background: #f0f7ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1.25rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        .note-box p {
+            margin: 0;
+            color: #1e40af;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Compact Table Style */
+        .minimal-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            background: white;
+        }
+
+        .minimal-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            background: #f1f5f9;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+        }
+
+        .minimal-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+        }
+
+        .tag-minimal {
+            font-family: 'JetBrains Mono', monospace;
+            background: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: #e11d48;
+            font-weight: 600;
+        }
+
+        /* Scrollable Table Container */
+        .scrollable-table-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-top: 1rem;
+            background: white;
+        }
+
+        .scrollable-table-container .minimal-table {
+            margin-top: 0;
+        }
+
+        .scrollable-table-container thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 1px 0 #e2e8f0;
+        }
+
+        @media (max-width: 1000px) {
+            .doc-content-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .docs-container { padding: 2rem; }
+        }
+    </style>
+
+    <style>
+        #initialLoader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: #f8fafc; z-index: 9999; display: flex; 
+            flex-direction: column; align-items: center; justify-content: center; 
+            font-family: sans-serif;
+        }
+        .loader-spinner {
+            width: 40px; height: 40px; border: 4px solid #e2e8f0; 
+            border-top-color: #1e3a5f; border-radius: 50%; 
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <img src="static/images/logos/Tool_logo.png" alt="Logo" class="logo-img"> T-GUIDE
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="tool.html">Tool</a></li>
+                <li><a href="genes.html">Genes</a></li>
+                <li><a href="docs.html" class="active">Docs</a></li>
+                <li><a href="team.html">Team</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="docs-wrapper">
+        <div class="docs-container">
+            <header class="docs-header">
+                <h1>Documentation</h1>
+                <p>Technical Reference Guide</p>
+            </header>
+
+            <nav class="docs-nav">
+                <a href="#overview">Overview</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#analysis">Analysis</a>
+                <a href="#genomics">Genomics</a>
+                <a href="#validation">Validation</a>
+            </nav>
+
+            <section id="overview" class="doc-section">
+                <div class="section-heading-wrap">
+                    <h2>Platform Overview</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="doc-content-grid">
+                    <div class="doc-text">
+                        <p>T-GUIDE is a bioinformatics platform for the design and analysis of TnpB-mediated genome editing guides. The system identifies target sites, predicts on-target efficiency using deep learning models, and evaluates genome-wide specificity via Cas-OFFinder. It further automates the generation of experimental validation primers.</p>
+                    </div>
+                    <div class="doc-text">
+                        <p>The system provides quantitative metrics for the efficiency and specificity of proposed guide RNAs, facilitating high-precision targeting across a broad spectrum of species and ortholog variants.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="workflow" class="doc-section">
+                <div class="section-heading-wrap">
+                    <h2>Design Workflow</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="doc-content-grid">
+                    <div class="doc-text">
+                        <h3>Four-Step Process</h3>
+                        <ul>
+                            <li><strong>1. Select Genome:</strong> Choose from a wide range of high-quality genomes spanning vertebrates, plants, and microbial systems.</li>
+                            <li><strong>2. Select Variant:</strong> Pick the specific ortholog you are using. Each variant has a unique TAM requirement.</li>
+                            <li><strong>3. Define Target:</strong> Enter a standard Gene Symbol, paste raw DNA, or fetch via NCBI Accession.</li>
+                            <li><strong>4. Analyze Results:</strong> Generate a list of guides sorted by efficiency and checked for off-targets.</li>
+                        </ul>
+                    </div>
+                    <div class="feature-block">
+                        <h3>Input Flexibility</h3>
+                        <p>T-GUIDE accepts standard gene symbols (e.g., BRCA1) and automatically retrieves coordinates. For non-coding regions or custom constructs, raw sequence input allows for precise control over the target area.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analysis" class="doc-section">
+                <div class="section-heading-wrap">
+                    <h2>Activity & Specificity</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="doc-content-grid">
+                    <div class="doc-text">
+                        <h3>CNN Efficiency Scoring</h3>
+                        <p>Efficiency prediction is powered by a Convolutional Neural Network (CNN) trained on experimentally verified TnpB screening data. The model produces an activity score (0-100) based on the 20nt spacer and flanking genomic context.</p>
+                        <div class="note-box">
+                            <p>Recommended: Select guides with scores >50 and GC content between 40-60%.</p>
+                        </div>
+                    </div>
+                    <div class="doc-text">
+                        <h3>Cas-OFFinder Integration</h3>
+                        <p>Genome-wide specificity is evaluated for every identified guide. The results table provides a mismatch matrix (MM0 to MM3), allowing users to prioritize guides with zero or minimal off-target risks across the selected genome.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="genomics" class="doc-section">
+                <div class="section-heading-wrap">
+                    <h2>Genomes & Variants</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="doc-content-grid">
+                    <div class="doc-text">
+                        <p>We support an extensive collection of high-quality genomes sourced from Ensembl Release 109 and NCBI. Each genome is indexed for rapid sequence retrieval and off-target screening.</p>
+                        <div class="scrollable-table-container">
+                            <table class="minimal-table">
+                                <thead>
+                                    <tr>
+                                        <th>Common Name</th>
+                                        <th>Scientific Name</th>
+                                        <th>Accession ID</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="background: #f8fafc;"><td colspan="3" style="font-weight: 800; color: #1e3a5f; font-size: 0.75rem; letter-spacing: 0.05em;">VERTEBRATES & METAZOA</td></tr>
+                                    <tr><td><strong>Human</strong></td><td>Homo sapiens</td><td><span class="tag-minimal">GCA_000001405</span></td></tr>
+                                    <tr><td><strong>Mouse</strong></td><td>Mus musculus</td><td><span class="tag-minimal">GCA_000001635</span></td></tr>
+                                    <tr><td><strong>Rat</strong></td><td>Rattus norvegicus</td><td><span class="tag-minimal">GCA_000001895</span></td></tr>
+                                    <tr><td><strong>Zebrafish</strong></td><td>Danio rerio</td><td><span class="tag-minimal">GCA_000002035</span></td></tr>
+                                    <tr><td><strong>Cow</strong></td><td>Bos taurus</td><td><span class="tag-minimal">GCA_002263795</span></td></tr>
+                                    <tr><td><strong>Pig</strong></td><td>Sus scrofa</td><td><span class="tag-minimal">GCA_000003025</span></td></tr>
+                                    <tr><td><strong>Fruit Fly</strong></td><td>Drosophila melanogaster</td><td><span class="tag-minimal">GCA_000001215</span></td></tr>
+                                    <tr><td><strong>Roundworm</strong></td><td>Caenorhabditis elegans</td><td><span class="tag-minimal">GCA_000002985</span></td></tr>
+
+                                    <tr style="background: #f8fafc;"><td colspan="3" style="font-weight: 800; color: #1e3a5f; font-size: 0.75rem; letter-spacing: 0.05em;">PLANTS</td></tr>
+                                    <tr><td><strong>Thale Cress</strong></td><td>Arabidopsis thaliana</td><td><span class="tag-minimal">GCA_000001735</span></td></tr>
+                                    <tr><td><strong>Rice Japonica</strong></td><td>Oryza sativa</td><td><span class="tag-minimal">GCA_001433935</span></td></tr>
+                                    <tr><td><strong>Rice Indica</strong></td><td>Oryza indica</td><td><span class="tag-minimal">GCA_000004655</span></td></tr>
+                                    <tr><td><strong>Corn / Maize</strong></td><td>Zea mays</td><td><span class="tag-minimal">GCA_902167145</span></td></tr>
+                                    <tr><td><strong>Wheat</strong></td><td>Triticum aestivum</td><td><span class="tag-minimal">GCA_900519105</span></td></tr>
+                                    <tr><td><strong>Sorghum</strong></td><td>Sorghum bicolor</td><td><span class="tag-minimal">GCA_000003195</span></td></tr>
+                                    <tr><td><strong>Barley</strong></td><td>Hordeum vulgare</td><td><span class="tag-minimal">GCA_904849725</span></td></tr>
+                                    <tr><td><strong>Tomato</strong></td><td>Solanum lycopersicum</td><td><span class="tag-minimal">GCA_000188115</span></td></tr>
+                                    <tr><td><strong>Potato</strong></td><td>Solanum tuberosum</td><td><span class="tag-minimal">GCA_000226075</span></td></tr>
+                                    <tr><td><strong>Field Mustard</strong></td><td>Brassica rapa</td><td><span class="tag-minimal">GCA_000309985</span></td></tr>
+                                    <tr><td><strong>Mung Bean</strong></td><td>Vigna radiata</td><td><span class="tag-minimal">GCA_000741045</span></td></tr>
+                                    <tr><td><strong>Green Foxtail</strong></td><td>Setaria viridis</td><td><span class="tag-minimal">GCA_000347855</span></td></tr>
+                                    <tr><td><strong>Banana</strong></td><td>Musa acuminata</td><td><span class="tag-minimal">GCA_000313855</span></td></tr>
+                                    <tr><td><strong>Cassava</strong></td><td>Manihot esculenta</td><td><span class="tag-minimal">GCA_001659605</span></td></tr>
+
+                                    <tr style="background: #f8fafc;"><td colspan="3" style="font-weight: 800; color: #1e3a5f; font-size: 0.75rem; letter-spacing: 0.05em;">FUNGI</td></tr>
+                                    <tr><td><strong>Yeast</strong></td><td>Saccharomyces cerevisiae</td><td><span class="tag-minimal">GCA_000146045</span></td></tr>
+                                    <tr><td><strong>Fission Yeast</strong></td><td>Schizosaccharomyces pombe</td><td><span class="tag-minimal">GCA_000002945</span></td></tr>
+                                    <tr><td><strong>Rice Blast Fungus</strong></td><td>Pyricularia oryzae</td><td><span class="tag-minimal">GCA_000002495</span></td></tr>
+                                    <tr><td><strong>Aspergillus nidulans</strong></td><td>Aspergillus nidulans</td><td><span class="tag-minimal">GCA_000011425</span></td></tr>
+                                    <tr><td><strong>Candida albicans</strong></td><td>Candida albicans</td><td><span class="tag-minimal">GCA_000182965</span></td></tr>
+                                    <tr><td><strong>Neurospora crassa</strong></td><td>Neurospora crassa</td><td><span class="tag-minimal">GCA_000182925</span></td></tr>
+                                    <tr><td><strong>Fusarium graminearum</strong></td><td>Fusarium graminearum</td><td><span class="tag-minimal">GCA_900044135</span></td></tr>
+                                    <tr><td><strong>Botrytis cinerea</strong></td><td>Botrytis cinerea</td><td><span class="tag-minimal">GCA_000832945</span></td></tr>
+
+                                    <tr style="background: #f8fafc;"><td colspan="3" style="font-weight: 800; color: #1e3a5f; font-size: 0.75rem; letter-spacing: 0.05em;">PROTISTS</td></tr>
+                                    <tr><td><strong>Potato Blight</strong></td><td>Phytophthora infestans</td><td><span class="tag-minimal">GCA_000142945</span></td></tr>
+
+                                    <tr style="background: #f8fafc;"><td colspan="3" style="font-weight: 800; color: #1e3a5f; font-size: 0.75rem; letter-spacing: 0.05em;">BACTERIA</td></tr>
+                                    <tr><td><strong>E. coli K12</strong></td><td>Escherichia coli</td><td><span class="tag-minimal">GCA_000005845</span></td></tr>
+                                    <tr><td><strong>Bacillus subtilis</strong></td><td>Bacillus subtilis</td><td><span class="tag-minimal">GCA_000009045</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="doc-text">
+                        <p>An extensive collection of TnpB variants are supported, each with specific Transposon-Associated Motif (TAM) requirements for precise editing.</p>
+                        <div class="scrollable-table-container">
+                            <table class="minimal-table">
+                                <thead>
+                                    <tr>
+                                        <th>TnpB Variant</th>
+                                        <th>Organism</th>
+                                        <th>TAM (5')</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>ISEfa4</strong></td><td>Enterococcus faecium</td><td><span class="tag-minimal">TTTA</span></td></tr>
+                                    <tr><td><strong>ISAs26</strong></td><td>Aeromonas salmonicida</td><td><span class="tag-minimal">CCAT</span></td></tr>
+                                    <tr><td><strong>ISCpe2</strong></td><td>Clostridium perfringens</td><td><span class="tag-minimal">TTTAT</span></td></tr>
+                                    <tr><td><strong>ISMma22</strong></td><td>Methanosarcina mazei</td><td><span class="tag-minimal">TTTAG</span></td></tr>
+                                    <tr><td><strong>ISBce3</strong></td><td>Bacillus cereus</td><td><span class="tag-minimal">TTAC</span></td></tr>
+                                    <tr><td><strong>ISBth16</strong></td><td>Bacillus thuringiensis</td><td><span class="tag-minimal">TTTA</span></td></tr>
+                                    <tr><td><strong>ISAeme8</strong></td><td>Aeromonas media</td><td><span class="tag-minimal">TTAG</span></td></tr>
+                                    <tr><td><strong>IS605</strong></td><td>Helicobacter pylori</td><td><span class="tag-minimal">TTTAA</span></td></tr>
+                                    <tr><td><strong>ISTfu1</strong></td><td>Thermobifida fusca</td><td><span class="tag-minimal">TGAT</span></td></tr>
+                                    <tr><td><strong>ISCco1</strong></td><td>Campylobacter coli</td><td><span class="tag-minimal">TTAT</span></td></tr>
+                                    <tr><td><strong>ISLjo5</strong></td><td>Lactobacillus johnsonii</td><td><span class="tag-minimal">TTTAA</span></td></tr>
+                                    <tr><td><strong>ISSto1</strong></td><td>Sulfurisphaera tokodaii</td><td><span class="tag-minimal">TGAC</span></td></tr>
+                                    <tr><td><strong>ISSoc3</strong></td><td>Synechococcus sp.</td><td><span class="tag-minimal">CCAT</span></td></tr>
+                                    <tr><td><strong>ISTel2</strong></td><td>Thermosynechococcus elongatus</td><td><span class="tag-minimal">TGAC</span></td></tr>
+                                    <tr><td><strong>ISSis2</strong></td><td>Sulfolobus islandicus</td><td><span class="tag-minimal">TGAC</span></td></tr>
+                                    <tr><td><strong>ISCbt1</strong></td><td>Clostridium botulinum</td><td><span class="tag-minimal">TTAC</span></td></tr>
+                                    <tr><td><strong>ISNsp3</strong></td><td>Nostoc sp.</td><td><span class="tag-minimal">TTAC</span></td></tr>
+                                    <tr><td><strong>ISMac7</strong></td><td>Methanosarcina acetivorans</td><td><span class="tag-minimal">TTTAT</span></td></tr>
+                                    <tr><td><strong>ISHp608</strong></td><td>Helicobacter pylori</td><td><span class="tag-minimal">TTAC</span></td></tr>
+                                    <tr><td><strong>ISHma12</strong></td><td>Haloarcula marismortui</td><td><span class="tag-minimal">TTTAG</span></td></tr>
+                                    <tr><td><strong>ISClte2</strong></td><td>Clostridium tetani</td><td><span class="tag-minimal">TTTAC</span></td></tr>
+                                    <tr><td><strong>ISSen6</strong></td><td>Salmonella enterica</td><td><span class="tag-minimal">CCAT</span></td></tr>
+                                    <tr><td><strong>IS606</strong></td><td>Helicobacter pylori</td><td><span class="tag-minimal">TTTAT</span></td></tr>
+                                    <tr><td><strong>ISMba17</strong></td><td>Methanosarcina barkeri</td><td><span class="tag-minimal">TTTAT</span></td></tr>
+                                    <tr><td><strong>ISKpn69</strong></td><td>Klebsiella pneumoniae</td><td><span class="tag-minimal">CCAT</span></td></tr>
+                                    <tr><td><strong>ISCsa5</strong></td><td>Caldicellulosiruptor saccharolyticus</td><td><span class="tag-minimal">TTTTA</span></td></tr>
+                                    <tr><td><strong>ISHwa17</strong></td><td>Haloquadratum walsbyi</td><td><span class="tag-minimal">TCTA</span></td></tr>
+                                    <tr><td><strong>ISNamo18</strong></td><td>Natronomonas moolapensis</td><td><span class="tag-minimal">TGAT</span></td></tr>
+                                    <tr><td><strong>ISCbt2</strong></td><td>Clostridium botulinum</td><td><span class="tag-minimal">TACAT</span></td></tr>
+                                    <tr><td><strong>ISDge10</strong></td><td>Deinococcus geothermalis</td><td><span class="tag-minimal">TTAT</span></td></tr>
+                                    <tr><td><strong>ISEc41</strong></td><td>Escherichia coli</td><td><span class="tag-minimal">CCAT</span></td></tr>
+                                    <tr><td><strong>ISNsp2</strong></td><td>Nostoc sp.</td><td><span class="tag-minimal">TTAC</span></td></tr>
+                                    <tr><td><strong>ISRor9</strong></td><td>Raoultella ornithinolytica</td><td><span class="tag-minimal">TTAA</span></td></tr>
+                                    <tr><td><strong>ISAba30</strong></td><td>Acinetobacter baumannii</td><td><span class="tag-minimal">TGAC</span></td></tr>
+                                    <tr><td><strong>ISCysp13</strong></td><td>Cyanothece sp.</td><td><span class="tag-minimal">TGAA</span></td></tr>
+                                    <tr><td><strong>ISMmu1</strong></td><td>Mitsuokella multacida</td><td><span class="tag-minimal">TTCAA</span></td></tr>
+                                    <tr><td><strong>ISNsp7</strong></td><td>Nostoc sp. NIES-4103</td><td><span class="tag-minimal">TTAG</span></td></tr>
+                                    <tr><td><strong>ISAam1</strong></td><td>Anoxybacillus amylolyticus</td><td><span class="tag-minimal">TTTAA</span></td></tr>
+                                    <tr><td><strong>ISTva1</strong></td><td>Trichormus variabilis</td><td><span class="tag-minimal">TTGAT</span></td></tr>
+                                    <tr><td><strong>ISClsp11</strong></td><td>Clostridium sp.</td><td><span class="tag-minimal">TTAA</span></td></tr>
+                                    <tr><td><strong>ISYmu1</strong></td><td>Youngiibacter multivorans</td><td><span class="tag-minimal">TTGAT</span></td></tr>
+                                    <tr><td><strong>ISVgsp2</strong></td><td>Vagococcus sp.</td><td><span class="tag-minimal">TTAT</span></td></tr>
+                                    <tr><td><strong>ISBsp10</strong></td><td>Bacillus sp.</td><td><span class="tag-minimal">TTTAT</span></td></tr>
+                                    <tr><td><strong>ISCath1</strong></td><td>C. thermoamylovorans</td><td><span class="tag-minimal">TTTAT</span></td></tr>
+                                    <tr><td><strong>ISCytsp1</strong></td><td>Cytobacillus sp.</td><td><span class="tag-minimal">TTTAA</span></td></tr>
+                                    <tr><td><strong>ISCvi1</strong></td><td>Clostridium vitabionis</td><td><span class="tag-minimal">TTAT</span></td></tr>
+                                    <tr><td><strong>ISCvi2</strong></td><td>Clostridium vitabionis</td><td><span class="tag-minimal">TTTAA</span></td></tr>
+                                    <tr><td><strong>ISAepa1</strong></td><td>Aeribacillus pallidus</td><td><span class="tag-minimal">TTAA</span></td></tr>
+                                    <tr><td><strong>ISViha1</strong></td><td>V. halodenitrificans</td><td><span class="tag-minimal">TTAT</span></td></tr>
+                                    <tr><td><strong>ISCno2</strong></td><td>Clostridium novyi</td><td><span class="tag-minimal">TTTAA</span></td></tr>
+                                    <tr><td><strong>ISDra2</strong></td><td>Deinococcus radiodurans</td><td><span class="tag-minimal">TTGAT</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="validation" class="doc-section">
+                <div class="section-heading-wrap">
+                    <h2>Experimental Validation</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="doc-content-grid">
+                    <div class="doc-text">
+                        <h3>Automated Primer Design</h3>
+                        <p>T-GUIDE generates PCR validation primers for every guide RNA using the Primer3 engine. Pairs are optimized for a 60°C melting temperature and amplicon sizes between 250-350 bp, facilitating rapid gel or sequencing-based validation.</p>
+                    </div>
+                    <div class="doc-text">
+                        <h3>Genome Visualization</h3>
+                        <p>An interactive browser visualizes guide distribution across gene structures (exons and introns). This helps in selecting targets that maximize the likelihood of functional modifications.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Universal Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-institutes-strip">
+                    <img src="static/images/logos/ICAR_logo.png" alt="ICAR" class="footer-mini-logo">
+                    <img src="static/images/logos/IASRI_logo.png" alt="ICAR-IASRI" class="footer-mini-logo">
+                    <img src="static/images/logos/CRRI_logo.jpg" alt="ICAR-NRRI" class="footer-mini-logo">
+                    <img src="static/images/logos/IARI_logo.png" alt="ICAR-IARI" class="footer-mini-logo">
+                </div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-tool-info">
+                    <img src="static/images/logos/Tool_logo.png" alt="T-GUIDE" class="footer-tool-logo-small">
+                    <span class="footer-tool-name-small">T-GUIDE</span>
+                </div>
+                <div class="footer-copyright">TnpB Guide RNA Identification and Analysis Platform</div>
+            </div>
+            <div class="footer-globe">
+                <div id="globe-el"></div>
+                <div class="footer-visit-count">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <strong id="visitNum">—</strong>&nbsp;visits
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://unpkg.com/globe.gl/dist/globe.gl.min.js"></script>
+    <script>
+        fetch('/api/visitor_count', { method: 'POST' })
+            .then(r => r.json())
+            .then(d => { const el = document.getElementById('visitNum'); if (el) el.textContent = d.count.toLocaleString(); })
+            .catch(() => {});
+        const globe = Globe({ animateIn: false })
+            .width(90).height(90)
+            .backgroundColor('rgba(0,0,0,0)')
+            .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+            .pointColor(() => '#f97316')
+            .pointRadius(2)
+            .pointAltitude(0.06)
+            .pointsTransitionDuration(0)
+            (document.getElementById('globe-el'));
+        globe.controls().autoRotate = true;
+        globe.controls().autoRotateSpeed = 2.0;
+        globe.controls().enableZoom = false;
+        globe.controls().enableRotate = false;
+        globe.pointOfView({ lat: 20, lng: 77, altitude: 1.8 });
+        fetch('/api/visitor_locations')
+            .then(r => r.json())
+            .then(locs => { globe.pointsData(locs.map(l => ({ lat: l.lat, lng: l.lon }))); })
+            .catch(() => {});
+    </script>
+</body>
+
+</html>

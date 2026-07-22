@@ -1,0 +1,54 @@
+No,TnpB_ortholog,Source_organism,TAM_5prime,TAM_length,Spacer_length,TAM_orientation
+1,TnpB ISAs2,Aeromonas methanosarcina,CCAT,4,20,5' upstream
+2,TnpB ISEc41,Escherichia coli,CCAT,4,20,5' upstream
+3,TnpB ISSoc3,Synechococcus sp.,CCAT,4,20,5' upstream
+4,TnpB ISkpn69,Klebsiella pneumoniae,CCAT,4,20,5' upstream
+5,TnpB ISsen1,Salmonella enterica,CCAT,4,20,5' upstream
+6,TnpB ISCbt2,Clostridium botulinum,TACAT,5,20,5' upstream
+7,TnpB ISHwa17,Haloquadratum walsbyi,TCTA,4,20,5' upstream
+8,TnpB ISCysp13,Cyanothece sp.,TGAA,4,20,5' upstream
+9,TnpB ISAba30,Acinetobacter baumannii,TGAC,4,20,5' upstream
+10,TnpB ISSco1,Salmonella enterica,TGAC,4,20,5' upstream
+11,TnpB ISTel2,Thermosynechococcus elongatus,TGAC,4,20,5' upstream
+12,TnpB ISis2,Sulfolobus islandicus,TGAC,4,20,5' upstream
+13,TnpB ISMan18,Natromonas pharaonis,TGAT,4,20,5' upstream
+14,TnpB ISTfu1,Thermobifida fusca,TGAT,4,20,5' upstream
+15,TnpB ISAam1,Anoxybacillus amylolyticus,TTAA,4,20,5' upstream
+16,TnpB ISAep0,Anaerobacillus salsus,TTAA,4,20,5' upstream
+17,TnpB ISClsp11,Clostridium sp. Marseille-P7770,TTAA,4,20,5' upstream
+18,TnpB ISRor9,Raoultella ornithinolytica,TTAA,4,20,5' upstream
+19,TnpB ISBce3,Bacillus cereus,TTAC,4,20,5' upstream
+20,TnpB ISCht1,Clostridium botulinum,TTAC,4,20,5' upstream
+21,TnpB ISHp608,Helicobacter pylori,TTAC,4,20,5' upstream
+22,TnpB ISNsp2,Nostoc sp.,TTAC,4,20,5' upstream
+23,TnpB ISNsp3,Nostoc sp.,TTAC,4,20,5' upstream
+24,TnpB ISAeme8,Aeromonas media,TTAG,4,20,5' upstream
+25,TnpB ISNsp7,Nostoc sp. NIES-4103,TTAG,4,20,5' upstream
+26,TnpB ISCco1,Campylobacter coli,TTAT,4,20,5' upstream
+27,TnpB ISCvi1,Clostridium vitiobionis,TTAT,4,20,5' upstream
+28,TnpB ISDge10,Deinococcus geothermalis,TTAT,4,20,5' upstream
+29,TnpB ISVga2,Vagococcus sp. BWB-3,TTAT,4,20,5' upstream
+30,TnpB ISViha1,Virgibacillus halodenitrificans,TTAT,4,20,5' upstream
+31,TnpB ISMmu1,Mitsuokella multacida,TTCAA,5,20,5' upstream
+32,TnpB ISDra2,Deinococcus radiodurans,TTGAT,5,20,5' upstream
+33,TnpB ISTva1,Trichormus variabilis NIES-23,TTGAT,5,20,5' upstream
+34,TnpB ISYmu1,Youngiibacter multivorans,TTGAT,5,20,5' upstream
+35,TnpB ISBh16,Bacillus thuringiensis,TTTA,4,20,5' upstream
+36,TnpB ISCsa5,Caldicellulosiruptor saccharolyticus,TTTA,4,20,5' upstream
+37,TnpB ISCysp1,Clyobacillus sp. QY-G,TTTA,4,20,5' upstream
+38,TnpB ISEfa4,Enterococcus faecium,TTTA,4,20,5' upstream
+39,TnpB IS605,Helicobacter pylori,TTTAA,5,20,5' upstream
+40,TnpB ISAam1-alt,Anoxybacillus amylolyticus,TTTAA,5,20,5' upstream
+41,TnpB ISCno2,Clostridium novyi,TTTAA,5,20,5' upstream
+42,TnpB ISCvi2,Clostridium vitiobionis,TTTAA,5,20,5' upstream
+43,TnpB ISHalt1,Halostagnicola larsenii,TTTAA,5,20,5' upstream
+44,TnpB ISLjo5,Lactobacillus johnsonii,TTTAA,5,20,5' upstream
+45,TnpB ISClte2,Clostridium tetani,TTTAC,5,20,5' upstream
+46,TnpB ISHma12,Haloarcula marismortui,TTTAG,5,20,5' upstream
+47,TnpB ISMma22,Methanosarcina mazei,TTTAG,5,20,5' upstream
+48,TnpB IS606,Helicobacter pylori,TTTAT,5,20,5' upstream
+49,TnpB ISBsp10,Bacillus sp. FJAT-49711,TTTAT,5,20,5' upstream
+50,TnpB ISCath1,Caldibacillus thermoamylovorans,TTTAT,5,20,5' upstream
+51,TnpB ISCpe2,Clostridium perfringens,TTTAT,5,20,5' upstream
+52,TnpB ISMac7,Methanosarcina acetivorans,TTTAT,5,20,5' upstream
+53,TnpB ISMba17,Methanosarcina barkeri,TTTAT,5,20,5' upstream

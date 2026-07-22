@@ -1,0 +1,279 @@
+================================================================================
+T-GUIDE GENOME 2BIT FILES REFERENCE
+================================================================================
+For each genome, download the FASTA file, decompress, and convert to 2bit.
+
+TOOL NEEDED: faToTwoBit from UCSC
+  conda install -c bioconda ucsc-fatotwobit
+
+CONVERSION COMMAND:
+  gunzip filename.fa.gz
+  faToTwoBit filename.fa outputname.2bit
+
+================================================================================
+VERTEBRATES (from ftp.ensembl.org)
+================================================================================
+
+1. HUMAN (you have: Homo_sapiens_GRCh38.2bit) ✓
+   Already downloaded
+
+2. MOUSE (you have: Mus_musculus_GRCm39.2bit) ✓
+   Already downloaded
+
+3. ZEBRAFISH (you have: Danio_rerio_GRCz11.2bit) ✓
+   Already downloaded
+
+4. RAT
+   FTP: https://ftp.ensembl.org/pub/current_fasta/rattus_norvegicus/dna/
+   Look for: Rattus_norvegicus.*.dna.toplevel.fa.gz (or primary_assembly)
+   Save as: Rat_rn6.2bit
+
+5. CHICKEN
+   FTP: https://ftp.ensembl.org/pub/current_fasta/gallus_gallus/dna/
+   Look for: Gallus_gallus.*.dna.toplevel.fa.gz
+   Save as: Gallus_gallus_galGal6.2bit
+
+6. COW
+   FTP: https://ftp.ensembl.org/pub/current_fasta/bos_taurus/dna/
+   Look for: Bos_taurus.*.dna.toplevel.fa.gz
+   Save as: Bos_taurus_bosTau9.2bit
+
+7. PIG
+   FTP: https://ftp.ensembl.org/pub/current_fasta/sus_scrofa/dna/
+   Look for: Sus_scrofa.*.dna.toplevel.fa.gz
+   Save as: Sus_scrofa_susScr3.2bit
+
+8. DROSOPHILA
+   FTP: https://ftp.ensembl.org/pub/current_fasta/drosophila_melanogaster/dna/
+   Look for: Drosophila_melanogaster.*.dna.toplevel.fa.gz
+   Save as: Drosophila_melanogaster_BDGP6.2bit
+
+9. C. ELEGANS
+   FTP: https://ftp.ensembl.org/pub/current_fasta/caenorhabditis_elegans/dna/
+   Look for: Caenorhabditis_elegans.*.dna.toplevel.fa.gz
+   Save as: Caenorhabditis_elegans_ce11.2bit
+
+================================================================================
+PLANTS (from ftp.ensemblgenomes.ebi.ac.uk/pub/plants/)
+================================================================================
+
+10. ARABIDOPSIS
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/arabidopsis_thaliana/dna/
+    Look for: Arabidopsis_thaliana.*.dna.toplevel.fa.gz
+    Save as: Arabidopsis_thaliana_TAIR10.2bit
+
+11. RICE (JAPONICA)
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/oryza_sativa/dna/
+    Look for: Oryza_sativa.*.dna.toplevel.fa.gz
+    Save as: Oryza_sativa_japonica_IRGSP-1.2bit
+
+12. RICE (INDICA)
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/oryza_indica/dna/
+    Look for: Oryza_indica.*.dna.toplevel.fa.gz
+    Save as: Oryza_sativa_indica_ASM465v1.2bit
+
+13. MAIZE/CORN
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/zea_mays/dna/
+    Look for: Zea_mays.*.dna.toplevel.fa.gz
+    Save as: Zea_mays_Zm-B73-REFERENCE-NAM-5.2bit
+
+14. WHEAT (LARGE ~15GB!)
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/triticum_aestivum/dna/
+    Look for: Triticum_aestivum.*.dna.toplevel.fa.gz
+    Save as: Triticum_aestivum_IWGSC.2bit
+
+15. SOYBEAN
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/glycine_max/dna/
+    Look for: Glycine_max.*.dna.toplevel.fa.gz
+    Save as: Glycine_max_Glycine_max_v2.2bit
+
+16. SORGHUM
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/sorghum_bicolor/dna/
+    Look for: Sorghum_bicolor.*.dna.toplevel.fa.gz
+    Save as: Sorghum_bicolor_Sorghum_bicolor_NCBIv3.2bit
+
+17. BARLEY
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/hordeum_vulgare/dna/
+    Look for: Hordeum_vulgare.*.dna.toplevel.fa.gz
+    Save as: Hordeum_vulgare_MorexV3_pseudomolecules_assembly.2bit
+
+18. TOMATO
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/solanum_lycopersicum/dna/
+    Look for: Solanum_lycopersicum.*.dna.toplevel.fa.gz
+    Save as: Solanum_lycopersicum_SL3.2bit
+
+19. POTATO
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/solanum_tuberosum/dna/
+    Look for: Solanum_tuberosum.*.dna.toplevel.fa.gz
+    Save as: Solanum_tuberosum_SolTub_3.2bit
+
+20. RAPESEED
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/brassica_napus/dna/
+    Look for: Brassica_napus.*.dna.toplevel.fa.gz
+    Save as: Brassica_napus_AST_PRJEB5043_v1.2bit
+
+21. FIELD MUSTARD
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/brassica_rapa/dna/
+    Look for: Brassica_rapa.*.dna.toplevel.fa.gz
+    Save as: Brassica_rapa_Brapa_1.2bit
+
+22. MUNG BEAN
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/vigna_radiata/dna/
+    Look for: Vigna_radiata.*.dna.toplevel.fa.gz
+    Save as: Vigna_radiata_Vradiata_ver6.2bit
+
+23. GREEN FOXTAIL
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/setaria_viridis/dna/
+    Look for: Setaria_viridis.*.dna.toplevel.fa.gz
+    Save as: Setaria_viridis_Setaria_viridis_v2.2bit
+
+24. BANANA
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/musa_acuminata/dna/
+    Look for: Musa_acuminata.*.dna.toplevel.fa.gz
+    Save as: Musa_acuminata_Musa_acuminata_v2.2bit
+
+25. CASSAVA
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/manihot_esculenta/dna/
+    Look for: Manihot_esculenta.*.dna.toplevel.fa.gz
+    Save as: Manihot_esculenta_M.2bit
+
+================================================================================
+FUNGI (from ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/)
+================================================================================
+
+26. YEAST (S. cerevisiae)
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/saccharomyces_cerevisiae/dna/
+    Look for: Saccharomyces_cerevisiae.*.dna.toplevel.fa.gz
+    Save as: Saccharomyces_cerevisiae_R64-1-1.2bit
+
+27. FISSION YEAST (S. pombe)
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/schizosaccharomyces_pombe/dna/
+    Look for: Schizosaccharomyces_pombe.*.dna.toplevel.fa.gz
+    Save as: Schizosaccharomyces_pombe.2bit
+
+28. RICE BLAST FUNGUS
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/pyricularia_oryzae/dna/
+    Look for: Pyricularia_oryzae.*.dna.toplevel.fa.gz
+    Save as: Magnaporthe_oryzae_MG8.2bit
+
+29. ASPERGILLUS NIDULANS
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/aspergillus_nidulans/dna/
+    Look for: Aspergillus_nidulans.*.dna.toplevel.fa.gz
+    Save as: Aspergillus_nidulans.2bit
+
+30. ASPERGILLUS NIGER
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/aspergillus_niger_cbs_513_88/dna/
+    Look for: Aspergillus_niger*.dna.toplevel.fa.gz
+    Save as: Aspergillus_niger.2bit
+
+31. CANDIDA ALBICANS
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/candida_albicans/dna/
+    Look for: Candida_albicans.*.dna.toplevel.fa.gz
+    Save as: Candida_albicans.2bit
+
+32. NEUROSPORA CRASSA
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/neurospora_crassa/dna/
+    Look for: Neurospora_crassa.*.dna.toplevel.fa.gz
+    Save as: Neurospora_crassa.2bit
+
+33. FUSARIUM GRAMINEARUM
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/fusarium_graminearum/dna/
+    Look for: Fusarium_graminearum.*.dna.toplevel.fa.gz
+    Save as: Fusarium_graminearum.2bit
+
+34. BOTRYTIS CINEREA
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/botrytis_cinerea/dna/
+    Look for: Botrytis_cinerea.*.dna.toplevel.fa.gz
+    Save as: Botrytis_cinerea.2bit
+
+================================================================================
+PROTISTS (from ftp.ensemblgenomes.ebi.ac.uk/pub/protists/)
+================================================================================
+
+35. POTATO BLIGHT
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/protists/current/fasta/phytophthora_infestans/dna/
+    Look for: Phytophthora_infestans.*.dna.toplevel.fa.gz
+    Save as: Phytophthora_infestans_ASM14294v1.2bit
+
+================================================================================
+BACTERIA (from ftp.ensemblgenomes.ebi.ac.uk/pub/bacteria/)
+================================================================================
+
+36. E. COLI K12
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/bacteria/current/fasta/bacteria_0_collection/escherichia_coli_str_k_12_substr_mg1655_gca_000005845/dna/
+    Look for: *.dna.toplevel.fa.gz
+    Save as: Escherichia_coli_K12_ASM584v2.2bit
+
+37. BACILLUS SUBTILIS
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/bacteria/current/fasta/bacteria_0_collection/bacillus_subtilis_subsp_subtilis_str_168_gca_000009045/dna/
+    Look for: *.dna.toplevel.fa.gz
+    Save as: Bacillus_subtilis_168.2bit
+
+38. PSEUDOMONAS AERUGINOSA
+    FTP: https://ftp.ensemblgenomes.ebi.ac.uk/pub/bacteria/current/fasta/bacteria_12_collection/pseudomonas_aeruginosa_pao1_gca_000006765/dna/
+    Look for: *.dna.toplevel.fa.gz
+    Save as: Pseudomonas_aeruginosa_PAO1.2bit
+
+================================================================================
+CONVERSION STEPS
+================================================================================
+
+1. Download the .fa.gz file from FTP link
+2. Decompress: gunzip filename.fa.gz
+3. Convert: faToTwoBit filename.fa outputname.2bit
+4. Move to genomes/ folder
+5. Delete the .fa file (keep .2bit)
+
+Example:
+  cd genomes/
+  wget [FTP_LINK]
+  gunzip Arabidopsis_thaliana.TAIR10.dna.toplevel.fa.gz
+  faToTwoBit Arabidopsis_thaliana.TAIR10.dna.toplevel.fa Arabidopsis_thaliana_TAIR10.2bit
+  rm Arabidopsis_thaliana.TAIR10.dna.toplevel.fa
+
+================================================================================
+SUMMARY OF 2BIT FILENAMES NEEDED
+================================================================================
+
+Place all files in: genomes/
+
+Homo_sapiens_GRCh38.2bit ✓ (you have)
+Mus_musculus_GRCm39.2bit ✓ (you have)
+Danio_rerio_GRCz11.2bit ✓ (you have)
+Rat_rn6.2bit
+Gallus_gallus_galGal6.2bit ✓ (you have)
+Bos_taurus_bosTau9.2bit
+Sus_scrofa_susScr3.2bit
+Drosophila_melanogaster_BDGP6.2bit
+Caenorhabditis_elegans_ce11.2bit
+Arabidopsis_thaliana_TAIR10.2bit
+Oryza_sativa_japonica_IRGSP-1.2bit
+Oryza_sativa_indica_ASM465v1.2bit
+Zea_mays_Zm-B73-REFERENCE-NAM-5.2bit
+Triticum_aestivum_IWGSC.2bit
+Glycine_max_Glycine_max_v2.2bit
+Sorghum_bicolor_Sorghum_bicolor_NCBIv3.2bit
+Hordeum_vulgare_MorexV3_pseudomolecules_assembly.2bit
+Solanum_lycopersicum_SL3.2bit
+Solanum_tuberosum_SolTub_3.2bit
+Brassica_napus_AST_PRJEB5043_v1.2bit
+Brassica_rapa_Brapa_1.2bit
+Vigna_radiata_Vradiata_ver6.2bit
+Setaria_viridis_Setaria_viridis_v2.2bit
+Musa_acuminata_Musa_acuminata_v2.2bit
+Manihot_esculenta_M.2bit
+Saccharomyces_cerevisiae_R64-1-1.2bit
+Schizosaccharomyces_pombe.2bit
+Magnaporthe_oryzae_MG8.2bit
+Aspergillus_nidulans.2bit
+Aspergillus_niger.2bit
+Candida_albicans.2bit
+Neurospora_crassa.2bit
+Fusarium_graminearum.2bit
+Botrytis_cinerea.2bit
+Phytophthora_infestans_ASM14294v1.2bit
+Escherichia_coli_K12_ASM584v2.2bit
+Bacillus_subtilis_168.2bit
+Pseudomonas_aeruginosa_PAO1.2bit
+
+================================================================================

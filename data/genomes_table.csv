@@ -1,0 +1,34 @@
+No,Common_Name,Species,Category,Assembly,NCBI_Accession,NCBI_Link,UCSC_Available,UCSC_Assembly,UCSC_Link,UCSC_Note
+1,Human,Homo sapiens,Animal,GRCh38,GCA_000001405,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000001405,Yes,hg38,https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38,
+2,Mouse,Mus musculus,Animal,GRCm39,GCA_000001635,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000001635,Yes,mm39,https://genome.ucsc.edu/cgi-bin/hgTracks?db=mm39,
+3,Rat,Rattus norvegicus,Animal,GRCr8,GCA_036323735,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_036323735,Yes,GCA_036323735.1,https://genome.ucsc.edu/h/GCA_036323735.1,
+4,Zebrafish,Danio rerio,Animal,GRCz11,GCA_000002035,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000002035,Yes,danRer11,https://genome.ucsc.edu/cgi-bin/hgTracks?db=danRer11,
+5,Cow,Bos taurus,Animal,ARS-UCD1.2,GCA_002263795,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_002263795,Yes,bosTau9,https://genome.ucsc.edu/cgi-bin/hgTracks?db=bosTau9,
+6,Pig,Sus scrofa,Animal,Sscrofa11.1,GCA_000003025,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000003025,Yes,susScr11,https://genome.ucsc.edu/cgi-bin/hgTracks?db=susScr11,
+7,Fruit Fly,Drosophila melanogaster,Animal,BDGP6,GCA_000001215,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000001215,Yes,dm6,https://genome.ucsc.edu/cgi-bin/hgTracks?db=dm6,
+8,Roundworm,Caenorhabditis elegans,Animal,WBcel235/ce11,GCA_000002985,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000002985,Yes,ce11,https://genome.ucsc.edu/cgi-bin/hgTracks?db=ce11,
+9,Thale Cress,Arabidopsis thaliana,Plant,TAIR10,GCA_000001735,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000001735,Yes,GCF_000001735.4,https://genome.ucsc.edu/h/GCF_000001735.4,
+10,Rice (Japonica),Oryza sativa,Plant,IRGSP-1.0,GCA_001433935,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_001433935,Yes,GCF_001433935.1,https://genome.ucsc.edu/h/GCF_001433935.1,
+11,Rice (Indica),Oryza sativa indica,Plant,ASM465v1,GCA_000004655,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000004655,No,,,The Rice Indica assembly (ASM465v1) is not in the UCSC Genome Browser.
+12,Maize,Zea mays,Plant,Zm-B73-NAM-5.0,GCA_902167145,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_902167145,Yes,GCF_902167145.1,https://genome.ucsc.edu/h/GCF_902167145.1,
+13,Wheat,Triticum aestivum,Plant,IWGSC,GCA_900519105,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_900519105,Yes,GCA_900519105.1,https://genome.ucsc.edu/h/GCA_900519105.1,
+14,Sorghum,Sorghum bicolor,Plant,Sorghum_bicolor_NCBIv3,GCA_000003195,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000003195,Yes,GCF_000003195.3,https://genome.ucsc.edu/h/GCF_000003195.3,
+15,Barley,Hordeum vulgare,Plant,MorexV3,GCA_904849725,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_904849725,Yes,GCF_904849725.1,https://genome.ucsc.edu/h/GCF_904849725.1,
+16,Tomato,Solanum lycopersicum,Plant,SL3.0,GCA_000188115,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000188115,Yes,GCF_000188115.4,https://genome.ucsc.edu/h/GCF_000188115.4,
+17,Potato,Solanum tuberosum,Plant,SolTub_3.0,GCA_000226075,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000226075,No,,,"UCSC's potato assembly is scaffold-level and doesn't line up with this chromosome-level build, so guide positions can't be mapped reliably."
+18,Field Mustard,Brassica rapa,Plant,Brapa_1.0,GCA_000309985,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000309985,Yes,GCF_000309985.2,https://genome.ucsc.edu/h/GCF_000309985.2,
+19,Mung Bean,Vigna radiata,Plant,Vradiata_ver6,GCA_000741045,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000741045,Yes,GCF_000741045.1,https://genome.ucsc.edu/h/GCF_000741045.1,
+20,Green Foxtail,Setaria viridis,Plant,Setaria_viridis_v2.0,GCA_005286985,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_005286985,Yes,GCF_005286985.2,https://genome.ucsc.edu/h/GCF_005286985.2,
+21,Banana,Musa acuminata,Plant,Musa_acuminata_v2,GCA_000313855,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000313855,No,,,UCSC hosts an older banana assembly (v1) that doesn't match this v2 build.
+22,Cassava,Manihot esculenta,Plant,Manihot_esculenta_v6,GCA_001659605,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_001659605,Yes,GCF_001659605.2,https://genome.ucsc.edu/h/GCF_001659605.2,
+23,Yeast,Saccharomyces cerevisiae,Fungi/Pathogen,R64-1-1,GCA_000146045,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000146045,Yes,sacCer3,https://genome.ucsc.edu/cgi-bin/hgTracks?db=sacCer3,
+24,Fission Yeast,Schizosaccharomyces pombe,Fungi/Pathogen,ASM294v2,GCA_000002945,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000002945,Yes,GCF_000002945.2,https://genome.ucsc.edu/h/GCF_000002945.2,
+25,Rice Blast,Pyricularia oryzae,Fungi/Pathogen,MG8,GCA_000002495,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000002495,Yes,GCF_000002495.2,https://genome.ucsc.edu/h/GCF_000002495.2,
+26,Aspergillus nidulans,Aspergillus nidulans,Fungi/Pathogen,ASM1142v1,GCA_000011425,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000011425,No,,,UCSC's A. nidulans assembly is scaffold-level and doesn't match this chromosome-level build.
+27,Candida albicans,Candida albicans,Fungi/Pathogen,ASM18296v3,GCA_000182965,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000182965,No,,,This C. albicans assembly can't be matched to UCSC's naming reliably yet.
+28,Neurospora crassa,Neurospora crassa,Fungi/Pathogen,NC12,GCA_000182925,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000182925,Yes,GCF_000182925.2,https://genome.ucsc.edu/h/GCF_000182925.2,
+29,Fusarium graminearum,Fusarium graminearum,Fungi/Pathogen,RR1,GCA_000240135,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000240135,No,,,This F. graminearum assembly can't be matched to UCSC's naming reliably yet.
+30,Botrytis cinerea,Botrytis cinerea,Fungi/Pathogen,ASM14353v4,GCA_000143535,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000143535,Yes,GCF_000143535.2,https://genome.ucsc.edu/h/GCF_000143535.2,
+31,Potato Blight,Phytophthora infestans,Fungi/Pathogen,ASM14294v1,GCA_000142945,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000142945,Yes,GCF_000142945.1,https://genome.ucsc.edu/h/GCF_000142945.1,
+32,E. coli,Escherichia coli K12,Bacteria,ASM584v2,GCA_000005845,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000005845,Yes,GCF_000005845.2,https://genome.ucsc.edu/h/GCF_000005845.2,
+33,Bacillus subtilis,Bacillus subtilis 168,Bacteria,ASM904v1,GCA_000009045,https://www.ncbi.nlm.nih.gov/datasets/genome/?search=GCA_000009045,Yes,GCF_000009045.1,https://genome.ucsc.edu/h/GCF_000009045.1,

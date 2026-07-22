@@ -1,0 +1,493 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-GUIDE | TnpB Guide RNA Design Tool</title>
+    <meta name="description" content="Design guide RNAs for TnpB and CRISPR-Cas systems across multiple genomes with off-target analysis.">
+    <link rel="stylesheet" href="static/css/nav_style.css">
+    <link rel="stylesheet" href="static/css/style.css?v=20260608a">
+</head>
+
+<body>
+    <div id="page-top" style="position: absolute; top: 0;"></div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <img src="static/images/logos/Tool_logo.png" alt="T-GUIDE Logo" class="logo-img">
+                T-GUIDE
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="tool.html" class="active">Tool</a></li>
+                <li><a href="genes.html">Genes</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="team.html">Team</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="initialLoader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f8fafc; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Inter', sans-serif;">
+        <div class="loader-spinner" style="width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: #1e3a5f; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        <p style="margin-top: 20px; color: #64748b; font-weight: 500; letter-spacing: 0.05em;">INITIALIZING T-GUIDE...</p>
+    </div>
+
+    <style>
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+
+    <div class="container wide-container">
+        <!-- Header with Logo and Title -->
+        <header id="mainHeader">
+            <h1 class="main-title">
+                <img src="static/images/logos/Tool_logo.png" alt="T-GUIDE Logo" class="header-logo">
+                T-GUIDE
+            </h1>
+            <p class="subtitle">A web tool for TnpB guide RNA design</p>
+        </header>
+
+        <!-- Main Input Section - Two Column Layout -->
+        <div class="input-container" style="display: none;">
+            <!-- Left Column - Sequence/Gene Input -->
+            <div class="input-column">
+                <h2 class="section-title">Enter Your Target</h2>
+
+                <!-- Input Type Toggle -->
+                <div class="input-toggle">
+                    <label class="toggle-option">
+                        <input type="radio" name="inputType" value="gene" checked onchange="switchInputMode('gene')">
+                        <span>Gene Symbol</span>
+                    </label>
+                    <label class="toggle-option">
+                        <input type="radio" name="inputType" value="sequence" onchange="switchInputMode('sequence')">
+                        <span>Paste Sequence</span>
+                    </label>
+                    <label class="toggle-option">
+                        <input type="radio" name="inputType" value="ncbi" onchange="switchInputMode('ncbi')">
+                        <span>NCBI Accession</span>
+                    </label>
+                </div>
+
+                <!-- Gene Input -->
+                <div id="geneInputSection" class="input-area">
+                    <div class="gene-input-wrapper">
+                        <input type="text" id="geneInput" class="gene-input-large" placeholder="e.g., BRCA1, TP53, EGFR"
+                            oninput="handleGeneInputChange(this.value)" autocomplete="off" />
+                        <div id="geneAutocomplete" class="autocomplete-dropdown"></div>
+                    </div>
+                    <div class="gene-input-help">
+                        <span class="help-icon" title="Gene symbol examples based on selected genome">ℹ️</span>
+                        <a href="genes.html" class="browse-genes-link" title="Browse gene database">Browse Genes →</a>
+                    </div>
+                </div>
+
+
+                <!-- Sequence Input (hidden by default) -->
+                <div id="seqInputSection" class="input-area" style="display: none;">
+                    <textarea id="seqInput" class="sequence-textarea-large" rows="10"
+                        placeholder="Paste DNA sequence here (FASTA or plain text)..."
+                        oninput="updateSeqStats()"></textarea>
+                    <div id="seqStats" class="sequence-stats">Length: 0 bp | GC: 0%</div>
+                </div>
+
+                <!-- NCBI Accession Input (hidden by default) -->
+                <div id="ncbiInputSection" class="input-area" style="display: none;">
+                    <div class="ncbi-fetch-row">
+                        <input type="text" id="ncbiAccession" class="gene-input-large"
+                            placeholder="e.g., NM_000546, NC_000017.11" />
+                        <button type="button" class="fetch-btn" onclick="fetchNCBI()">
+                            <span id="fetchBtnText">Fetch</span>
+                            <span id="fetchLoader" class="loader-small" style="display: none;"></span>
+                        </button>
+                    </div>
+                    <div id="ncbiStatus" class="ncbi-status"></div>
+                    <textarea id="ncbiSeqInput" class="sequence-textarea-large" rows="8"
+                        placeholder="Fetched sequence will appear here..." oninput="updateNCBISeqStats()"
+                        readonly></textarea>
+                    <div id="ncbiSeqStats" class="sequence-stats">Length: 0 bp | GC: 0%</div>
+                </div>
+            </div>
+
+            <!-- Right Column - Settings -->
+            <div class="input-column">
+
+                <!-- Species Selection -->
+                <div class="setting-block">
+                    <label class="setting-title">Target Genome</label>
+                    <select id="genomeSelect" class="protein-select">
+                        <optgroup label="Vertebrates & Metazoa">
+                            <option value="Homo_sapiens_GRCh38" selected>Human Homo_sapiens GCA_000001405</option>
+                            <option value="Mus_musculus_GRCm39">Mouse Mus_musculus GCA_000001635</option>
+                            <option value="Rat_rn6">Rat Rattus_norvegicus GRCr8 GCA_036323735</option>
+                            <option value="Danio_rerio_GRCz11">Zebrafish Danio_rerio GCA_000002035</option>
+                            <option value="Bos_taurus_bosTau9">Cow Bos_taurus GCA_002263795</option>
+                            <option value="Sus_scrofa_susScr3">Pig Sus_scrofa Sscrofa11.1 GCA_000003025</option>
+                            <option value="Drosophila_melanogaster_BDGP6">Fruit_Fly Drosophila_melanogaster
+                                GCA_000001215</option>
+                            <option value="Caenorhabditis_elegans_ce11">Roundworm Caenorhabditis_elegans GCA_000002985
+                            </option>
+                        </optgroup>
+                        <optgroup label="Plants">
+                            <option value="Arabidopsis_thaliana_TAIR10">Thale_Cress Arabidopsis_thaliana GCA_000001735
+                            </option>
+                            <option value="Oryza_sativa_japonica_IRGSP-1">Rice_Japonica Oryza_sativa GCA_001433935</option>
+                            <option value="Oryza_sativa_indica_ASM465v1">Rice_Indica Oryza_indica GCA_000004655</option>
+                            <option value="Zea_mays_Zm-B73-REFERENCE-NAM-5">Maize Zea_mays GCA_902167145</option>
+                            <option value="Triticum_aestivum_IWGSC">Wheat Triticum_aestivum GCA_900519105</option>
+                            <option value="Sorghum_bicolor_Sorghum_bicolor_NCBIv3">Sorghum Sorghum_bicolor GCA_000003195
+                            </option>
+                            <option value="Hordeum_vulgare_MorexV3_pseudomolecules_assembly">Barley Hordeum_vulgare
+                                GCA_904849725</option>
+                            <option value="Solanum_lycopersicum_SL3">Tomato Solanum_lycopersicum GCA_000188115</option>
+                            <option value="Solanum_tuberosum_SolTub_3">Potato Solanum_tuberosum GCA_000226075</option>
+                            <option value="Brassica_rapa_Brapa_1">Field_Mustard Brassica_rapa GCA_000309985</option>
+                            <option value="Vigna_radiata_Vradiata_ver6">Mung_Bean Vigna_radiata GCA_000741045</option>
+                            <option value="Setaria_viridis_Setaria_viridis_v2">Green_Foxtail Setaria_viridis
+                                GCA_005286985</option>
+                            <option value="Musa_acuminata_Musa_acuminata_v2">Banana Musa_acuminata GCA_000313855
+                            </option>
+                            <option value="Manihot_esculenta_M">Cassava Manihot_esculenta GCA_001659605</option>
+                        </optgroup>
+                        <optgroup label="Fungi">
+                            <option value="Saccharomyces_cerevisiae_R64-1-1">Yeast Saccharomyces_cerevisiae
+                                GCA_000146045</option>
+                            <option value="Schizosaccharomyces_pombe">Fission_Yeast Schizosaccharomyces_pombe
+                                GCA_000002945</option>
+                            <option value="Magnaporthe_oryzae_MG8">Rice_Blast Pyricularia_oryzae GCA_000002495</option>
+                            <option value="Aspergillus_nidulans">Aspergillus_nidulans ASM1142v1 GCA_000011425</option>
+                            <option value="Candida_albicans">Candida_albicans GCA_000182965</option>
+                            <option value="Neurospora_crassa">Neurospora_crassa GCA_000182925</option>
+                            <option value="Fusarium_graminearum">Fusarium_graminearum GCA_000240135</option>
+                            <option value="Botrytis_cinerea">Botrytis_cinerea GCA_000143535</option>
+                        </optgroup>
+                        <optgroup label="Protists">
+                            <option value="Phytophthora_infestans_ASM14294v1">Potato_Blight Phytophthora_infestans
+                                GCA_000142945</option>
+                        </optgroup>
+                        <optgroup label="Bacteria">
+                            <option value="Escherichia_coli_K12_ASM584v2">E_coli Escherichia_coli GCA_000005845</option>
+                            <option value="Bacillus_subtilis_168">Bacillus_subtilis GCA_000009045</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- TnpB Variant Selection -->
+                <div class="setting-block">
+                    <label class="setting-title">TnpB Variant (TAM Sequence)</label>
+                    <select id="proteinSelect" class="setting-select">
+                        <option value="tnpb_isdra2" selected>ISDra2 - Deinococcus radiodurans (TTGAT)</option>
+                        <option value="tnpb_isefa4">ISEfa4 - Enterococcus faecium (TTTA)</option>
+                        <option value="tnpb_isas2">ISAs26 - Aeromonas salmonicida (CCAT)</option>
+                        <option value="tnpb_iscpe2">ISCpe2 - Clostridium perfringens (TTTAT)</option>
+                        <option value="tnpb_ismma22">ISMma22 - Methanosarcina mazei (TTTAG)</option>
+                        <option value="tnpb_isbce3">ISBce3 - Bacillus cereus (TTAC)</option>
+                        <option value="tnpb_isbh16">ISBth16 - Bacillus thuringiensis (TTTA)</option>
+                        <option value="tnpb_isaeme8">ISAeme8 - Aeromonas media (TTAG)</option>
+                        <option value="tnpb_is605">IS605 - Helicobacter pylori (TTTAA)</option>
+                        <option value="tnpb_istfu1">ISTfu1 - Thermobifida fusca (TGAT)</option>
+                        <option value="tnpb_iscco1">ISCco1 - Campylobacter coli (TTAT)</option>
+                        <option value="tnpb_isljo5">ISLjo5 - Lactobacillus johnsonii (TTTAA)</option>
+                        <option value="tnpb_issco1">ISSto1 - Sulfurisphaera tokodaii (TGAC)</option>
+                        <option value="tnpb_issoc3">ISSoc3 - Synechococcus sp. (CCAT)</option>
+                        <option value="tnpb_istel2">ISTel2 - Thermosynechococcus elongatus (TGAC)</option>
+                        <option value="tnpb_isis2">ISSis2 - Sulfolobus islandicus (TGAC)</option>
+                        <option value="tnpb_ischt1">ISCbt1 - Clostridium botulinum (TTAC)</option>
+                        <option value="tnpb_isnsp3">ISNsp3 - Nostoc sp. (TTAC)</option>
+                        <option value="tnpb_ismac7">ISMac7 - Methanosarcina acetivorans (TTTAT)</option>
+                        <option value="tnpb_ishp608">ISHp608 - Helicobacter pylori (TTAC)</option>
+                        <option value="tnpb_ishma12">ISHma12 - Haloarcula marismortui (TTTAG)</option>
+                        <option value="tnpb_isclte2">ISClte2 - Clostridium tetani (TTTAC)</option>
+                        <option value="tnpb_issen1">ISSen6 - Salmonella enterica (CCAT)</option>
+                        <option value="tnpb_is606">IS606 - Helicobacter pylori (TTTAT)</option>
+                        <option value="tnpb_ismba17">ISMba17 - Methanosarcina barkeri (TTTAT)</option>
+                        <option value="tnpb_iskpn69">ISKpn69 - Klebsiella pneumoniae (CCAT)</option>
+                        <option value="tnpb_iscsa5">ISCsa5 - Caldicellulosiruptor saccharolyticus (TTTTA)</option>
+                        <option value="tnpb_ishwa17">ISHwa17 - Haloquadratum walsbyi (TCTA)</option>
+                        <option value="tnpb_isman18">ISNamo18 - Natronomonas moolapensis (TGAT)</option>
+                        <option value="tnpb_iscbt2">ISCbt2 - Clostridium botulinum (TACAT)</option>
+                        <option value="tnpb_isdge10">ISDge10 - Deinococcus geothermalis (TTAT)</option>
+                        <option value="tnpb_isec41">ISEc41 - Escherichia coli (CCAT)</option>
+                        <option value="tnpb_isnsp2">ISNsp2 - Nostoc sp. (TTAC)</option>
+                        <option value="tnpb_isror9">ISRor9 - Raoultella ornithinolytica (TTAA)</option>
+                        <option value="tnpb_isaba30">ISAba30 - Acinetobacter baumannii (TGAC)</option>
+                        <option value="tnpb_iscysp13">ISCysp13 - Cyanothece sp. (TGAA)</option>
+                        <option value="tnpb_ismmu1">ISMmu1 - Mitsuokella multacida (TTCAA)</option>
+                        <option value="tnpb_isnsp7">ISNsp7 - Nostoc sp. NIES-4103 (TTAG)</option>
+                        <option value="tnpb_isaam1_ttaa">ISAam1 - Anoxybacillus amylolyticus (TTTAA)</option>
+                        <option value="tnpb_istva1">ISTva1 - Trichormus variabilis NIES-23 (TTGAT)</option>
+                        <option value="tnpb_isclsp11">ISClsp11 - Clostridium sp. Marseille-P7770 (TTAA)</option>
+                        <option value="tnpb_isymu1">ISYmu1 - Youngiibacter multivorans (TTGAT)</option>
+                        <option value="tnpb_isvga2">ISVgsp2 - Vagococcus sp. BWB3-3 (TTAT)</option>
+                        <option value="tnpb_isbsp10">ISBsp10 - Bacillus sp. FJAT-49711 (TTTAT)</option>
+                        <option value="tnpb_iscath1">ISCath1 - Caldibacillus thermoamylovorans (TTTAT)</option>
+                        <option value="tnpb_iscysp1">ISCytsp1 - Cytobacillus sp. CY-G (TTTAA)</option>
+                        <option value="tnpb_iscvi1">ISCvi1 - Clostridium vitabionis (TTAT)</option>
+                        <option value="tnpb_iscvi2">ISCvi2 - Clostridium vitabionis (TTTAA)</option>
+                        <option value="tnpb_isaep0">ISAepa1 - Aeribacillus pallidus (TTAA)</option>
+                        <option value="tnpb_isviha1">ISViha1 - Virgibacillus halodenitrificans (TTAT)</option>
+                        <option value="tnpb_iscno2">ISCno2 - Clostridium novyi (TTTAA)</option>
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <button id="searchBtn" class="submit-btn" onclick="searchGene()">
+                    <span id="btnText">Run</span>
+                    <span id="btnLoader" class="loader" style="display: none;"></span>
+                </button>
+                <div id="errorMsg" class="error-message"></div>
+            </div>
+        </div>
+
+        <div id="jobDashboard" style="display: none;"></div>
+
+        <div id="results" class="results-section" style="display: none;">
+            <div class="results-header">
+                <div class="gene-info">
+                    <h2 id="geneName"></h2>
+                    <p id="geneDescription"></p>
+                    <div class="stats">
+                        <span class="stat"><strong>Length:</strong> <span id="chromosome"></span></span>
+                        <span class="stat"><strong>Length:</strong> <span id="location"></span></span>
+                        <span class="stat"><strong>Strand:</strong> <span id="strand"></span></span>
+                    </div>
+                </div>
+                <div class="guide-count">
+                    <div class="count-number" id="guideCount">0</div>
+                    <div class="count-label">Guides Found</div>
+                </div>
+            </div>
+
+            <div id="browserSection" class="genome-browser-section">
+                <div class="section-header" style="padding: 0.5rem 1rem;">
+                    <div class="quick-actions">
+                        <button onclick="resetView();" class="quick-btn">🔄 Reset</button>
+                        <button onclick="exportCSV();" class="quick-btn">📊 CSV</button>
+                        <button onclick="exportFASTA();" class="quick-btn">📄 FASTA</button>
+                    </div>
+                    <button onclick="openBrowser();" class="quick-btn" style="background: #2563eb; color: white; border-color: #2563eb;" title="Open current gene locus in UCSC Genome Browser with all guides loaded">Open in UCSC Genome Browser</button>
+                </div>
+                <div id="browserContent" class="browser-content">
+                    <div class="genome-browser-svg-container" id="browserContainer">
+                        <svg id="genomeBrowser" width="100%" height="380"></svg>
+                        <div id="tooltip" class="svg-tooltip"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guides-section">
+                <div class="section-header">
+                    <h3>📋 Guide RNA List (<span id="displayedCount">0</span> of <span id="totalCount">0</span>)
+                    </h3>
+                </div>
+                <div class="filter-toolbar">
+                    <div class="filter-group">
+                        <label for="locationFilter" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-right: 0.5rem;">Region:</label>
+                        <select id="locationFilter" onchange="applyFilters()">
+                            <option value="all">All</option>
+                            <option value="Exon">Exons</option>
+                            <option value="UTR">UTRs</option>
+                            <option value="Intron">Introns</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="guidesContainer">
+                    <!-- Table View -->
+                    <div id="tableView" class="table-container">
+                        <table class="guides-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">#</th>
+                                    <th rowspan="2">Sequence (5'→3')</th>
+                                    <th rowspan="2">Position</th>
+                                    <th rowspan="2">Strand</th>
+                                    <th rowspan="2">GC%</th>
+                                    <th colspan="2" class="group-header">Efficiency*</th>
+                                    <th colspan="4" class="group-header">Off-targets (Mismatches)**</th>
+                                    <th rowspan="2">Location (ID)</th>
+                                    <th rowspan="2">Actions</th>
+                                </tr>
+                                <tr>
+                                    <th title="CNN-based efficiency score">CNN (%)</th>
+                                    <th title="RNN-based efficiency score">RNN (%)</th>
+                                    <th title="0 Mismatches" class="mm-header">MM0</th>
+                                    <th title="1 Mismatch" class="mm-header">MM1</th>
+                                    <th title="2 Mismatches" class="mm-header">MM2</th>
+                                    <th title="3 Mismatches" class="mm-header">MM3</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guidesTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="pagination-controls">
+                    <div class="pagination-info">
+                        <span>Show:</span>
+                        <select id="pageSize" onchange="changePageSize()">
+                            <option value="25">25</option>
+                            <option value="50" selected>50</option>
+                            <option value="100">100</option>
+                            <option value="all">All</option>
+                        </select>
+                        <span>per page</span>
+                    </div>
+                    <div class="pagination-buttons">
+                        <button onclick="goToPage('first')" id="firstPageBtn">⟪</button>
+                        <button onclick="goToPage('prev')" id="prevPageBtn">‹</button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button onclick="goToPage('next')" id="nextPageBtn">›</button>
+                        <button onclick="goToPage('last')" id="lastPageBtn">⟫</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-footer-notes" style="margin-top: 3rem; font-size: 0.85rem; color: #64748b; line-height: 1.6; padding: 1.5rem; background: #ffffff; border-top: 1px solid #e2e8f0; border-radius: 0 0 12px 12px;">
+                <p style="margin-bottom: 0.5rem;"><strong>*Efficiency Models:</strong> Calculated using the TEEP TnpB model. <em>Reference: Marquart, K.F., et al. (2024). Effective genome editing with an enhanced ISDra2 TnpB system and deep learning-predicted ωRNAs. Nature Methods.</em></p>
+                <p><strong>**Off-target Analysis:</strong> Identified using Cas-OFFinder. <em>Reference: Bae, S., et al. (2014). Cas-OFFinder: a fast and versatile algorithm that searches for potential off-target sites of Cas9 RNA-guided endonucleases. Bioinformatics.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Off-Target Detail Modal -->
+    <div id="offTargetModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Off-Target Details for Guide #<span id="modalGuideNum"></span></h2>
+                <button class="modal-close" onclick="closeOffTargetModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info">
+                    <p><strong>Guide Sequence:</strong> <code id="modalGuideSeq"></code></p>
+                    <p><strong>Off-Target Sites Found:</strong> <span id="modalOffTargetCount">0</span> (within 4
+                        mismatches)</p>
+                </div>
+                <div class="offtarget-table-container">
+                    <table class="offtarget-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Chromosome</th>
+                                <th>Position</th>
+                                <th>Strand</th>
+                                <th>Mismatches</th>
+                                <th>Target Sequence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="offTargetTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeOffTargetModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Primer Detail Modal -->
+    <div id="primerModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: min(1400px, 95vw);">
+            <div class="modal-header">
+                <h2>Validation Primers</h2>
+                <button class="modal-close" onclick="closePrimerModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="primer-section" style="border: none; box-shadow: none; padding: 0;">
+                    <div class="primer-grid">
+                        <div class="primer-box">
+                            <span class="label">Forward Primer</span>
+                            <span class="primer-seq" id="modalPrimerLeft" style="font-size: 1.1em; color: var(--primary);"></span>
+                            <div class="primer-meta">
+                                Tm: <span id="modalPrimerLeftTm"></span>°C
+                            </div>
+                        </div>
+                        <div class="primer-box">
+                            <span class="label">Reverse Primer</span>
+                            <span class="primer-seq" id="modalPrimerRight" style="font-size: 1.1em; color: var(--primary);"></span>
+                            <div class="primer-meta">
+                                Tm: <span id="modalPrimerRightTm"></span>°C
+                            </div>
+                        </div>
+                        <div class="primer-box" style="border-left-color: #10b981;">
+                            <span class="label">Amplicon Size</span>
+                            <span class="value" id="modalPrimerProduct"></span>
+                            <div class="primer-meta" style="margin-top: 5px;">
+                                Suitable for PCR validation
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closePrimerModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-institutes-strip">
+                    <img src="static/images/logos/ICAR_logo.png" alt="ICAR" class="footer-mini-logo">
+                    <img src="static/images/logos/IASRI_logo.png" alt="ICAR-IASRI" class="footer-mini-logo">
+                    <img src="static/images/logos/CRRI_logo.jpg" alt="ICAR-NRRI" class="footer-mini-logo">
+                    <img src="static/images/logos/IARI_logo.png" alt="ICAR-IARI" class="footer-mini-logo">
+                </div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-tool-info">
+                    <img src="static/images/logos/Tool_logo.png" alt="T-GUIDE" class="footer-tool-logo-small">
+                    <span class="footer-tool-name-small">T-GUIDE</span>
+                </div>
+                <div class="footer-copyright">TnpB Guide RNA Identification and Analysis Platform</div>
+            </div>
+            <div class="footer-globe">
+                <div id="globe-el"></div>
+                <div class="footer-visit-count">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <strong id="visitNum">—</strong>&nbsp;visits
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="static/js/gene_search.js"></script>
+    <script src="static/js/script.js?v=20260611a"></script>
+    <script src="https://unpkg.com/globe.gl/dist/globe.gl.min.js"></script>
+    <script>
+        fetch('/api/visitor_count', { method: 'POST' })
+            .then(r => r.json())
+            .then(d => { const el = document.getElementById('visitNum'); if (el) el.textContent = d.count.toLocaleString(); })
+            .catch(() => {});
+        const globe = Globe({ animateIn: false })
+            .width(90).height(90)
+            .backgroundColor('rgba(0,0,0,0)')
+            .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+            .pointColor(() => '#f97316')
+            .pointRadius(2)
+            .pointAltitude(0.06)
+            .pointsTransitionDuration(0)
+            (document.getElementById('globe-el'));
+        globe.controls().autoRotate = true;
+        globe.controls().autoRotateSpeed = 2.0;
+        globe.controls().enableZoom = false;
+        globe.controls().enableRotate = false;
+        globe.pointOfView({ lat: 20, lng: 77, altitude: 1.8 });
+        fetch('/api/visitor_locations')
+            .then(r => r.json())
+            .then(locs => { globe.pointsData(locs.map(l => ({ lat: l.lat, lng: l.lon }))); })
+            .catch(() => {});
+    </script>
+    <script src="static/js/offtarget.js"></script>
+    <script src="static/js/ucsc_browser.js?v=20260610a"></script>
+</body>
+
+</html>

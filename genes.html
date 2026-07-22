@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gene Browser - T-GUIDE | TnpB Guide RNA Design Tool</title>
+    <meta name="description" content="Search and explore genes across multiple species for CRISPR guide RNA design.">
+    <link rel="stylesheet" href="static/css/nav_style.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <style>
+        /* =========================================
+           MODERN GENE BROWSER STYLES
+           ========================================= */
+        
+        /* Page Layout */
+        .genes-page-wrapper {
+            background-color: #f8fafc;
+            min-height: calc(100vh - 56px);
+            padding-bottom: 4rem;
+        }
+
+        .genes-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        /* Hero / Header Section */
+        .genes-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .genes-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.025em;
+            display: inline-block;
+            background: linear-gradient(120deg, #0f172a 0%, #1e3a5f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .genes-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Search Container - Floating Card Effect */
+        .search-container {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.25rem;
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.05), 
+                0 10px 15px -3px rgba(0, 0, 0, 0.05),
+                0 0 0 1px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 4rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-container:hover {
+            box-shadow: 
+                0 20px 25px -5px rgba(0, 0, 0, 0.05), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+        }
+
+        .search-form-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        /* Input Styling */
+        .search-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            margin-bottom: 0.6rem;
+            padding-left: 0.25rem;
+        }
+
+        /* Custom Select */
+        .select-wrapper {
+            position: relative;
+        }
+
+        .custom-select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            color: #1e293b;
+            background-color: #f1f5f9;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            appearance: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .custom-select:hover {
+            background-color: #e2e8f0;
+        }
+
+        .custom-select:focus {
+            outline: none;
+            border-color: #1e3a5f;
+            box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.1);
+            background-color: #fff;
+        }
+
+        /* Search Input Group */
+        .search-input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            padding-right: 120px;
+            font-size: 1.1rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #0f172a;
+            background-color: #f1f5f9;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #1e3a5f;
+            box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.1);
+            background-color: #fff;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            padding: 0.6rem 1.5rem;
+            background-color: #1e3a5f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .search-btn:hover {
+            background-color: #0f172a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .suggestion-chips {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .chip {
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .chip:hover {
+            background-color: #1e3a5f;
+            color: #fff;
+            border-color: #1e3a5f;
+            transform: translateY(-2px);
+        }
+
+        /* Tables - Uniform Modern Style */
+        .results-wrapper, .library-wrapper {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .section-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .section-title-modern {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .count-badge {
+            background-color: #1e3a5f;
+            color: white;
+            padding: 0.15rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .table-container-modern {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .modern-table th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .modern-table td {
+            padding: 1.1rem 1.5rem;
+            color: #334155;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .modern-table tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .modern-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Specific Table Elements */
+        .symbol-cell {
+            font-weight: 800;
+            color: #1e3a5f;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+        }
+
+        .id-cell {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .biotype-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #dcfce7;
+            text-transform: capitalize;
+        }
+
+        .location-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .use-btn {
+            background-color: #1e3a5f;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .use-btn:hover {
+            background-color: #0f172a;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.2);
+        }
+
+        /* Library Section Search */
+        .library-search-box {
+            position: relative;
+            max-width: 400px;
+            margin-bottom: 1.5rem;
+        }
+
+        .lib-search-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .lib-search-input:focus {
+            border-color: #1e3a5f;
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.05);
+        }
+
+        /* Download Link in Table */
+        .dl-link-table {
+            color: #1e3a5f;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .dl-link-table:hover {
+            background-color: #1e3a5f;
+            color: white;
+            border-color: #1e3a5f;
+        }
+
+        /* Group Tags */
+        .group-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 800;
+            color: #64748b;
+            padding: 0.2rem 0.5rem;
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+
+        /* States */
+        .state-container {
+            text-align: center;
+            padding: 5rem 2rem;
+            color: #94a3b8;
+            display: none;
+        }
+
+        .spinner-large {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #1e3a5f;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 900px) {
+            .search-form-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .modern-table { display: block; overflow-x: auto; }
+            .genes-title { font-size: 2.25rem; }
+        }
+    </style>
+
+    <style>
+        #initialLoader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: #f8fafc; z-index: 9999; display: flex; 
+            flex-direction: column; align-items: center; justify-content: center; 
+            font-family: sans-serif;
+        }
+        .loader-spinner {
+            width: 40px; height: 40px; border: 4px solid #e2e8f0; 
+            border-top-color: #1e3a5f; border-radius: 50%; 
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+
+<body>
+    <div id="page-top" style="position: absolute; top: 0;"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <img src="static/images/logos/Tool_logo.png" alt="T-GUIDE Logo" class="logo-img">
+                T-GUIDE
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="tool.html">Tool</a></li>
+                <li><a href="genes.html" class="active">Genes</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="team.html">Team</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="genes-page-wrapper">
+        <div class="genes-container">
+            <!-- Header -->
+            <header class="genes-header">
+                <h1 class="genes-title">Genome Browser</h1>
+                <p class="genes-subtitle">
+                    Explore a vast database of genes across multiple genomes. Find precise target coordinates 
+                    to design high-efficiency TnpB guide RNAs.
+                </p>
+            </header>
+
+            <!-- Search Interface -->
+            <div class="search-container">
+                <div class="search-form-grid">
+                    <!-- Species Select -->
+                    <div>
+                        <label class="search-label">Select Genome</label>
+                        <div class="select-wrapper">
+                            <select id="speciesSelect" class="custom-select" onchange="onSpeciesChange()">
+                                <optgroup label="Vertebrates & Metazoa">
+                                    <option value="Homo_sapiens_GRCh38" selected>Human (Homo sapiens)</option>
+                                    <option value="Mus_musculus_GRCm39">Mouse (Mus musculus)</option>
+                                    <option value="Rat_rn6">Rat (Rattus norvegicus)</option>
+                                    <option value="Danio_rerio_GRCz11">Zebrafish (Danio rerio)</option>
+                                    <option value="Bos_taurus_bosTau9">Cow (Bos taurus)</option>
+                                    <option value="Sus_scrofa_susScr3">Pig (Sus scrofa)</option>
+                                    <option value="Drosophila_melanogaster_BDGP6">Fruit fly (D. melanogaster)</option>
+                                    <option value="Caenorhabditis_elegans_ce11">C. elegans</option>
+                                </optgroup>
+                                <optgroup label="Plants">
+                                    <option value="Arabidopsis_thaliana_TAIR10">Arabidopsis thaliana</option>
+                                    <option value="Oryza_sativa_japonica_IRGSP-1">Rice Japonica</option>
+                                    <option value="Oryza_sativa_indica_ASM465v1">Rice Indica</option>
+                                    <option value="Zea_mays_Zm-B73-REFERENCE-NAM-5">Maize (Zea mays)</option>
+                                    <option value="Triticum_aestivum_IWGSC">Wheat (Triticum aestivum)</option>
+                                    <option value="Sorghum_bicolor_Sorghum_bicolor_NCBIv3">Sorghum</option>
+                                    <option value="Hordeum_vulgare_MorexV3_pseudomolecules_assembly">Barley</option>
+                                    <option value="Solanum_lycopersicum_SL3">Tomato</option>
+                                    <option value="Solanum_tuberosum_SolTub_3">Potato</option>
+                                    <option value="Brassica_rapa_Brapa_1">Field Mustard</option>
+                                    <option value="Vigna_radiata_Vradiata_ver6">Mung Bean</option>
+                                    <option value="Setaria_viridis_Setaria_viridis_v2">Green Foxtail</option>
+                                    <option value="Musa_acuminata_Musa_acuminata_v2">Banana</option>
+                                    <option value="Manihot_esculenta_M">Cassava</option>
+                                </optgroup>
+                                <optgroup label="Fungi">
+                                    <option value="Saccharomyces_cerevisiae_R64-1-1">Yeast (S. cerevisiae)</option>
+                                    <option value="Schizosaccharomyces_pombe">Fission Yeast</option>
+                                    <option value="Magnaporthe_oryzae_MG8">Rice Blast</option>
+                                    <option value="Aspergillus_nidulans">Aspergillus nidulans</option>
+                                    <option value="Candida_albicans">Candida albicans</option>
+                                    <option value="Neurospora_crassa">Neurospora crassa</option>
+                                    <option value="Fusarium_graminearum">Fusarium graminearum</option>
+                                    <option value="Botrytis_cinerea">Botrytis cinerea</option>
+                                </optgroup>
+                                <optgroup label="Protists">
+                                    <option value="Phytophthora_infestans_ASM14294v1">Potato Blight</option>
+                                </optgroup>
+                                <optgroup label="Bacteria">
+                                    <option value="Escherichia_coli_K12_ASM584v2">E. coli K12</option>
+                                    <option value="Bacillus_subtilis_168">Bacillus subtilis</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div>
+                        <label class="search-label">Gene Symbol or Name</label>
+                        <div class="search-input-group">
+                            <input type="text" id="geneSearchInput" class="search-input"
+                                placeholder="e.g. TP53, BRCA1, MYC"
+                                oninput="handleSearchInput(this.value)"
+                                onkeypress="if(event.key === 'Enter') performSearch()"
+                                autocomplete="off">
+                            <button class="search-btn" onclick="performSearch()">
+                                <span id="searchBtnText">Search</span>
+                            </button>
+                        </div>
+                        <div class="suggestion-chips" id="exampleContainer">
+                            <!-- Chips injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="state-container">
+                <div class="spinner-large"></div>
+                <h3>Querying Ensembl Database...</h3>
+                <p>Retrieving gene coordinates and biotype information.</p>
+            </div>
+
+            <!-- No Results State -->
+            <div id="noResults" class="state-container">
+                <h3>No genes found</h3>
+                <p>We couldn't find matches for that symbol. Try a different term or species.</p>
+            </div>
+
+            <!-- Search Results -->
+            <div id="resultsSection" class="results-wrapper">
+                <div class="section-header-bar">
+                    <div class="section-title-modern">
+                        Search Results
+                        <span id="resultCount" class="count-badge">0</span>
+                    </div>
+                </div>
+
+                <div class="table-container-modern">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Ensembl ID</th>
+                                <th>Description</th>
+                                <th>Location</th>
+                                <th>Type</th>
+                                <th style="text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="geneTableBody">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Data Library Section -->
+            <div class="library-wrapper">
+                <div class="section-header-bar">
+                    <div class="section-title-modern">
+                        Genome Data Library
+                    </div>
+                </div>
+                
+                <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.95rem;">
+                    Access curated gene lists for all supported species. Each CSV contains symbols, IDs, and genomic coordinates.
+                </p>
+
+                <div class="library-search-box">
+                    <input type="text" id="libSearchInput" class="lib-search-input" 
+                        placeholder="Filter genomes by name (e.g., Rice, Human)..."
+                        oninput="filterLibrary(this.value)">
+                </div>
+
+                <div class="table-container-modern">
+                    <table class="modern-table" id="libraryTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 2.5rem;">#</th>
+                                <th>Organism</th>
+                                <th>Group</th>
+                                <th>Gene Count</th>
+                                <th>Sample Symbols</th>
+                                <th style="text-align: right;">Data Access</th>
+                            </tr>
+                        </thead>
+                        <tbody id="libraryTableBody">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <div class="footer-institutes-strip">
+                    <img src="static/images/logos/ICAR_logo.png" alt="ICAR" class="footer-mini-logo">
+                    <img src="static/images/logos/IASRI_logo.png" alt="ICAR-IASRI" class="footer-mini-logo">
+                    <img src="static/images/logos/CRRI_logo.jpg" alt="ICAR-NRRI" class="footer-mini-logo">
+                    <img src="static/images/logos/IARI_logo.png" alt="ICAR-IARI" class="footer-mini-logo">
+                </div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-tool-info">
+                    <img src="static/images/logos/Tool_logo.png" alt="T-GUIDE" class="footer-tool-logo-small">
+                    <span class="footer-tool-name-small">T-GUIDE</span>
+                </div>
+                <div class="footer-copyright">TnpB Guide RNA Identification and Analysis Platform</div>
+            </div>
+            <div class="footer-globe">
+                <div id="globe-el"></div>
+                <div class="footer-visit-count">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <strong id="visitNum">—</strong>&nbsp;visits
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Library Data Object
+        const GENOME_LIBRARY = [
+            { name: 'Human (Homo sapiens)', group: 'Vertebrate', count: '20,333', samples: 'TP53, BRCA1, MYC', link: 'static/downloads/human_genes.csv' },
+            { name: 'Mouse (Mus musculus)', group: 'Vertebrate', count: '21,788', samples: 'Trp53, Brca1, Egfr', link: 'static/downloads/mouse_genes.csv' },
+            { name: 'Rat (Rattus norvegicus)', group: 'Vertebrate', count: '21,812', samples: 'Tp53, Brca1', link: 'static/downloads/rat_genes.csv' },
+            { name: 'Zebrafish (Danio rerio)', group: 'Vertebrate', count: '28,258', samples: 'tp53, brca1, egfra', link: 'static/downloads/zebrafish_genes.csv' },
+            { name: 'Cow (Bos taurus)', group: 'Vertebrate', count: '20,373', samples: 'TP53, BRCA1', link: 'static/downloads/cow_genes.csv' },
+            { name: 'Pig (Sus scrofa)', group: 'Vertebrate', count: '22,014', samples: 'TP53, BRCA1', link: 'static/downloads/pig_genes.csv' },
+            { name: 'Fruit fly (D. melanogaster)', group: 'Metazoa', count: '13,986', samples: 'p53, Notch, white', link: 'static/downloads/drosophila_genes.csv' },
+            { name: 'C. elegans', group: 'Metazoa', count: '19,877', samples: 'unc-22, dpy-7', link: 'static/downloads/celegans_genes.csv' },
+            { name: 'Arabidopsis thaliana', group: 'Plant', count: '27,374', samples: 'FLC, CO, FT, PHYA', link: 'static/downloads/arabidopsis_genes.csv' },
+            { name: 'Rice Japonica (O. sativa)', group: 'Plant', count: '35,330', samples: 'Hd1, Ghd7, OsMADS50', link: 'static/downloads/rice_japonica_genes.csv' },
+            { name: 'Rice Indica (O. indica)', group: 'Plant', count: '40,697', samples: 'Hd1, Ghd7', link: 'static/downloads/rice_indica_genes.csv' },
+            { name: 'Maize (Zea mays)', group: 'Plant', count: '39,553', samples: 'ZmMADS1, ZmCCT', link: 'static/downloads/maize_genes.csv' },
+            { name: 'Wheat (T. aestivum)', group: 'Plant', count: '107,089', samples: 'TaGW2, TaGASR7', link: 'static/downloads/wheat_genes.csv' },
+            { name: 'Sorghum bicolor', group: 'Plant', count: '34,077', samples: 'SbMADS1', link: 'static/downloads/sorghum_genes.csv' },
+            { name: 'Barley (H. vulgare)', group: 'Plant', count: '35,474', samples: 'HvMADS1', link: 'static/downloads/barley_genes.csv' },
+            { name: 'Tomato (S. lycopersicum)', group: 'Plant', count: '34,386', samples: 'SlMADS1', link: 'static/downloads/tomato_genes.csv' },
+            { name: 'Potato (S. tuberosum)', group: 'Plant', count: '38,979', samples: 'StMADS1', link: 'static/downloads/potato_genes.csv' },
+            { name: 'Field Mustard (B. rapa)', group: 'Plant', count: '40,961', samples: 'BrMADS1', link: 'static/downloads/field_mustard_genes.csv' },
+            { name: 'Mung Bean (V. radiata)', group: 'Plant', count: '22,368', samples: 'VrMADS1', link: 'static/downloads/mung_bean_genes.csv' },
+            { name: 'Green Foxtail (S. viridis)', group: 'Plant', count: '38,300', samples: 'SvMADS1', link: 'static/downloads/foxtail_genes.csv' },
+            { name: 'Banana (M. acuminata)', group: 'Plant', count: '34,981', samples: 'MaMADS1', link: 'static/downloads/banana_genes.csv' },
+            { name: 'Cassava (M. esculenta)', group: 'Plant', count: '32,764', samples: 'MeMADS1', link: 'static/downloads/cassava_genes.csv' },
+            { name: 'Yeast (S. cerevisiae)', group: 'Fungi', count: '6,600', samples: 'GAL4, HIS3, URA3', link: 'static/downloads/yeast_genes.csv' },
+            { name: 'Fission Yeast (S. pombe)', group: 'Fungi', count: '7,065', samples: 'cdc2, mei2', link: 'static/downloads/schizosaccharomyces_pombe_genes.csv' },
+            { name: 'Rice Blast (P. oryzae)', group: 'Fungi', count: '12,881', samples: 'MPG1', link: 'static/downloads/rice_blast_mg8_genes.csv' },
+            { name: 'Aspergillus nidulans', group: 'Fungi', count: '10,636', samples: 'brlA', link: 'static/downloads/aspergillus_nidulans_genes.csv' },
+            { name: 'Candida albicans', group: 'Fungi', count: '6,464', samples: 'EFG1', link: 'static/downloads/candida_albicans_genes.csv' },
+            { name: 'Neurospora crassa', group: 'Fungi', count: '10,609', samples: 'wc-1', link: 'static/downloads/neurospora_crassa_genes.csv' },
+            { name: 'Fusarium graminearum', group: 'Fungi', count: '14,191', samples: 'TRI5', link: 'static/downloads/fusarium_graminearum_genes.csv' },
+            { name: 'Botrytis cinerea', group: 'Fungi', count: '11,998', samples: 'Bcpk1', link: 'static/downloads/botrytis_cinerea_genes.csv' },
+            { name: 'Potato Blight (P. infestans)', group: 'Protist', count: '17,781', samples: 'PiAvr3a', link: 'static/downloads/potato_blight_genes.csv' },
+            { name: 'E. coli K12', group: 'Bacteria', count: '4,534', samples: 'lacZ, galK, recA', link: 'static/downloads/ecoli_k12_genes.csv' },
+            { name: 'Bacillus subtilis', group: 'Bacteria', count: '4,431', samples: 'spo0A', link: 'static/downloads/bacillus_subtilis_genes.csv' }
+        ];
+
+        // Gene Browser Search Configuration
+        const GENOME_CONFIG = {
+            'Homo_sapiens_GRCh38': { ensembl: 'homo_sapiens', api: 'https://rest.ensembl.org' },
+            'Mus_musculus_GRCm39': { ensembl: 'mus_musculus', api: 'https://rest.ensembl.org' },
+            'Rat_rn6': { ensembl: 'rattus_norvegicus', api: 'https://rest.ensembl.org' },
+            'Danio_rerio_GRCz11': { ensembl: 'danio_rerio', api: 'https://rest.ensembl.org' },
+            'Bos_taurus_bosTau9': { ensembl: 'bos_taurus', api: 'https://rest.ensembl.org' },
+            'Sus_scrofa_susScr3': { ensembl: 'sus_scrofa', api: 'https://rest.ensembl.org' },
+            'Drosophila_melanogaster_BDGP6': { ensembl: 'drosophila_melanogaster', api: 'https://rest.ensembl.org' },
+            'Caenorhabditis_elegans_ce11': { ensembl: 'caenorhabditis_elegans', api: 'https://rest.ensembl.org' },
+            'Arabidopsis_thaliana_TAIR10': { ensembl: 'arabidopsis_thaliana', api: 'https://rest.ensembl.org' },
+            'Oryza_sativa_japonica_IRGSP-1': { ensembl: 'oryza_sativa', api: 'https://rest.ensembl.org' },
+            'Oryza_sativa_indica_ASM465v1': { ensembl: 'oryza_indica', api: 'https://rest.ensembl.org' },
+            'Zea_mays_Zm-B73-REFERENCE-NAM-5': { ensembl: 'zea_mays', api: 'https://rest.ensembl.org' },
+            'Triticum_aestivum_IWGSC': { ensembl: 'triticum_aestivum', api: 'https://rest.ensembl.org' },
+            'Sorghum_bicolor_Sorghum_bicolor_NCBIv3': { ensembl: 'sorghum_bicolor', api: 'https://rest.ensembl.org' },
+            'Hordeum_vulgare_MorexV3_pseudomolecules_assembly': { ensembl: 'hordeum_vulgare', api: 'https://rest.ensembl.org' },
+            'Solanum_lycopersicum_SL3': { ensembl: 'solanum_lycopersicum', api: 'https://rest.ensembl.org' },
+            'Solanum_tuberosum_SolTub_3': { ensembl: 'solanum_tuberosum', api: 'https://rest.ensembl.org' },
+            'Brassica_rapa_Brapa_1': { ensembl: 'brassica_rapa', api: 'https://rest.ensembl.org' },
+            'Vigna_radiata_Vradiata_ver6': { ensembl: 'vigna_radiata', api: 'https://rest.ensembl.org' },
+            'Setaria_viridis_Setaria_viridis_v2': { ensembl: 'setaria_viridis', api: 'https://rest.ensembl.org' },
+            'Musa_acuminata_Musa_acuminata_v2': { ensembl: 'musa_acuminata', api: 'https://rest.ensembl.org' },
+            'Manihot_esculenta_M': { ensembl: 'manihot_esculenta', api: 'https://rest.ensembl.org' },
+            'Saccharomyces_cerevisiae_R64-1-1': { ensembl: 'saccharomyces_cerevisiae', api: 'https://rest.ensembl.org' },
+            'Schizosaccharomyces_pombe': { ensembl: 'schizosaccharomyces_pombe', api: 'https://rest.ensembl.org' },
+            'Magnaporthe_oryzae_MG8': { ensembl: 'pyricularia_oryzae', api: 'https://rest.ensembl.org' },
+            'Aspergillus_nidulans': { ensembl: 'aspergillus_nidulans', api: 'https://rest.ensembl.org' },
+            'Candida_albicans': { ensembl: 'candida_albicans', api: 'https://rest.ensembl.org' },
+            'Neurospora_crassa': { ensembl: 'neurospora_crassa', api: 'https://rest.ensembl.org' },
+            'Fusarium_graminearum': { ensembl: 'fusarium_graminearum', api: 'https://rest.ensembl.org' },
+            'Botrytis_cinerea': { ensembl: 'botrytis_cinerea', api: 'https://rest.ensembl.org' },
+            'Phytophthora_infestans_ASM14294v1': { ensembl: 'phytophthora_infestans', api: 'https://rest.ensembl.org' },
+            'Escherichia_coli_K12_ASM584v2': { ensembl: 'escherichia_coli_str_k_12_substr_mg1655_gca_000005845', api: 'https://rest.ensembl.org' },
+            'Bacillus_subtilis_168': { ensembl: 'bacillus_subtilis_subsp_subtilis_str_168_gca_000009045', api: 'https://rest.ensembl.org' }
+        };
+
+        const EXAMPLE_GENES = {
+            'Homo_sapiens_GRCh38': ['TP53', 'BRCA1', 'MYC', 'EGFR'],
+            'Mus_musculus_GRCm39': ['Trp53', 'Brca1', 'Egfr'],
+            'Arabidopsis_thaliana_TAIR10': ['FLC', 'CO', 'FT', 'PHYA'],
+            'Oryza_sativa_japonica_IRGSP-1': ['Hd1', 'OsMADS50'],
+            'Zea_mays_Zm-B73-REFERENCE-NAM-5': ['ZmMADS1', 'ZmCCT'],
+            'Escherichia_coli_K12_ASM584v2': ['lacZ', 'galK', 'recA']
+        };
+
+        let currentSpecies = 'Homo_sapiens_GRCh38';
+        let searchTimeout = null;
+
+        function onSpeciesChange() {
+            currentSpecies = document.getElementById('speciesSelect').value;
+            const examples = EXAMPLE_GENES[currentSpecies] || ['TP53', 'ACTB'];
+            const container = document.getElementById('exampleContainer');
+            container.innerHTML = '<span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-right:0.25rem;">Try:</span>';
+            
+            examples.forEach(ex => {
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+                chip.textContent = ex;
+                chip.onclick = () => quickSearch(ex);
+                container.appendChild(chip);
+            });
+        }
+
+        function handleSearchInput(value) {
+            if (searchTimeout) clearTimeout(searchTimeout);
+            if (value.length >= 2) searchTimeout = setTimeout(() => performSearch(), 500);
+        }
+
+        function quickSearch(term) {
+            document.getElementById('geneSearchInput').value = term;
+            performSearch();
+        }
+
+        async function performSearch() {
+            const query = document.getElementById('geneSearchInput').value.trim();
+            if (!query || query.length < 2) return;
+
+            const config = GENOME_CONFIG[currentSpecies];
+            if (!config) return;
+
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('noResults').style.display = 'none';
+            document.getElementById('loadingState').style.display = 'block';
+
+            try {
+                // Local CSV search: instant, case-insensitive, matches symbol + description
+                const localGenes = await loadLocalGenes(currentSpecies);
+                if (localGenes) {
+                    displayResults(searchLocalGenes(localGenes, query));
+                    return;
+                }
+                // Fallback to Ensembl API for species without a local CSV
+                const genes = await searchGenes(config, query);
+                displayResults(genes);
+            } catch (error) {
+                console.error('Search error:', error);
+                displayResults([]);
+            } finally {
+                document.getElementById('loadingState').style.display = 'none';
+            }
+        }
+
+        async function searchGenes(config, query) {
+            const encoded = encodeURIComponent(query);
+            // Run symbol search and full-text search in parallel
+            const [symbolRes, textRes] = await Promise.allSettled([
+                fetchSymbolMatches(config, encoded, query),
+                fetchTextMatches(config, encoded)
+            ]);
+            // Merge, deduplicate by ID, prioritise symbol matches first
+            const seen = new Set();
+            const merged = [];
+            for (const gene of [...(symbolRes.value || []), ...(textRes.value || [])]) {
+                if (!seen.has(gene.id)) {
+                    seen.add(gene.id);
+                    merged.push(gene);
+                }
+            }
+            return merged.slice(0, 12);
+        }
+
+        async function fetchSymbolMatches(config, encoded, raw) {
+            // Try original query and uppercase in parallel for case-insensitivity
+            const variants = [...new Set([encoded, encodeURIComponent(raw.toUpperCase()), encodeURIComponent(raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase())])];
+            const responses = await Promise.allSettled(
+                variants.map(q => fetch(`${config.api}/xrefs/symbol/${config.ensembl}/${q}?content-type=application/json`).then(r => r.ok ? r.json() : []))
+            );
+            const ids = new Set();
+            for (const r of responses) {
+                if (r.value) for (const item of (r.value || [])) {
+                    if (item.type === 'gene') ids.add(item.id);
+                }
+            }
+            return batchLookup(config, [...ids].slice(0, 10));
+        }
+
+        async function fetchTextMatches(config, encoded) {
+            // Full-text search — matches partial symbols and descriptions, case-insensitive
+            try {
+                const response = await fetch(`${config.api}/search?q=${encoded}&species=${config.ensembl}&object_type=gene&content-type=application/json`);
+                if (!response.ok) return [];
+                const data = await response.json();
+                const ids = (data || [])
+                    .filter(r => (r.object_type || '').toLowerCase() === 'gene')
+                    .slice(0, 10)
+                    .map(r => r.id || r.stable_id)
+                    .filter(Boolean);
+                return batchLookup(config, ids);
+            } catch { return []; }
+        }
+
+        async function batchLookup(config, ids) {
+            if (ids.length === 0) return [];
+            try {
+                const response = await fetch(`${config.api}/lookup/id`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ids })
+                });
+                if (!response.ok) return [];
+                const data = await response.json();
+                return ids.map(id => data[id] ? formatGeneData(data[id]) : null).filter(Boolean);
+            } catch { return []; }
+        }
+
+        function formatGeneData(data) {
+            return {
+                symbol: data.display_name || data.id,
+                id: data.id,
+                description: data.description ? data.description.split('[')[0].trim() : 'No description available',
+                chromosome: data.seq_region_name,
+                start: data.start,
+                end: data.end,
+                strand: data.strand === 1 ? '+' : '-',
+                biotype: data.biotype || 'unknown'
+            };
+        }
+
+        function displayResults(genes) {
+            const resultsSection = document.getElementById('resultsSection');
+            const tbody = document.getElementById('geneTableBody');
+            const noResults = document.getElementById('noResults');
+
+            if (genes.length === 0) {
+                resultsSection.style.display = 'none';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            document.getElementById('resultCount').textContent = genes.length;
+            noResults.style.display = 'none';
+            resultsSection.style.display = 'block';
+            tbody.innerHTML = '';
+
+            genes.forEach(gene => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="symbol-cell">${gene.symbol}</td>
+                    <td class="id-cell">${gene.id}</td>
+                    <td style="font-size: 0.85rem;">${gene.description}</td>
+                    <td><span class="location-tag">${gene.chromosome}:${gene.start}-${gene.end} (${gene.strand})</span></td>
+                    <td><span class="biotype-tag">${gene.biotype.replace(/_/g, ' ')}</span></td>
+                    <td style="text-align: right;">
+                        <button class="use-btn" onclick="useGene('${gene.symbol}')">
+                            Design
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function useGene(symbol) {
+            window.location.href = `tool.html?gene=${encodeURIComponent(symbol)}&genome=${currentSpecies}`;
+        }
+
+        // Library Table Functions
+        function renderLibrary(data) {
+            const tbody = document.getElementById('libraryTableBody');
+            tbody.innerHTML = '';
+            data.forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="color:#94a3b8; font-size:0.85rem; font-weight:600;">${idx + 1}</td>
+                    <td style="font-weight:700;">${item.name}</td>
+                    <td><span class="group-tag">${item.group}</span></td>
+                    <td style="font-weight:600;">${item.count}</td>
+                    <td style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:#64748b;">${item.samples}</td>
+                    <td style="text-align: right;">
+                        <a href="${item.link}" download class="dl-link-table">
+                            Download
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterLibrary(query) {
+            const filtered = GENOME_LIBRARY.filter(item => 
+                item.name.toLowerCase().includes(query.toLowerCase()) || 
+                item.group.toLowerCase().includes(query.toLowerCase())
+            );
+            renderLibrary(filtered);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            onSpeciesChange();
+            renderLibrary(GENOME_LIBRARY);
+        });
+    </script>
+<script src="static/js/gene_search.js"></script>
+    <script src="https://unpkg.com/globe.gl/dist/globe.gl.min.js"></script>
+    <script>
+        fetch('/api/visitor_count', { method: 'POST' })
+            .then(r => r.json())
+            .then(d => { const el = document.getElementById('visitNum'); if (el) el.textContent = d.count.toLocaleString(); })
+            .catch(() => {});
+        const globe = Globe({ animateIn: false })
+            .width(90).height(90)
+            .backgroundColor('rgba(0,0,0,0)')
+            .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+            .pointColor(() => '#f97316')
+            .pointRadius(2)
+            .pointAltitude(0.06)
+            .pointsTransitionDuration(0)
+            (document.getElementById('globe-el'));
+        globe.controls().autoRotate = true;
+        globe.controls().autoRotateSpeed = 2.0;
+        globe.controls().enableZoom = false;
+        globe.controls().enableRotate = false;
+        globe.pointOfView({ lat: 20, lng: 77, altitude: 1.8 });
+        fetch('/api/visitor_locations')
+            .then(r => r.json())
+            .then(locs => { globe.pointsData(locs.map(l => ({ lat: l.lat, lng: l.lon }))); })
+            .catch(() => {});
+    </script>
+</body>
+
+</html>

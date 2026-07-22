@@ -1,0 +1,37 @@
+No,Common_Name,Scientific_Name,Assembly,Accession,Category,Genome_Size,Source,UCSC_Browser
+1,Chicken,Gallus gallus,bGalGal1.mat.broiler.GRCg7b,GCA_016699485.2,Vertebrate,1.1 GB,Ensembl,Not available
+2,Cow,Bos taurus,ARS-UCD1.2,GCA_002263795.2,Vertebrate,2.7 GB,Ensembl,bosTau9
+3,Human,Homo sapiens,GRCh38.p14,GCA_000001405.29,Vertebrate,3.1 GB,Ensembl,hg38
+4,Mouse,Mus musculus,GRCm39,GCA_000001635.9,Vertebrate,2.7 GB,Ensembl,mm39
+5,Pig,Sus scrofa,Sscrofa11.1,GCA_000003025.6,Vertebrate,2.5 GB,Ensembl,susScr11
+6,Rat,Rattus norvegicus,GRCr8,GCA_036323735.1,Vertebrate,2.6 GB,Ensembl,GCA_036323735.1
+7,Zebrafish,Danio rerio,GRCz11,GCA_000002035.4,Vertebrate,1.4 GB,Ensembl,danRer11
+8,Fruit Fly,Drosophila melanogaster,BDGP6.46,GCA_000001215.4,Invertebrate,144 MB,Ensembl,dm6
+9,Roundworm,Caenorhabditis elegans,WBcel235,GCA_000002985.3,Invertebrate,100 MB,Ensembl,ce11
+10,Banana,Musa acuminata,Musa_acuminata_v2,GCA_000313855.2,Plant,473 MB,Ensembl Plants,Not available
+11,Barley,Hordeum vulgare,MorexV3,GCA_904849725.1,Plant,4.8 GB,Ensembl Plants,GCF_904849725.1
+12,Bread Wheat,Triticum aestivum,IWGSC,GCA_900519105.1,Plant,14.5 GB,Ensembl Plants,GCA_900519105.1
+13,Cassava,Manihot esculenta,Manihot_esculenta_v6,GCA_001659605.1,Plant,582 MB,Ensembl Plants,GCF_001659605.2
+14,Corn/Maize,Zea mays,Zm-B73-REFERENCE-NAM-5.0,GCA_902167145.1,Plant,2.2 GB,Ensembl Plants,GCF_902167145.1
+15,Field Mustard,Brassica rapa,Brapa_1.0,GCA_000309985.1,Plant,284 MB,Ensembl Plants,GCF_000309985.2
+16,Green Foxtail,Setaria viridis,Setaria_viridis_v2.0,GCA_000347855.2,Plant,395 MB,Ensembl Plants,GCF_005286985.2
+17,Mung Bean,Vigna radiata,Vradiata_ver6,GCA_000741045.2,Plant,463 MB,Ensembl Plants,GCF_000741045.1
+18,Potato,Solanum tuberosum,SolTub_3.0,GCA_000226075.1,Plant,727 MB,Ensembl Plants,Not available
+19,Rapeseed/Canola,Brassica napus,AST_PRJEB5043_v1,GCA_000686985.2,Plant,1.1 GB,Ensembl Plants,Not available
+20,Rice,Oryza sativa Japonica,IRGSP-1.0,GCA_001433935.1,Plant,375 MB,Ensembl Plants,GCF_001433935.1
+21,Rice (Indica),Oryza indica,ASM465v1,GCA_000004655.2,Plant,427 MB,Ensembl Plants,Not available
+22,Sorghum,Sorghum bicolor,Sorghum_bicolor_NCBIv3,GCA_000003195.3,Plant,732 MB,Ensembl Plants,GCF_000003195.3
+23,Soybean,Glycine max,Glycine_max_v2.1,GCA_000004515.5,Plant,1.0 GB,Ensembl Plants,GCF_000004515.5
+24,Thale Cress,Arabidopsis thaliana,TAIR10,GCA_000001735.2,Plant,120 MB,Ensembl Plants,GCF_000001735.4
+25,Tomato,Solanum lycopersicum,SL3.0,GCA_000188115.3,Plant,823 MB,Ensembl Plants,GCF_000188115.4
+26,A. nidulans,Aspergillus nidulans,ASM1142v1,GCA_000011425.1,Fungus,30 MB,Ensembl Fungi,Not available
+27,Baker's Yeast,Saccharomyces cerevisiae,R64-1-1,GCA_000146045.2,Fungus,12 MB,Ensembl Fungi,sacCer3
+28,Candida,Candida albicans,GCA000182965v3,GCA_000182965.3,Fungus,15 MB,Ensembl Fungi,Not available
+29,Fission Yeast,Schizosaccharomyces pombe,ASM294v2,GCA_000002945.2,Fungus,13 MB,Ensembl Fungi,GCF_000002945.2
+30,Gray Mold,Botrytis cinerea,ASM83294v1,GCA_000832945.1,Fungus,43 MB,Ensembl Fungi,GCF_000143535.2
+31,Red Bread Mold,Neurospora crassa,NC12,GCA_000182925.2,Fungus,41 MB,Ensembl Fungi,GCF_000182925.2
+32,Rice Blast,Pyricularia oryzae,MG8,GCA_000002495.2,Fungus,41 MB,Ensembl Fungi,GCF_000002495.2
+33,Wheat Scab Fungus,Fusarium graminearum,GCA900044135v1,GCA_900044135.1,Fungus,37 MB,Ensembl Fungi,Not available
+34,Potato Late Blight,Phytophthora infestans,ASM14294v1,GCA_000142945.1,Protist,229 MB,Ensembl Protists,GCF_000142945.1
+35,Bacillus,Bacillus subtilis 168,ASM904v1,GCA_000009045.1,Bacterium,4.2 MB,Ensembl Bacteria,GCF_000009045.1
+36,E. coli,Escherichia coli K12 MG1655,ASM584v2,GCA_000005845.2,Bacterium,4.6 MB,Ensembl Bacteria,GCF_000005845.2

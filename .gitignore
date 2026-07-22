@@ -1,0 +1,50 @@
+# ============================================================
+# T-GUIDE .gitignore — keeps the public repo clean & lawful
+# ============================================================
+
+# --- Large genome data (20+ GB) — users fetch these via scripts/download_genomes_2bit.py ---
+genomes/
+
+# --- Python virtual environment (rebuild from requirements.txt) ---
+env/
+venv/
+.venv/
+
+# --- Third-party TEEP deep-learning model (UZH, non-commercial license) ---
+# NOT redistributed here. Users install it via scripts/download_teep_model.sh
+# See docs/INSTALL.md and the citation in README.md.
+ml/uzh-dqbm-cmi_TnpB/
+
+# --- Runtime job outputs ---
+jobs/
+
+# --- Logs ---
+*.log
+backend.log
+
+# --- Runtime-generated visitor data (private) ---
+data/visitor_count.json
+data/visitor_locations.json
+
+# --- Python caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# --- Backups / editor / OS cruft ---
+*.bak
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Private notes (should already be moved out of the tree) ---
+-root-py-websites-tguide/
+*PRIVATE*
+memory/
+
+# --- Stray failed download in genomes/ (covered by genomes/ above, listed for clarity) ---
+genomes/1xsSitL3Qvc3RY7AxScloqiAtA9SlMm1j

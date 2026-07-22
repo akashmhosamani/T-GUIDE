@@ -1,0 +1,24 @@
+# Example systemd unit for running T-GUIDE with Gunicorn.
+# Copy to /etc/systemd/system/tguide.service and adjust User/paths to your host.
+[Unit]
+Description=T-GUIDE Bioinformatics Web Service
+After=network.target
+
+[Service]
+User=tguide
+Group=tguide
+
+WorkingDirectory=/path/to/tguide
+
+# Use the project's virtual environment
+Environment="PATH=/path/to/tguide/env/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="LD_LIBRARY_PATH=/path/to/tguide/env/lib"
+
+# Bind Gunicorn to port 5010 using gunicorn_config.py
+ExecStart=/path/to/tguide/env/bin/gunicorn -c gunicorn_config.py backend:app
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

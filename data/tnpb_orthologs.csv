@@ -1,0 +1,52 @@
+No,TnpB_Name,Organism,TAM,Internal_Key
+1,ISDra2,Deinococcus radiodurans,TTGAT,tnpb_isdra2
+2,ISEfa4,Enterococcus faecium,TTTA,tnpb_isefa4
+3,ISAs26,Aeromonas salmonicida,CCAT,tnpb_isas2
+4,ISCpe2,Clostridium perfringens,TTTAT,tnpb_iscpe2
+5,ISMma22,Methanosarcina mazei,TTTAG,tnpb_ismma22
+6,ISBce3,Bacillus cereus,TTAC,tnpb_isbce3
+7,ISBth16,Bacillus thuringiensis,TTTA,tnpb_isbh16
+8,ISAeme8,Aeromonas media,TTAG,tnpb_isaeme8
+9,IS605,Helicobacter pylori,TTTAA,tnpb_is605
+10,ISTfu1,Thermobifida fusca,TGAT,tnpb_istfu1
+11,ISCco1,Campylobacter coli,TTAT,tnpb_iscco1
+12,ISLjo5,Lactobacillus johnsonii,TTTAA,tnpb_isljo5
+13,ISSto1,Sulfurisphaera tokodaii,TGAC,tnpb_issco1
+14,ISSoc3,Synechococcus sp.,CCAT,tnpb_issoc3
+15,ISTel2,Thermosynechococcus elongatus,TGAC,tnpb_istel2
+16,ISSis2,Sulfolobus islandicus,TGAC,tnpb_isis2
+17,ISCbt1,Clostridium botulinum,TTAC,tnpb_ischt1
+18,ISNsp3,Nostoc sp.,TTAC,tnpb_isnsp3
+19,ISMac7,Methanosarcina acetivorans,TTTAT,tnpb_ismac7
+20,ISHp608,Helicobacter pylori,TTAC,tnpb_ishp608
+21,ISHma12,Haloarcula marismortui,TTTAG,tnpb_ishma12
+22,ISClte2,Clostridium tetani,TTTAC,tnpb_isclte2
+23,ISSen6,Salmonella enterica,CCAT,tnpb_issen1
+24,IS606,Helicobacter pylori,TTTAT,tnpb_is606
+25,ISMba17,Methanosarcina barkeri,TTTAT,tnpb_ismba17
+26,ISKpn69,Klebsiella pneumoniae,CCAT,tnpb_iskpn69
+27,ISCsa5,Caldicellulosiruptor saccharolyticus,TTTTA,tnpb_iscsa5
+28,ISHwa17,Haloquadratum walsbyi,TCTA,tnpb_ishwa17
+29,ISNamo18,Natronomonas moolapensis,TGAT,tnpb_isman18
+30,ISCbt2,Clostridium botulinum,TACAT,tnpb_iscbt2
+31,ISDge10,Deinococcus geothermalis,TTAT,tnpb_isdge10
+32,ISEc41,Escherichia coli,CCAT,tnpb_isec41
+33,ISNsp2,Nostoc sp.,TTAC,tnpb_isnsp2
+34,ISRor9,Raoultella ornithinolytica,TTAA,tnpb_isror9
+35,ISAba30,Acinetobacter baumannii,TGAC,tnpb_isaba30
+36,ISCysp13,Cyanothece sp.,TGAA,tnpb_iscysp13
+37,ISMmu1,Mitsuokella multacida,TTCAA,tnpb_ismmu1
+38,ISNsp7,Nostoc sp. NIES-4103,TTAG,tnpb_isnsp7
+39,ISAam1,Anoxybacillus amylolyticus,TTTAA,tnpb_isaam1_ttaa
+40,ISTva1,Trichormus variabilis NIES-23,TTGAT,tnpb_istva1
+41,ISClsp11,Clostridium sp. Marseille-P7770,TTAA,tnpb_isclsp11
+42,ISYmu1,Youngiibacter multivorans,TTGAT,tnpb_isymu1
+43,ISVgsp2,Vagococcus sp. BWB3-3,TTAT,tnpb_isvga2
+44,ISBsp10,Bacillus sp. FJAT-49711,TTTAT,tnpb_isbsp10
+45,ISCath1,Caldibacillus thermoamylovorans,TTTAT,tnpb_iscath1
+46,ISCytsp1,Cytobacillus sp. CY-G,TTTAA,tnpb_iscysp1
+47,ISCvi1,Clostridium vitabionis,TTAT,tnpb_iscvi1
+48,ISCvi2,Clostridium vitabionis,TTTAA,tnpb_iscvi2
+49,ISAepa1,Aeribacillus pallidus,TTAA,tnpb_isaep0
+50,ISViha1,Virgibacillus halodenitrificans,TTAT,tnpb_isviha1
+51,ISCno2,Clostridium novyi,TTTAA,tnpb_iscno2
