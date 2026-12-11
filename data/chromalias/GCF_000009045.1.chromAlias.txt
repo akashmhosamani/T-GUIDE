@@ -1,2 +1,0 @@
-# refseq	assembly	genbank	ucsc
-NC_000964.3	AL009126.3	AL009126.3	NC_000964v3

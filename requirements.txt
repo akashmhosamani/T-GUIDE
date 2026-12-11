@@ -1,3 +1,11 @@
+# T-GUIDE dependencies.
+#
+# torch is pinned to the CPU build: this tool never needs CUDA, and the default
+# Linux wheel would pull in several GB of NVIDIA packages. The +cpu builds live
+# on PyTorch's own index, not PyPI, which is why the line below is needed - without
+# it pip reports 'No matching distribution found for torch==2.5.1+cpu'.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 blinker==1.9.0
 click==8.2.1
 contourpy==1.3.3
@@ -21,15 +29,12 @@ numpy==2.2.6
 packaging==26.0
 pandas==2.2.3
 pillow==12.1.1
-pip==26.0.1
 primer3-py==2.3.0
-py2bit==1.0.1
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
 pytz==2025.2
 scikit-learn==1.7.1
 scipy==1.17.1
-setuptools==82.0.0
 six==1.17.0
 sympy==1.13.1
 threadpoolctl==3.6.0
@@ -38,5 +43,4 @@ twobitreader==3.1.8
 typing_extensions==4.15.0
 tzdata==2025.3
 Werkzeug==3.1.3
-wheel==0.46.3
 zipp==3.23.0

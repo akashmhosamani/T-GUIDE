@@ -1,50 +1,51 @@
-# ============================================================
-# T-GUIDE .gitignore — keeps the public repo clean & lawful
-# ============================================================
-
-# --- Large genome data (20+ GB) — users fetch these via scripts/download_genomes_2bit.py ---
+# ---- Downloaded data: never commit. See GENOMES.md ----
 genomes/
+*.2bit
+*.fa
+*.fa.gz
+*.fasta
 
-# --- Python virtual environment (rebuild from requirements.txt) ---
+# Gene autocomplete catalogues (~84 MB, rebuilt by scripts/)
+static/downloads/
+
+# UCSC chromosome-alias cache (re-fetched on demand)
+data/
+
+# ---- Third-party model: fetched from the authors. See ml/README.md ----
+ml/uzh-dqbm-cmi_TnpB/
+*.pkl
+*.pt
+*.pth
+
+# ---- Runtime ----
+jobs/
+*.log
+visitor_count.json
+visitor_locations.json
+
+# ---- Python ----
 env/
 venv/
 .venv/
-
-# --- Third-party TEEP deep-learning model (UZH, non-commercial license) ---
-# NOT redistributed here. Users install it via scripts/download_teep_model.sh
-# See docs/INSTALL.md and the citation in README.md.
-ml/uzh-dqbm-cmi_TnpB/
-
-# --- Runtime job outputs ---
-jobs/
-
-# --- Logs ---
-*.log
-backend.log
-
-# --- Runtime-generated visitor data (private) ---
-data/visitor_count.json
-data/visitor_locations.json
-
-# --- Python caches ---
 __pycache__/
 *.py[cod]
-*$py.class
+*.egg-info/
 .pytest_cache/
 
-# --- Backups / editor / OS cruft ---
-*.bak
-*.tmp
+# ---- Editors and OS ----
+.vscode/
+.idea/
+.claude/
 *.swp
 .DS_Store
 Thumbs.db
-.idea/
-.vscode/
 
-# --- Private notes (should already be moved out of the tree) ---
--root-py-websites-tguide/
-*PRIVATE*
-memory/
-
-# --- Stray failed download in genomes/ (covered by genomes/ above, listed for clarity) ---
-genomes/1xsSitL3Qvc3RY7AxScloqiAtA9SlMm1j
+# ---- Never commit ----
+*.bak
+*.bak_*
+*.orig
+_backups/
+.env
+*.pem
+*.key
+secrets.*

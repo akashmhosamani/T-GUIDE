@@ -6,8 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>T-GUIDE | TnpB Guide RNA Design Tool</title>
     <meta name="description" content="Design guide RNAs for TnpB and CRISPR-Cas systems across multiple genomes with off-target analysis.">
-    <link rel="stylesheet" href="static/css/nav_style.css">
-    <link rel="stylesheet" href="static/css/style.css?v=20260608a">
+    <link rel="stylesheet" href="static/css/style.css?v=20261123c">
 </head>
 
 <body>
@@ -15,16 +14,12 @@
     <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="/" class="nav-logo">
+            <a href="tool.html" class="nav-logo">
                 <img src="static/images/logos/Tool_logo.png" alt="T-GUIDE Logo" class="logo-img">
                 T-GUIDE
             </a>
             <ul class="nav-links">
-                <li><a href="/">Home</a></li>
                 <li><a href="tool.html" class="active">Tool</a></li>
-                <li><a href="genes.html">Genes</a></li>
-                <li><a href="docs.html">Docs</a></li>
-                <li><a href="team.html">Team</a></li>
             </ul>
         </div>
     </nav>
@@ -79,7 +74,6 @@
                     </div>
                     <div class="gene-input-help">
                         <span class="help-icon" title="Gene symbol examples based on selected genome">ℹ️</span>
-                        <a href="genes.html" class="browse-genes-link" title="Browse gene database">Browse Genes →</a>
                     </div>
                 </div>
 
@@ -96,7 +90,7 @@
                 <div id="ncbiInputSection" class="input-area" style="display: none;">
                     <div class="ncbi-fetch-row">
                         <input type="text" id="ncbiAccession" class="gene-input-large"
-                            placeholder="e.g., NM_000546, NC_000017.11" />
+                            placeholder="e.g., NG_017013.2 or NC_029263.1:20379823-20385975" />
                         <button type="button" class="fetch-btn" onclick="fetchNCBI()">
                             <span id="fetchBtnText">Fetch</span>
                             <span id="fetchLoader" class="loader-small" style="display: none;"></span>
@@ -140,7 +134,7 @@
                             </option>
                             <option value="Hordeum_vulgare_MorexV3_pseudomolecules_assembly">Barley Hordeum_vulgare
                                 GCA_904849725</option>
-                            <option value="Solanum_lycopersicum_SL3">Tomato Solanum_lycopersicum GCA_000188115</option>
+                            <option value="Solanum_lycopersicum_SL4">Tomato Solanum_lycopersicum GCA_000188115</option>
                             <option value="Solanum_tuberosum_SolTub_3">Potato Solanum_tuberosum GCA_000226075</option>
                             <option value="Brassica_rapa_Brapa_1">Field_Mustard Brassica_rapa GCA_000309985</option>
                             <option value="Vigna_radiata_Vradiata_ver6">Mung_Bean Vigna_radiata GCA_000741045</option>
@@ -231,6 +225,23 @@
                     </select>
                 </div>
 
+                <!-- Guide (spacer) length -->
+                <div class="setting-block">
+                    <label class="setting-title">Guide Length</label>
+                    <select id="spacerLenSelect" class="setting-select">
+                            <option value="16">16 nt</option>
+                            <option value="17">17 nt</option>
+                            <option value="18">18 nt</option>
+                            <option value="19">19 nt</option>
+                            <option value="20" selected>20 nt (default)</option>
+                            <option value="21">21 nt</option>
+                            <option value="22">22 nt</option>
+                            <option value="23">23 nt</option>
+                            <option value="24">24 nt</option>
+                            <option value="25">25 nt</option>
+                    </select>
+                </div>
+
                 <!-- Submit Button -->
                 <button id="searchBtn" class="submit-btn" onclick="searchGene()">
                     <span id="btnText">Run</span>
@@ -242,20 +253,25 @@
 
         <div id="jobDashboard" style="display: none;"></div>
 
+        <!-- Shown instead of the results table when a submitted sequence could not
+             be placed in the selected genome, or matches two real loci. -->
+        <div id="locateGate" style="display: none;"></div>
+
         <div id="results" class="results-section" style="display: none;">
             <div class="results-header">
                 <div class="gene-info">
                     <h2 id="geneName"></h2>
                     <p id="geneDescription"></p>
                     <div class="stats">
-                        <span class="stat"><strong>Length:</strong> <span id="chromosome"></span></span>
+                        <span class="stat"><strong>Species:</strong> <span id="species"></span></span>
+                        <span class="stat"><strong>Locus:</strong> <span id="chromosome"></span></span>
                         <span class="stat"><strong>Length:</strong> <span id="location"></span></span>
                         <span class="stat"><strong>Strand:</strong> <span id="strand"></span></span>
                     </div>
                 </div>
                 <div class="guide-count">
                     <div class="count-number" id="guideCount">0</div>
-                    <div class="count-label">Guides Found</div>
+                    <div class="count-label">Guide Sequences</div>
                 </div>
             </div>
 
@@ -263,10 +279,18 @@
                 <div class="section-header" style="padding: 0.5rem 1rem;">
                     <div class="quick-actions">
                         <button onclick="resetView();" class="quick-btn">🔄 Reset</button>
-                        <button onclick="exportCSV();" class="quick-btn">📊 CSV</button>
-                        <button onclick="exportFASTA();" class="quick-btn">📄 FASTA</button>
+                        <button onclick="exportCSV();" class="quick-btn">⬇️ CSV</button>
+                        <button onclick="exportFASTA();" class="quick-btn">⬇️ FASTA</button>
                     </div>
-                    <button onclick="openBrowser();" class="quick-btn" style="background: #2563eb; color: white; border-color: #2563eb;" title="Open current gene locus in UCSC Genome Browser with all guides loaded">Open in UCSC Genome Browser</button>
+                    <!-- Minimal key, in the gap between the buttons. Swatches
+                         only; the conventions are explained in the README. -->
+                    <div class="browser-key" aria-label="Track key">
+                        <span><i class="k-cds"></i>CDS</span>
+                        <span><i class="k-utr"></i>UTR</span>
+                        <span><i class="k-intron"></i>intron</span>
+                        <span><i class="k-guide"></i>spacer</span>
+                    </div>
+                    <button id="ucscBtn" onclick="openBrowser();" class="quick-btn" style="background: #2563eb; color: white; border-color: #2563eb;" title="Open current gene locus in UCSC Genome Browser with all guides loaded">Open in UCSC Genome Browser</button>
                 </div>
                 <div id="browserContent" class="browser-content">
                     <div class="genome-browser-svg-container" id="browserContainer">
@@ -277,18 +301,15 @@
             </div>
 
             <div class="guides-section">
-                <div class="section-header">
-                    <h3>📋 Guide RNA List (<span id="displayedCount">0</span> of <span id="totalCount">0</span>)
-                    </h3>
-                </div>
                 <div class="filter-toolbar">
-                    <div class="filter-group">
+                    <div class="filter-group" id="locationFilterGroup">
                         <label for="locationFilter" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-right: 0.5rem;">Region:</label>
                         <select id="locationFilter" onchange="applyFilters()">
                             <option value="all">All</option>
                             <option value="Exon">Exons</option>
                             <option value="UTR">UTRs</option>
                             <option value="Intron">Introns</option>
+                            <option value="Intergenic">Intergenic</option>
                         </select>
                     </div>
                 </div>
@@ -304,18 +325,20 @@
                                     <th rowspan="2">Position</th>
                                     <th rowspan="2">Strand</th>
                                     <th rowspan="2">GC%</th>
-                                    <th colspan="2" class="group-header">Efficiency*</th>
-                                    <th colspan="4" class="group-header">Off-targets (Mismatches)**</th>
-                                    <th rowspan="2">Location (ID)</th>
+                                    <th colspan="2" class="group-header">Efficiency<span style="display:block;margin-top:4px;font-size:0.64rem;font-weight:400;letter-spacing:0;text-transform:none;color:#ffffff;line-height:1.4;"><span style="display:block;white-space:nowrap!important;"><span style="color:#FCA5A5;">*</span> uncalibrated outside ISDra2 TnpB</span><span style="display:block;white-space:nowrap!important;"><span style="color:#FCA5A5;">*</span> scored on 20 nt</span></span></th>
+                                    <th colspan="6" class="group-header">Off-targets (Mismatches)**</th>
+                                    <th rowspan="2" id="locationHeader">Location (ID)</th>
                                     <th rowspan="2">Actions</th>
                                 </tr>
                                 <tr>
-                                    <th title="CNN-based efficiency score">CNN (%)</th>
-                                    <th title="RNN-based efficiency score">RNN (%)</th>
+                                    <th title="TEEP CNN relative activity score (0-100). Not a predicted editing percentage; uncalibrated outside ISDra2 TnpB in human cells, and for guide lengths other than 20 nt it is the score of the 20 nt at the same site.">CNN score</th>
+                                    <th title="TEEP RNN relative activity score (0-100). Not a predicted editing percentage; uncalibrated outside ISDra2 TnpB in human cells, and for guide lengths other than 20 nt it is the score of the 20 nt at the same site.">RNN score</th>
                                     <th title="0 Mismatches" class="mm-header">MM0</th>
                                     <th title="1 Mismatch" class="mm-header">MM1</th>
                                     <th title="2 Mismatches" class="mm-header">MM2</th>
                                     <th title="3 Mismatches" class="mm-header">MM3</th>
+                                    <th title="4 Mismatches" class="mm-header">MM4</th>
+                                    <th title="5 Mismatches" class="mm-header">MM5</th>
                                 </tr>
                             </thead>
                             <tbody id="guidesTableBody">
@@ -325,16 +348,7 @@
                 </div>
 
                 <div class="pagination-controls">
-                    <div class="pagination-info">
-                        <span>Show:</span>
-                        <select id="pageSize" onchange="changePageSize()">
-                            <option value="25">25</option>
-                            <option value="50" selected>50</option>
-                            <option value="100">100</option>
-                            <option value="all">All</option>
-                        </select>
-                        <span>per page</span>
-                    </div>
+                    <div class="pagination-info"></div>
                     <div class="pagination-buttons">
                         <button onclick="goToPage('first')" id="firstPageBtn">⟪</button>
                         <button onclick="goToPage('prev')" id="prevPageBtn">‹</button>
@@ -346,8 +360,8 @@
             </div>
             
             <div class="table-footer-notes" style="margin-top: 3rem; font-size: 0.85rem; color: #64748b; line-height: 1.6; padding: 1.5rem; background: #ffffff; border-top: 1px solid #e2e8f0; border-radius: 0 0 12px 12px;">
-                <p style="margin-bottom: 0.5rem;"><strong>*Efficiency Models:</strong> Calculated using the TEEP TnpB model. <em>Reference: Marquart, K.F., et al. (2024). Effective genome editing with an enhanced ISDra2 TnpB system and deep learning-predicted ωRNAs. Nature Methods.</em></p>
-                <p><strong>**Off-target Analysis:</strong> Identified using Cas-OFFinder. <em>Reference: Bae, S., et al. (2014). Cas-OFFinder: a fast and versatile algorithm that searches for potential off-target sites of Cas9 RNA-guided endonucleases. Bioinformatics.</em></p>
+                <p style="margin-bottom: 0.5rem;"><strong>Efficiency Models:</strong> Calculated using the TEEP TnpB model. <em>Reference: Marquart, K.F., et al. (2024). Effective genome editing with an enhanced ISDra2 TnpB system and deep learning-predicted ωRNAs. Nature Methods.</em></p>
+                <p><strong>Off-target Analysis:</strong> Identified using Cas-OFFinder. <em>Reference: Bae, S., et al. (2014). Cas-OFFinder: a fast and versatile algorithm that searches for potential off-target sites of Cas9 RNA-guided endonucleases. Bioinformatics.</em></p>
             </div>
         </div>
     </div>
@@ -390,7 +404,7 @@
 
     <!-- Primer Detail Modal -->
     <div id="primerModal" class="modal" style="display: none;">
-        <div class="modal-content" style="max-width: min(1400px, 95vw);">
+        <div class="modal-content" style="max-width: min(1400px, calc(95vw / var(--ui-scale)));">
             <div class="modal-header">
                 <h2>Validation Primers</h2>
                 <button class="modal-close" onclick="closePrimerModal()">×</button>
@@ -431,14 +445,6 @@
     <!-- Universal Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <div class="footer-left">
-                <div class="footer-institutes-strip">
-                    <img src="static/images/logos/ICAR_logo.png" alt="ICAR" class="footer-mini-logo">
-                    <img src="static/images/logos/IASRI_logo.png" alt="ICAR-IASRI" class="footer-mini-logo">
-                    <img src="static/images/logos/CRRI_logo.jpg" alt="ICAR-NRRI" class="footer-mini-logo">
-                    <img src="static/images/logos/IARI_logo.png" alt="ICAR-IARI" class="footer-mini-logo">
-                </div>
-            </div>
             <div class="footer-right">
                 <div class="footer-tool-info">
                     <img src="static/images/logos/Tool_logo.png" alt="T-GUIDE" class="footer-tool-logo-small">
@@ -446,46 +452,11 @@
                 </div>
                 <div class="footer-copyright">TnpB Guide RNA Identification and Analysis Platform</div>
             </div>
-            <div class="footer-globe">
-                <div id="globe-el"></div>
-                <div class="footer-visit-count">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.964-7.178z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <strong id="visitNum">—</strong>&nbsp;visits
-                </div>
-            </div>
         </div>
     </footer>
 
-    <script src="static/js/gene_search.js"></script>
-    <script src="static/js/script.js?v=20260611a"></script>
-    <script src="https://unpkg.com/globe.gl/dist/globe.gl.min.js"></script>
-    <script>
-        fetch('/api/visitor_count', { method: 'POST' })
-            .then(r => r.json())
-            .then(d => { const el = document.getElementById('visitNum'); if (el) el.textContent = d.count.toLocaleString(); })
-            .catch(() => {});
-        const globe = Globe({ animateIn: false })
-            .width(90).height(90)
-            .backgroundColor('rgba(0,0,0,0)')
-            .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
-            .pointColor(() => '#f97316')
-            .pointRadius(2)
-            .pointAltitude(0.06)
-            .pointsTransitionDuration(0)
-            (document.getElementById('globe-el'));
-        globe.controls().autoRotate = true;
-        globe.controls().autoRotateSpeed = 2.0;
-        globe.controls().enableZoom = false;
-        globe.controls().enableRotate = false;
-        globe.pointOfView({ lat: 20, lng: 77, altitude: 1.8 });
-        fetch('/api/visitor_locations')
-            .then(r => r.json())
-            .then(locs => { globe.pointsData(locs.map(l => ({ lat: l.lat, lng: l.lon }))); })
-            .catch(() => {});
-    </script>
+    <script src="static/js/gene_search.js?v=20261025c"></script>
+    <script src="static/js/script.js?v=20261207a"></script>
     <script src="static/js/offtarget.js"></script>
     <script src="static/js/ucsc_browser.js?v=20260610a"></script>
 </body>

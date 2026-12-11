@@ -149,9 +149,17 @@ class TnpBModelSuite:
         for i, seq in enumerate(sequences):
             if i in valid_indices:
                 idx = valid_indices.index(i)
+                # Reported exactly as the models return them, with no clip.
+                # Clipping to 0-100 discarded the sign: the published models
+                # give negative values for very poor targets (the TEEP authors'
+                # own web app shows e.g. CNN -1.48 for GGACATCTTTTTTTTTTTTT),
+                # and every one of those collapsed to 0.0 here, so a confidently
+                # bad target was indistinguishable from a marginal one. The
+                # upper bound never bound either - the highest score observed
+                # across stored jobs is 53.0.
                 results[seq] = {
-                    'cnn': float(np.clip(cnn_avgs[idx], 0, 100)),
-                    'rnn': float(np.clip(rnn_avgs[idx], 0, 100))
+                    'cnn': float(cnn_avgs[idx]),
+                    'rnn': float(rnn_avgs[idx])
                 }
             else:
                 results[seq] = {'cnn': 0.0, 'rnn': 0.0}
@@ -167,6 +175,15 @@ def batch_predict_efficiency(sequences):
         _model_suite = TnpBModelSuite()
         
     if not _model_suite.is_loaded:
-        return {seq: {'cnn': 0.0, 'rnn': 0.0} for seq in sequences}
+        # The model is not installed (see ml/README.md). Return nothing rather
+        # than zeros: the caller already treats a missing score as "no score"
+        # and leaves the column blank, whereas 0.0 would be displayed as a real
+        # prediction and read as "this guide is inactive".
+        if not getattr(batch_predict_efficiency, '_warned', False):
+            print("TEEP model not installed: CNN and RNN efficiency columns will "
+                  "be left blank. See ml/README.md to install it.")
+            batch_predict_efficiency._warned = True
+        return {}
+
         
     return _model_suite.predict(sequences)

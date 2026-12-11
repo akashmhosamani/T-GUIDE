@@ -22,7 +22,6 @@ Usage:
 import os
 import sys
 import subprocess
-import time
 
 OUTPUT_DIR = 'genomes'
 
@@ -52,12 +51,6 @@ GENOME_CONFIG = {
         'pattern': 'dna.toplevel.fa.gz',
         'output': 'Rat_rn6.2bit',
         'name': 'Rat'
-    },
-    'chicken': {
-        'ftp_dir': 'ftp://ftp.ensembl.org/pub/current_fasta/gallus_gallus/dna/',
-        'pattern': 'dna.toplevel.fa.gz',
-        'output': 'Gallus_gallus_galGal6.2bit',
-        'name': 'Chicken'
     },
     'cow': {
         'ftp_dir': 'ftp://ftp.ensembl.org/pub/current_fasta/bos_taurus/dna/',
@@ -115,12 +108,6 @@ GENOME_CONFIG = {
         'output': 'Triticum_aestivum_IWGSC.2bit',
         'name': 'Wheat (LARGE!)'
     },
-    'soybean': {
-        'ftp_dir': 'ftp://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/glycine_max/dna/',
-        'pattern': 'dna.toplevel.fa.gz',
-        'output': 'Glycine_max_Glycine_max_v2.2bit',
-        'name': 'Soybean'
-    },
     'sorghum': {
         'ftp_dir': 'ftp://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/sorghum_bicolor/dna/',
         'pattern': 'dna.toplevel.fa.gz',
@@ -136,7 +123,7 @@ GENOME_CONFIG = {
     'tomato': {
         'ftp_dir': 'ftp://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/solanum_lycopersicum/dna/',
         'pattern': 'dna.toplevel.fa.gz',
-        'output': 'Solanum_lycopersicum_SL3.2bit',
+        'output': 'Solanum_lycopersicum_SL4.2bit',
         'name': 'Tomato'
     },
     'potato': {
@@ -144,12 +131,6 @@ GENOME_CONFIG = {
         'pattern': 'dna.toplevel.fa.gz',
         'output': 'Solanum_tuberosum_SolTub_3.2bit',
         'name': 'Potato'
-    },
-    'rapeseed': {
-        'ftp_dir': 'ftp://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/brassica_napus/dna/',
-        'pattern': 'dna.toplevel.fa.gz',
-        'output': 'Brassica_napus_AST_PRJEB5043_v1.2bit',
-        'name': 'Rapeseed'
     },
     'field_mustard': {
         'ftp_dir': 'ftp://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current/fasta/brassica_rapa/dna/',
@@ -207,12 +188,6 @@ GENOME_CONFIG = {
         'output': 'Aspergillus_nidulans.2bit',
         'name': 'A. nidulans'
     },
-    'aspergillus_niger': {
-        'ftp_dir': 'ftp://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/aspergillus_niger_cbs_513_88/dna/',
-        'pattern': 'dna.toplevel.fa.gz',
-        'output': 'Aspergillus_niger.2bit',
-        'name': 'A. niger'
-    },
     'candida': {
         'ftp_dir': 'ftp://ftp.ensemblgenomes.ebi.ac.uk/pub/fungi/current/fasta/candida_albicans/dna/',
         'pattern': 'dna.toplevel.fa.gz',
@@ -258,12 +233,6 @@ GENOME_CONFIG = {
         'pattern': 'dna.toplevel.fa.gz',
         'output': 'Bacillus_subtilis_168.2bit',
         'name': 'Bacillus'
-    },
-    'pseudomonas': {
-        'ftp_dir': 'ftp://ftp.ensemblgenomes.ebi.ac.uk/pub/bacteria/current/fasta/bacteria_12_collection/pseudomonas_aeruginosa_pao1_gca_000006765/dna/',
-        'pattern': 'dna.toplevel.fa.gz',
-        'output': 'Pseudomonas_aeruginosa_PAO1.2bit',
-        'name': 'Pseudomonas'
     },
 }
 
@@ -345,26 +314,26 @@ def convert_to_2bit(fasta_path, twobit_path):
 
 def process_genome(key, config):
     """Download and convert a genome"""
-    print(f"\nProcessing {config['name']} ({key})...")
+    print(f"\n📥 Processing {config['name']} ({key})...")
     
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     output_2bit = os.path.join(OUTPUT_DIR, config['output'])
     
     # Skip if already exists
     if os.path.exists(output_2bit):
-        print(f"    OK Already exists!")
+        print(f"    ✅ Already exists!")
         return True
     
     # List FTP directory to find correct file
     files = list_ftp_directory(config['ftp_dir'])
     if not files:
-        print(f"    FAIL Could not list FTP directory")
+        print(f"    ❌ Could not list FTP directory")
         return False
     
     # Find the FASTA file
     fasta_file = find_fasta_file(files, config['pattern'])
     if not fasta_file:
-        print(f"    FAIL Could not find FASTA file matching '{config['pattern']}'")
+        print(f"    ❌ Could not find FASTA file matching '{config['pattern']}'")
         print(f"    Available files: {files[:5]}...")
         return False
     
@@ -394,7 +363,7 @@ def process_genome(key, config):
     if os.path.exists(gz_path):
         os.remove(gz_path)
     
-    print(f"    OK Created: {output_2bit}")
+    print(f"    ✅ Created: {output_2bit}")
     return True
 
 
@@ -408,7 +377,7 @@ def main():
         try:
             subprocess.run([tool, '--version'], capture_output=True)
         except FileNotFoundError:
-            print(f"\nFAIL Required tool not found: {tool}")
+            print(f"\n❌ Required tool not found: {tool}")
             if tool == 'faToTwoBit':
                 print("Install with: conda install -c bioconda ucsc-fatotwobit")
             return
@@ -432,19 +401,19 @@ def main():
     for key, config in genomes.items():
         try:
             success = process_genome(key, config)
-            results.append((key, config['name'], 'OK' if success else 'FAIL'))
+            results.append((key, config['name'], '✅' if success else '❌'))
         except Exception as e:
-            print(f"    FAIL Error: {e}")
-            results.append((key, config['name'], 'FAIL'))
+            print(f"    ❌ Error: {e}")
+            results.append((key, config['name'], '❌'))
     
     # Summary
     print("\n" + "="*60)
     print("SUMMARY")
     print("="*60)
-    success = sum(1 for r in results if r[2] == 'OK')
+    success = sum(1 for r in results if r[2] == '✅')
     for key, name, status in results:
         print(f"{status} {name}")
-    print(f"\nOK Completed: {success}/{len(results)}")
+    print(f"\n✅ Completed: {success}/{len(results)}")
 
 
 if __name__ == '__main__':

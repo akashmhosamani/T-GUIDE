@@ -31,7 +31,7 @@ NATIVE_UCSC = {
     'Mus_musculus': 'mm39',
     'Rattus_norvegicus': 'rn7',
     'Danio_rerio': 'danRer11',
-    'Bos_taurus': 'bosTau9',          # our 2bit IS ARS-UCD1.2 (chr1=158,534,110)
+    'Bos_taurus': 'bosTau9',          # our 2bit IS ARS-UCD1.2 (chr1=158,534,110) ✓
     'Sus_scrofa': 'susScr11',         # our 2bit is Sscrofa11.1 (chr1=274,330,532), NOT the
                                       # older susScr3/Sscrofa10.2 the filename implies
     'Drosophila_melanogaster': 'dm6',
@@ -51,11 +51,18 @@ PINNED = {
     'Arabidopsis_thaliana_TAIR10':                      'GCF_000001735.4',
     'Zea_mays_Zm-B73-REFERENCE-NAM-5':                  'GCF_902167145.1',
     'Sorghum_bicolor_Sorghum_bicolor_NCBIv3':           'GCF_000003195.3',
-    'Solanum_lycopersicum_SL3':                         'GCF_000188115.4',
-    'Brassica_rapa_Brapa_1':                            'GCF_000309985.2',
+    'Solanum_lycopersicum_SL4':                         'GCA_000188115.5',
+    # 'Brassica_rapa_Brapa_1' is deliberately NOT pinned — see UCSC_UNAVAILABLE.
+    # GCF_000309985.2 is CAAS_Brap_v3.01 (2020), not our Brapa_1.0 (2011);
+    # the accessions differ by one digit but the assemblies are unrelated.
     'Vigna_radiata_Vradiata_ver6':                      'GCF_000741045.1',
     'Manihot_esculenta_M':                              'GCF_001659605.2',
-    'Setaria_viridis_Setaria_viridis_v2':               'GCF_005286985.2',
+    # Foxtail: GCF_005286985.1 is Setaria_viridis_v2.0, our build. Do NOT use
+    # GCF_005286985.2 — that is v4.0, where chr1 is 242,269 bp shorter and the
+    # browser silently opens the wrong locus. Verified 2026-10-25: lengths
+    # match 9/9 and sequence matches base-for-base at chr1:2,461,
+    # chr5:12,000,001 and chr9:30,000,001 (all three differ in v4.0).
+    'Setaria_viridis_Setaria_viridis_v2':               'GCF_005286985.1',
     'Schizosaccharomyces_pombe':                        'GCF_000002945.2',
     'Magnaporthe_oryzae_MG8':                           'GCF_000002495.2',
     'Neurospora_crassa':                                'GCF_000182925.2',
@@ -63,42 +70,39 @@ PINNED = {
     'Phytophthora_infestans_ASM14294v1':                'GCF_000142945.1',
     'Escherichia_coli_K12_ASM584v2':                    'GCF_000005845.2',
     'Bacillus_subtilis_168':                            'GCF_000009045.1',
-    # Extra genomes (present as 2bit files / GENOME_METADATA.csv but not in
-    # config.GENOMES). Soybean's chromosomes resolve cleanly on this GenArk hub.
-    'Glycine_max_Glycine_max_v2':                       'GCF_000004515.5',
 }
 
 # Genomes whose local 2bit build does NOT reconcile with any UCSC assembly
 # (different version, or scaffold- vs chromosome-level). UCSC visualization is
-# disabled for these with an explanatory message; guide/off-target results
-# are unaffected. See scripts/ucsc_chromalias_audit.py for the evidence.
+# disabled for these. The messages are deliberately one short line — the full
+# reasoning lives in the comments above each entry, not in the user's alert.
+# Verified against UCSC's own chromAlias tables for every assembly here.
 UCSC_UNAVAILABLE = {
     'Oryza_sativa_indica_ASM465v1':
-        "The Rice Indica assembly (ASM465v1) is not in the UCSC Genome Browser.",
+        "UCSC does not host this Rice Indica assembly (ASM465v1).",
     'Solanum_tuberosum_SolTub_3':
-        "UCSC's potato assembly is scaffold-level and doesn't line up with this "
-        "chromosome-level build, so guide positions can't be mapped reliably.",
+        "UCSC's potato assembly does not match this build.",
     'Musa_acuminata_Musa_acuminata_v2':
-        "UCSC hosts an older banana assembly (v1) that doesn't match this v2 build.",
+        "UCSC hosts a different banana assembly (v1).",
     'Aspergillus_nidulans':
-        "UCSC's A. nidulans assembly is scaffold-level and doesn't match this "
-        "chromosome-level build.",
+        "UCSC's A. nidulans assembly does not match this build.",
     'Candida_albicans':
-        "This C. albicans assembly can't be matched to UCSC's naming reliably yet.",
+        "UCSC's C. albicans assembly does not match this build.",
     'Fusarium_graminearum':
-        "This F. graminearum assembly can't be matched to UCSC's naming reliably yet.",
-    'Brassica_napus_AST_PRJEB5043_v1':
-        "UCSC's B. napus assembly uses different sequence names than this "
-        "AST_PRJEB5043_v1 build, so guide positions can't be mapped reliably.",
-    # The "galGal6" 2bit is actually GRCg7b (chr1=196,449,156, not galGal6's
-    # 197,608,386). UCSC doesn't host GRCg7b, and displaying on galGal6 would
-    # put guides at wrong coordinates — so disable rather than mislead.
-    'Gallus_gallus_galGal6':
-        "This chicken build (GRCg7b) isn't available in the UCSC Genome Browser, "
-        "and UCSC's galGal6 is a different assembly with different coordinates.",
+        "UCSC's F. graminearum assembly does not match this build.",
+    # Our 2bit is Brapa_1.0 (GCA_000309985.1, A03=31,715,688), which UCSC does
+    # not host. It had been pinned to GCF_000309985.2 = CAAS_Brap_v3.01, a 2020
+    # reassembly where every chromosome differs by 1-8 Mbp (A09: 37.1 vs 45.2).
+    # chromAlias still mapped A01->chrA1, so the browser opened and silently
+    # showed the wrong locus: the FLC guide TTGATGTCGGAGATTTGTCCAGGTG at
+    # A03:1,764,943 reads TGAGTGTTAAATTTTTTAAGAAAAA in v3.01.
+    'Brassica_rapa_Brapa_1':
+        "UCSC does not host this B. rapa build (Brapa_1.0).",
+    # Green foxtail was here until 2026-10-25, disabled because it had been
+    # pinned to v4.0. It is now pinned to GCF_005286985.1 (v2.0) in PINNED,
+    # verified against our 2bit — see the comment there.
 }
-_UNAVAIL_SUFFIX = (" Guide design and off-target results are fully valid — only "
-                   "the UCSC browser view is unavailable for this genome.")
+_UNAVAIL_SUFFIX = " Guide and off-target results are unaffected."
 
 # Organelle name variants to try (our-name-lowercased -> candidate aliases).
 ORGANELLE = {

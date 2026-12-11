@@ -40,13 +40,6 @@ const GENOME_CONFIG = {
         file: 'Rat_rn6.2bit',
         chr_prefix: ''
     },
-    'Gallus_gallus_galGal6': {
-        name: 'Chicken Gallus_gallus GCA_016699485',
-        ensembl: 'gallus_gallus',
-        api: ENSEMBL_API_MAIN,
-        file: 'Gallus_gallus_galGal6.2bit',
-        chr_prefix: ''
-    },
     'Bos_taurus_bosTau9': {
         name: 'Cow Bos_taurus GCA_002263795',
         ensembl: 'bos_taurus',
@@ -112,13 +105,6 @@ const GENOME_CONFIG = {
         file: 'Triticum_aestivum_IWGSC.2bit',
         chr_prefix: ''
     },
-    'Glycine_max_Glycine_max_v2': {
-        name: 'Soybean Glycine_max GCA_000004515',
-        ensembl: 'glycine_max',
-        api: ENSEMBL_API_MAIN,
-        file: 'Glycine_max_Glycine_max_v2.2bit',
-        chr_prefix: ''
-    },
     'Sorghum_bicolor_Sorghum_bicolor_NCBIv3': {
         name: 'Sorghum Sorghum_bicolor GCA_000003195',
         ensembl: 'sorghum_bicolor',
@@ -133,11 +119,11 @@ const GENOME_CONFIG = {
         file: 'Hordeum_vulgare_MorexV3_pseudomolecules_assembly.2bit',
         chr_prefix: ''
     },
-    'Solanum_lycopersicum_SL3': {
+    'Solanum_lycopersicum_SL4': {
         name: 'Tomato Solanum_lycopersicum GCA_000188115',
-        ensembl: 'solanum_lycopersicum',
+        ensembl: 'solanum_lycopersicum_gca000188115v5cm',
         api: ENSEMBL_API_MAIN,
-        file: 'Solanum_lycopersicum_SL3.2bit',
+        file: 'Solanum_lycopersicum_SL4.2bit',
         chr_prefix: ''
     },
     'Solanum_tuberosum_SolTub_3': {
@@ -145,13 +131,6 @@ const GENOME_CONFIG = {
         ensembl: 'solanum_tuberosum',
         api: ENSEMBL_API_MAIN,
         file: 'Solanum_tuberosum_SolTub_3.2bit',
-        chr_prefix: ''
-    },
-    'Brassica_napus_AST_PRJEB5043_v1': {
-        name: 'Rapeseed Brassica_napus GCA_000686985',
-        ensembl: 'brassica_napus',
-        api: ENSEMBL_API_MAIN,
-        file: 'Brassica_napus_AST_PRJEB5043_v1.2bit',
         chr_prefix: ''
     },
     'Brassica_rapa_Brapa_1': {
@@ -207,8 +186,13 @@ const GENOME_CONFIG = {
     },
     'Magnaporthe_oryzae_MG8': {
         name: 'Rice_Blast Pyricularia_oryzae GCA_000002495',
-        ensembl: 'pyricularia_oryzae',
+        // Ensembl Fungi dropped MG8 (strain 70-15) and now serves BR32, a
+        // wheat-blast isolate on a different assembly — its coordinates would
+        // be silently wrong against our MG8 2bit. Genes come from the local
+        // CSV only; see local_only in getGeneInfo().
+        ensembl: null,
         api: ENSEMBL_API_MAIN,
+        local_only: true,
         file: 'Magnaporthe_oryzae_MG8.2bit',
         chr_prefix: ''
     },
@@ -272,6 +256,46 @@ const GENOME_CONFIG = {
         file: 'Bacillus_subtilis_168.2bit',
         chr_prefix: ''
     }
+};
+
+// Common and scientific name per genome, for the results header. Kept
+// separate from GENOME_CONFIG.name, which is a single display string
+// ('Human Homo_sapiens GCA_000001405') whose shape varies per entry.
+// Source: data/GENOME_METADATA.csv, joined on the .2bit filename.
+const GENOME_SPECIES = {
+    'Homo_sapiens_GRCh38':                              ['Human', 'Homo sapiens'],
+    'Mus_musculus_GRCm39':                              ['Mouse', 'Mus musculus'],
+    'Danio_rerio_GRCz11':                               ['Zebrafish', 'Danio rerio'],
+    'Rat_rn6':                                          ['Rat', 'Rattus norvegicus'],
+    'Bos_taurus_bosTau9':                               ['Cow', 'Bos taurus'],
+    'Sus_scrofa_susScr3':                               ['Pig', 'Sus scrofa'],
+    'Drosophila_melanogaster_BDGP6':                    ['Fruit Fly', 'Drosophila melanogaster'],
+    'Caenorhabditis_elegans_ce11':                      ['Roundworm', 'Caenorhabditis elegans'],
+    'Arabidopsis_thaliana_TAIR10':                      ['Thale Cress', 'Arabidopsis thaliana'],
+    'Oryza_sativa_japonica_IRGSP-1':                    ['Rice', 'Oryza sativa Japonica'],
+    'Oryza_sativa_indica_ASM465v1':                     ['Rice Indica', 'Oryza sativa Indica'],
+    'Zea_mays_Zm-B73-REFERENCE-NAM-5':                  ['Corn/Maize', 'Zea mays'],
+    'Triticum_aestivum_IWGSC':                          ['Bread Wheat', 'Triticum aestivum'],
+    'Sorghum_bicolor_Sorghum_bicolor_NCBIv3':           ['Sorghum', 'Sorghum bicolor'],
+    'Hordeum_vulgare_MorexV3_pseudomolecules_assembly': ['Barley', 'Hordeum vulgare'],
+    'Solanum_lycopersicum_SL4':                         ['Tomato', 'Solanum lycopersicum'],
+    'Solanum_tuberosum_SolTub_3':                       ['Potato', 'Solanum tuberosum'],
+    'Brassica_rapa_Brapa_1':                            ['Field Mustard', 'Brassica rapa'],
+    'Vigna_radiata_Vradiata_ver6':                      ['Mung Bean', 'Vigna radiata'],
+    'Setaria_viridis_Setaria_viridis_v2':               ['Green Foxtail', 'Setaria viridis'],
+    'Musa_acuminata_Musa_acuminata_v2':                 ['Banana', 'Musa acuminata'],
+    'Manihot_esculenta_M':                              ['Cassava', 'Manihot esculenta'],
+    'Saccharomyces_cerevisiae_R64-1-1':                 ['Baker\'s Yeast', 'Saccharomyces cerevisiae'],
+    'Schizosaccharomyces_pombe':                        ['Fission Yeast', 'Schizosaccharomyces pombe'],
+    'Magnaporthe_oryzae_MG8':                           ['Rice Blast', 'Pyricularia oryzae'],
+    'Aspergillus_nidulans':                             ['A. nidulans', 'Aspergillus nidulans'],
+    'Candida_albicans':                                 ['Candida', 'Candida albicans'],
+    'Neurospora_crassa':                                ['Red Bread Mold', 'Neurospora crassa'],
+    'Fusarium_graminearum':                             ['Wheat Scab Fungus', 'Fusarium graminearum'],
+    'Botrytis_cinerea':                                 ['Gray Mold', 'Botrytis cinerea'],
+    'Phytophthora_infestans_ASM14294v1':                ['Potato Late Blight', 'Phytophthora infestans'],
+    'Escherichia_coli_K12_ASM584v2':                    ['E. coli', 'Escherichia coli K12 MG1655'],
+    'Bacillus_subtilis_168':                            ['Bacillus', 'Bacillus subtilis 168'],
 };
 
 // Fallback if needed
@@ -344,28 +368,40 @@ const PROTEIN_CONFIG = {
 const GENOME_EXAMPLES = {
     'Homo_sapiens_GRCh38': { examples: ['TP53', 'BRCA1', 'EGFR', 'MYC', 'KRAS'], placeholder: 'e.g., TP53, BRCA1, EGFR' },
     'Mus_musculus_GRCm39': { examples: ['Trp53', 'Brca1', 'Egfr', 'Myc'], placeholder: 'e.g., Trp53, Brca1, Egfr' },
-    'Danio_rerio_GRCz11': { examples: ['tp53', 'brca1', 'egfra', 'myca'], placeholder: 'e.g., tp53, brca1, egfra' },
+    'Danio_rerio_GRCz11': { examples: ['tp53', 'egfra', 'myca', 'brca2'], placeholder: 'e.g., tp53, egfra, brca2' },
     'Drosophila_melanogaster_BDGP6': { examples: ['p53', 'brca2', 'Egfr', 'Myc'], placeholder: 'e.g., p53, Egfr, Myc' },
     'Arabidopsis_thaliana_TAIR10': { examples: ['FLC', 'CO', 'FT', 'AG', 'AT1G01010'], placeholder: 'e.g., FLC, CO, FT, AT1G01010' },
-    'Oryza_sativa_japonica_IRGSP-1': { examples: ['OsACT1', 'Hd1', 'Hd3a', 'GW2'], placeholder: 'e.g., OsACT1, Hd1, GW2' },
-    'Oryza_sativa_indica_ASM465v1': { examples: ['OsACT1', 'Hd1', 'GW2'], placeholder: 'e.g., OsACT1, Hd1, GW2' },
-    'Zea_mays_Zm-B73-REFERENCE-NAM-5': { examples: ['TB1', 'RA1', 'TGA1', 'ZmACT1'], placeholder: 'e.g., TB1, RA1, TGA1' },
-    'Triticum_aestivum_IWGSC': { examples: ['TaGW2', 'VRN1', 'PPD1'], placeholder: 'e.g., TaGW2, VRN1, PPD1' },
-    'Glycine_max_Glycine_max_v2': { examples: ['GmACT11', 'E1', 'E2'], placeholder: 'e.g., GmACT11, E1, E2' },
-    'Sorghum_bicolor_Sorghum_bicolor_NCBIv3': { examples: ['SbACT', 'Ma1', 'Dw3'], placeholder: 'e.g., SbACT, Ma1, Dw3' },
-    'Hordeum_vulgare_MorexV3_pseudomolecules_assembly': { examples: ['PPD-H1', 'VRN-H1'], placeholder: 'e.g., PPD-H1, VRN-H1' },
-    'Solanum_lycopersicum_SL3': { examples: ['SlACT', 'SP', 'PSY1', 'RIN'], placeholder: 'e.g., SP, PSY1, RIN' },
-    'Solanum_tuberosum_SolTub_3': { examples: ['StACT', 'StSP5G'], placeholder: 'e.g., StACT, StSP5G' },
-    'Brassica_napus_AST_PRJEB5043_v1': { examples: ['BnACT', 'BnFLC'], placeholder: 'e.g., BnACT, BnFLC' },
-    'Brassica_rapa_Brapa_1': { examples: ['BrACT', 'BrFLC1'], placeholder: 'e.g., BrACT, BrFLC1' },
-    'Vigna_radiata_Vradiata_ver6': { examples: ['VrACT'], placeholder: 'e.g., VrACT' },
-    'Setaria_viridis_Setaria_viridis_v2': { examples: ['SvACT'], placeholder: 'e.g., SvACT' },
-    'Musa_acuminata_Musa_acuminata_v2': { examples: ['MaACT'], placeholder: 'e.g., MaACT' },
-    'Manihot_esculenta_M': { examples: ['MeACT'], placeholder: 'e.g., MeACT' },
+    'Oryza_sativa_japonica_IRGSP-1': { examples: ['Hd3a', 'GW2', 'Ghd7', 'GS3'], placeholder: 'e.g., Hd3a, GW2, Ghd7' },
+    'Oryza_sativa_indica_ASM465v1': { examples: ['Ghd7', 'BADH2', 'ACT1'], placeholder: 'e.g., Ghd7, BADH2, ACT1' },
+    'Zea_mays_Zm-B73-REFERENCE-NAM-5': { examples: ['RA1', 'TGA1'], placeholder: 'e.g., RA1, TGA1' },
+    'Triticum_aestivum_IWGSC': { examples: ['VRN-A1', 'Rht-B1', 'Q', 'Lr34'], placeholder: 'e.g., VRN-A1, Rht-B1, Lr34' },
+    'Sorghum_bicolor_Sorghum_bicolor_NCBIv3': { examples: ['PRR37', 'SORBI_3007G163800', 'SORBI_3001G112600'], placeholder: 'e.g., PRR37, SORBI_3007G163800' },
+    'Hordeum_vulgare_MorexV3_pseudomolecules_assembly': { examples: ['Mlo', 'Nud', 'Int-C'], placeholder: 'e.g., Mlo, Nud, Int-C' },
+    'Solanum_lycopersicum_SL4': { examples: ['SP', 'PSY1', 'SP5G', '2-CP1'], placeholder: 'e.g., SP, PSY1, SP5G' },
+    'Solanum_tuberosum_SolTub_3': { examples: ['StSP6A', 'GBSS', 'PPO'], placeholder: 'e.g., StSP6A, GBSS, PPO' },
+    'Brassica_rapa_Brapa_1': { examples: ['FLC', 'SOC1'], placeholder: 'e.g., FLC, SOC1' },
+    'Vigna_radiata_Vradiata_ver6': { examples: ['Vradi03g00210', 'Vradi0246s00140'], placeholder: 'e.g., Vradi03g00210' },
+    'Setaria_viridis_Setaria_viridis_v2': { examples: ['SEVIR_9G114100v2', 'SEVIR_9G520400v2'], placeholder: 'e.g., SEVIR_9G114100v2' },
+    'Musa_acuminata_Musa_acuminata_v2': { examples: ['MLO', 'Ma08_g16510'], placeholder: 'e.g., MLO, Ma08_g16510' },
+    'Manihot_esculenta_M': { examples: ['APX1'], placeholder: 'e.g., APX1' },
     'Saccharomyces_cerevisiae_R64-1-1': { examples: ['GAL4', 'HIS3', 'URA3', 'LEU2', 'TRP1'], placeholder: 'e.g., GAL4, HIS3, URA3' },
-    'Magnaporthe_oryzae_MG8': { examples: ['MoACT', 'MoPWL2'], placeholder: 'e.g., MoACT, MoPWL2' },
-    'Phytophthora_infestans_ASM14294v1': { examples: ['PiACT', 'PiAVR3a'], placeholder: 'e.g., PiACT, PiAVR3a' },
-    'Escherichia_coli_K12_ASM584v2': { examples: ['lacZ', 'recA', 'dnaA', 'rpoB'], placeholder: 'e.g., lacZ, recA, dnaA' }
+    'Magnaporthe_oryzae_MG8': { examples: ['MPG1', 'ATG8', 'CUT1', 'ICL1'], placeholder: 'e.g., MPG1, ATG8, CUT1, MGG_10315' },
+    'Phytophthora_infestans_ASM14294v1': { examples: ['Avr3a', 'ACTA', 'BTUB'], placeholder: 'e.g., Avr3a, ACTA, BTUB' },
+    'Escherichia_coli_K12_ASM584v2': { examples: ['lacZ', 'recA', 'dnaA', 'rpoB'], placeholder: 'e.g., lacZ, recA, dnaA' },
+    // Every symbol below was checked to resolve for its own Ensembl species and
+    // to sit at the same coordinates as our gene CSV. Keep in sync with
+    // EXAMPLE_GENES in genes.html.
+    'Rat_rn6': { examples: ['Tp53', 'Brca1', 'Egfr', 'Ins1'], placeholder: 'e.g., Tp53, Brca1, Egfr' },
+    'Bos_taurus_bosTau9': { examples: ['CSN2', 'DGAT1', 'MSTN', 'PRNP'], placeholder: 'e.g., CSN2, DGAT1, MSTN' },
+    'Sus_scrofa_susScr3': { examples: ['MSTN', 'RYR1', 'CD163', 'TP53'], placeholder: 'e.g., MSTN, RYR1, CD163' },
+    'Caenorhabditis_elegans_ce11': { examples: ['unc-22', 'dpy-10', 'unc-119', 'myo-2'], placeholder: 'e.g., unc-22, dpy-10, unc-119' },
+    'Schizosaccharomyces_pombe': { examples: ['cdc2', 'cdc25', 'wee1', 'ade6'], placeholder: 'e.g., cdc2, cdc25, wee1' },
+    'Aspergillus_nidulans': { examples: ['brlA', 'abaA', 'wetA', 'veA'], placeholder: 'e.g., brlA, abaA, wetA' },
+    'Candida_albicans': { examples: ['HWP1', 'ECE1', 'EFG1', 'ERG11'], placeholder: 'e.g., HWP1, ECE1, ERG11' },
+    'Neurospora_crassa': { examples: ['frq', 'al-1', 'wc-1', 'mus-51'], placeholder: 'e.g., frq, al-1, wc-1' },
+    'Fusarium_graminearum': { examples: ['TRI5', 'TRI6', 'TRI101', 'FGL1'], placeholder: 'e.g., TRI5, TRI6, FGL1' },
+    'Botrytis_cinerea': { examples: ['bos1', 'bmp1', 'bcatrB', 'bcpg1'], placeholder: 'e.g., bos1, bmp1, bcatrB' },
+    'Bacillus_subtilis_168': { examples: ['spo0A', 'comK', 'recA', 'amyE'], placeholder: 'e.g., spo0A, comK, recA' }
 };
 
 // Autocomplete state
@@ -404,7 +440,7 @@ async function searchGenesAutocomplete(query) {
             }
         }
         if (ids.size === 0) { autocompleteCache[cacheKey] = []; return []; }
-        const detailRes = await fetch(`${apiBase}/lookup/id`, {
+        const detailRes = await fetch(`${apiBase}/lookup/id?species=${species}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ids: [...ids].slice(0, 8) })
@@ -441,19 +477,51 @@ function showAutocompleteDropdown(results) {
         return;
     }
 
-    dropdown.innerHTML = results.map(gene => `
-        <div class="autocomplete-item" onclick="selectAutocompleteGene('${gene.symbol}')">
-            <span class="gene-symbol">${gene.symbol}</span>
-            <span class="gene-id">${gene.id}</span>
-            ${gene.description ? `<span class="gene-desc">${gene.description.substring(0, 60)}${gene.description.length > 60 ? '...' : ''}</span>` : ''}
+    // Rows are addressed by index, not by their symbol: 27 Arabidopsis
+    // symbols contain an apostrophe (ATB' ALPHA, RBP47C'), which used to
+    // break out of the onclick string and make those rows unclickable.
+    window._autocompleteResults = results;
+    dropdown.innerHTML = results.map((gene, i) => {
+        // When the hit came from an alias, lead with what was typed: someone
+        // searching "CKX2" needs to see why a gene stored as "Gn1a" came back.
+        const heading = gene.matchedAlias
+            ? `${escapeHtml(gene.matchedAlias)}<span class="gene-alias-sep">/</span>${escapeHtml(gene.symbol)}`
+            : escapeHtml(gene.symbol);
+        // The other names, so the gene is recognisable whichever one you know.
+        // Only three fit on the line, so put the names a reader recognises
+        // first and let the accession-style ones (LOC4327333, OsJ_00744,
+        // B1046G12.8) fall to the "+N more" tail.
+        const accessionish = s => /^(loc\d|os[a-z]_\d)/i.test(s) || /\d\./.test(s) ? 1 : 0;
+        const others = (gene.synonyms || [])
+            .filter(s => s !== gene.matchedAlias)
+            .sort((a, b) => accessionish(a) - accessionish(b));
+        const shown = others.slice(0, 3).map(escapeHtml).join(', ');
+        const more = others.length > 3 ? ` +${others.length - 3} more` : '';
+        return `
+        <div class="autocomplete-item" onclick="selectAutocompleteGene(${i})">
+            <span class="gene-symbol">${heading}</span>
+            <span class="gene-id">${escapeHtml(gene.id)}</span>
+            ${gene.description ? `<span class="gene-desc">${escapeHtml(gene.description.substring(0, 60))}${gene.description.length > 60 ? '...' : ''}</span>` : ''}
+            ${others.length ? `<span class="gene-syn">also: ${shown}${more}</span>` : ''}
         </div>
-    `).join('');
+    `;
+    }).join('');
 
     dropdown.style.display = 'block';
 }
 
-// Select gene from autocomplete
-function selectAutocompleteGene(symbol) {
+// Select gene from autocomplete. Takes the row index (see
+// showAutocompleteDropdown) but still accepts a bare symbol, so a cached old
+// page calling it the previous way keeps working.
+function selectAutocompleteGene(indexOrSymbol) {
+    let symbol = indexOrSymbol;
+    if (typeof indexOrSymbol === 'number') {
+        const gene = (window._autocompleteResults || [])[indexOrSymbol];
+        if (!gene) return;
+        // Fill in the stored symbol, never the alias that was typed: that is
+        // the name Ensembl and the local CSV both resolve.
+        symbol = gene.symbol;
+    }
     const geneInput = document.getElementById('geneInput');
     if (geneInput) {
         geneInput.value = symbol;
@@ -509,6 +577,46 @@ function handleGeneInputChange(value) {
 // This duplicate declaration was removed - it was overwriting the correct API endpoints
 
 let currentProtein = 'cas9';
+// Guide (spacer) length in nt. TnpB's native oRNA carries a 16-nt guide, while
+// the engineered ISDra2 system TEEP was benchmarked on uses 20, so the length
+// is selectable and 20 stays the default.
+const DEFAULT_SPACER_LEN = 20;
+// A guide whose scoring 20-mer could not be read (a chromosome edge, or Ns)
+// has no score at all. It must never print as 0, which reads as "predicted
+// inactive" rather than "not predicted".
+const NO_SCORE = '-';                          // shown when a guide has no score
+
+/**
+ * The SVG's width in its OWN layout coordinates.
+ *
+ * The page is scaled with CSS `zoom` (--ui-scale in style.css), and `zoom`
+ * scales what getBoundingClientRect reports while the SVG still draws in
+ * unscaled layout units. Using the reported width directly makes the drawing
+ * narrower than its box, and because the genome browser sets
+ * preserveAspectRatio="xMinYMin meet" the result is a left-aligned drawing with
+ * a blank band down the right-hand side. Dividing by the scale restores the
+ * invariant the renderer depends on: the box equals the viewBox.
+ *
+ * Falls back to the raw width wherever getComputedStyle is unavailable (the
+ * node test harness) or the variable is unset.
+ */
+function uiScale() {
+    try {
+        const v = parseFloat(getComputedStyle(document.documentElement)
+                             .getPropertyValue('--ui-scale'));
+        if (v > 0) return v;
+    } catch (err) { /* no computed style available */ }
+    return 1;
+}
+
+function svgLayoutWidth(el) {
+    return el.getBoundingClientRect().width / uiScale();
+}
+function fmtScore(v, places = 1) {
+    return (v === null || v === undefined || Number.isNaN(parseFloat(v)))
+        ? NO_SCORE : parseFloat(v).toFixed(places);
+}
+let currentSpacerLen = DEFAULT_SPACER_LEN;
 let currentGenome = 'Homo_sapiens_GRCh38';
 let currentInputMode = 'gene'; // 'gene', 'sequence', or 'ncbi'
 
@@ -544,11 +652,37 @@ async function fetchNCBI() {
     const fetchBtn = document.getElementById('fetchBtnText');
     const fetchLoader = document.getElementById('fetchLoader');
 
-    const accession = accessionInput.value.trim();
+    const typed = accessionInput.value.trim();
 
-    if (!accession) {
+    if (!typed) {
         statusDiv.innerHTML = '<span class="error-text">Please enter an accession number</span>';
         return;
+    }
+
+    // An accession may carry an optional coordinate range, written as
+    // NC_029263.1:20379823-20385975. A colon never occurs inside an accession,
+    // so splitting on the last one cannot change how a bare accession is read:
+    // with no range the request below is byte for byte the one sent before.
+    // The range matters because the fetch retrieves whole records, and a
+    // chromosome record is far over the length limit, so without it the only
+    // usable accessions are those whose entire record is the region of
+    // interest. Ranges are 1-based and inclusive, as E-utilities defines them.
+    let accession = typed;
+    let rangeParam = '';
+    const asRange = typed.match(/^(.+):\s*([\d,]+)\s*(?:-|\.\.)\s*([\d,]+)\s*$/);
+    if (asRange) {
+        accession = asRange[1].trim();
+        const from = parseInt(asRange[2].replace(/,/g, ''), 10);
+        const to = parseInt(asRange[3].replace(/,/g, ''), 10);
+        if (!(from >= 1) || !(to >= from)) {
+            statusDiv.innerHTML = '<span class="error-text">\u2717 Range must run from a lower to a higher position, e.g. NC_029263.1:20379823-20385975</span>';
+            return;
+        }
+        if (to - from + 1 > MAX_SEQUENCE_LENGTH) {
+            statusDiv.innerHTML = `<span class="error-text">\u2717 Range too long: ${(to - from + 1).toLocaleString()} bp (max ${MAX_SEQUENCE_LENGTH.toLocaleString()} bp)</span>`;
+            return;
+        }
+        rangeParam = `&seq_start=${from}&seq_stop=${to}`;
     }
 
     // Show loading state
@@ -560,7 +694,7 @@ async function fetchNCBI() {
 
     try {
         // NCBI E-utilities API - supports CORS
-        const ncbiUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=${encodeURIComponent(accession)}&rettype=fasta&retmode=text`;
+        const ncbiUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=${encodeURIComponent(accession)}&rettype=fasta&retmode=text${rangeParam}`;
 
         const response = await fetch(ncbiUrl);
 
@@ -642,7 +776,70 @@ const INFO_BAR_HEIGHT = 35;
 // Track Heights
 const SEQUENCE_TRACK_HEIGHT = 50;
 const GENE_TRACK_HEIGHT = 80; // Increased from 60
-const GUIDE_TRACK_HEIGHT = 60;
+// Guide-track geometry. The stack is laid out from GUIDE_ROW_TOP with
+// GUIDE_ROW_HEIGHT per row and a GUIDE_RECT_HEIGHT rectangle, so a track of R
+// rows needs guideTrackHeight(R) px. A fixed 60 was 18 px too small for the
+// four rows the stacker already used: the forward track's last row ran into
+// the reverse track's background and the reverse track's last row was clipped
+// off the bottom of the SVG. The height now follows the rows actually used, so
+// a sparse locus is SHORTER than the old fixed value and only a dense one grows.
+const GUIDE_ROW_TOP = 24;
+const GUIDE_ROW_HEIGHT = 14;
+const GUIDE_RECT_HEIGHT = 12;
+const GUIDE_TRACK_PAD = 6;
+// 8 rows covers every locus measured (BRCA1 needs 5, TP53 9 on one strand).
+// Clustering has no hard ceiling - TAM sites can sit 4 bp apart - so without a
+// cap a pathological locus would make the browser absurdly tall.
+const GUIDE_MAX_ROWS = 8;
+
+function guideTrackHeight(rows) {
+    const r = Math.max(1, Math.min(GUIDE_MAX_ROWS, rows || 1));
+    return GUIDE_ROW_TOP + (r - 1) * GUIDE_ROW_HEIGHT + GUIDE_RECT_HEIGHT + GUIDE_TRACK_PAD;
+}
+
+// Rows the stacker will use for one strand at this zoom. Shared with
+// renderGuideTrack so the height reserved and the height drawn cannot diverge.
+function guideRowsNeeded(strand, width, bpPerPx) {
+    const { guides, viewStart, viewEnd } = browserState;
+    const config = PROTEIN_CONFIG[currentProtein];
+    if (!config) return 1;
+    const span = config.spacerLen + config.pamLen;
+    const laneEnd = [];
+    // Width reserved must equal width DRAWN. The spacer and the TAM are drawn
+    // as two rectangles, each floored at 3 px, so a guide zoomed out past 3 px
+    // per part occupies 6 px while the old single max(3, span/bpPerPx) reserved
+    // only 3 - and two guides put in the same row by the stacker still
+    // overlapped on screen by about 3 px.
+    const drawnW = Math.max(3, config.spacerLen / bpPerPx)
+                 + Math.max(3, config.pamLen / bpPerPx);
+    // Packed in genomic order. The guide list is sorted for the TABLE (by
+    // predicted efficiency by default), and stacking in that order made the
+    // lane count depend on the sort: PHYB needed 8 lanes unsorted and 2 in
+    // genomic order, because a guide arriving to the left of the current lane
+    // end cannot share its lane and the sliding prune below has already
+    // discarded the occupancy it would have fitted.
+    guides.filter(g => g.strand === strand)
+          .slice()
+          .sort((a, b) => a.position - b.position)
+          .forEach(g => {
+        const gEnd = g.position + span;
+        if (gEnd < viewStart || g.position > viewEnd) return;
+        const x = (g.position - viewStart) / bpPerPx;
+        const w = drawnW;
+        let lane = laneEnd.findIndex(end => x - 2 > end);
+        if (lane === -1) {
+            if (laneEnd.length >= GUIDE_MAX_ROWS) return;   // folded into the last row
+            lane = laneEnd.length;
+        }
+        laneEnd[lane] = x + w;
+    });
+    return Math.max(1, laneEnd.length);
+}
+// A packed gene track needs one 26 px row per lane plus room for its heading.
+// Four lanes is the most that still leaves space for both guide tracks inside
+// the 380 px SVG; beyond that the extra genes are summarised by "+N more".
+const GENE_ROW_HEIGHT = 30;
+const GENE_TRACK_MAX_ROWS = 4;
 
 // Gene Structure
 const CDS_BOX_HEIGHT = 30; // Increased from 16
@@ -657,6 +854,11 @@ const OPTIMAL_GC_MAX = 60;
 
 // Browser state
 let browserState = {
+    // Which renderer owns this state. The results page and the primer page
+    // share this one object but draw with different functions, so anything
+    // that re-renders from the outside (the window resize listener) has to
+    // dispatch on this instead of assuming the results page.
+    mode: 'results',
     sequence: '',
     guides: [],
     exons: [],
@@ -685,6 +887,15 @@ function createSVGElement(type, attrs) {
         el.setAttribute(key, value);
     }
     return el;
+}
+
+// Job results and the ?jobId= URL parameter are inserted with innerHTML, and
+// anyone can submit a job or craft a link, so escape them first. Real values
+// (DNA, IDs, numbers, +/-) contain none of these characters and render
+// exactly as before.
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 // ============================================================ 
@@ -792,11 +1003,14 @@ async function submitJob() {
     // Get genome and protein from the correct selectors (single selectors in new layout)
     const genome = document.getElementById('genomeSelect').value;
     const protein = document.getElementById('proteinSelect').value;
+    const lenEl = document.getElementById('spacerLenSelect');
+    const spacerLength = lenEl ? parseInt(lenEl.value, 10) : DEFAULT_SPACER_LEN;
 
     // Determine mode and collect parameters
     let params = {
         genome: genome,
-        protein: protein
+        protein: protein,
+        spacerLength: (spacerLength >= 16 && spacerLength <= 25) ? spacerLength : DEFAULT_SPACER_LEN
     };
 
     if (currentInputMode === 'gene') {
@@ -889,6 +1103,7 @@ async function loadJobPage(jobId) {
         // IF PENDING/CREATED: Execute logic (Client-Side Worker)
         if (statusData.status === 'pending' || statusData.status === 'created') {
             showJobStatus(jobId);
+            await waitForFetchSlot(jobId);
             console.log('Job pending - starting execution...');
             await executeJobLocally(jobId, statusData.parameters);
         } else if (statusData.status === 'completed') {
@@ -918,6 +1133,7 @@ async function executeJobLocally(jobId, params) {
         currentGenome = params.genome;
         currentProtein = params.protein;
         currentMode = params.mode;
+        currentSpacerLen = params.spacerLength || DEFAULT_SPACER_LEN;
 
         // Update status to show we are starting
         const statusMsg = document.getElementById('jobStatusMessage');
@@ -931,30 +1147,89 @@ async function executeJobLocally(jobId, params) {
             results = await executeSequenceSearch(params.sequence, params.sequenceName, params.genome, params.protein);
         }
 
-        // Trigger Background Analysis (Async)
-        console.log('Starting background analysis...');
+        // The sequence could not be placed in the genome, or sits at two real
+        // loci. Ask the user before doing anything else: no analysis is
+        // started and no guides are reported until they choose.
+        if (results && results.__locateGate) {
+            showLocateGate(jobId, params, results.__locateGate);
+            return;
+        }
 
-        const payload = {
-            ...results,
-            genome: params.genome,
-            protein: params.protein,
-            proteinConfig: PROTEIN_CONFIG[params.protein]
-        };
-
-        await fetch(`${API_BASE_URL}/api/job/${jobId}/analyze`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-
-        // Start polling immediately
-        // The backend will update status to 'running' -> 'completed'
-        pollJobStatus(jobId);
+        await submitResultsForAnalysis(jobId, params, results);
 
     } catch (error) {
         console.error('Job execution failed:', error);
         showJobError(jobId, `Execution failed: ${error.message}`);
+    } finally {
+        releaseFetchSlot(jobId);
     }
+}
+
+// ============================================================
+// FETCH QUEUE (Client side)
+// Only one job at a time may fetch gene data (Ensembl etc.). The page asks
+// the server for the fetch slot and keeps it alive with heartbeats; other
+// jobs wait here and show their queue position.
+// ============================================================
+const FETCH_SLOT_POLL_MS = 3000;
+const FETCH_SLOT_HEARTBEAT_MS = 5000;
+let _fetchSlotHeartbeat = null;
+
+async function requestFetchSlot(jobId) {
+    const response = await fetch(`${API_BASE_URL}/api/job/${jobId}/fetch_slot`, { method: 'POST' });
+    if (!response.ok) throw new Error(`Fetch slot request failed (${response.status})`);
+    return response.json();
+}
+
+async function waitForFetchSlot(jobId) {
+    // Leave the queue right away if the user closes / leaves the page
+    window.addEventListener('pagehide', () => releaseFetchSlot(jobId), { once: true });
+
+    const stepMsg = document.getElementById('currentStepMessage');
+
+    let slot;
+    while (true) {
+        try {
+            slot = await requestFetchSlot(jobId);
+        } catch (e) {
+            console.warn(e);
+            await new Promise(r => setTimeout(r, FETCH_SLOT_POLL_MS));
+            continue;
+        }
+        if (slot.granted) break;
+
+        showQueuePosition(slot.position);
+        if (stepMsg) stepMsg.textContent = 'Waiting in queue — your job will start automatically.';
+        await new Promise(r => setTimeout(r, FETCH_SLOT_POLL_MS));
+    }
+
+    // Fetching gene data still counts as waiting: the job shows "Running"
+    // only once its analysis really starts (see pollJobStatus)
+    showQueuePosition(slot.position);
+    if (stepMsg) stepMsg.textContent = 'Fetching gene data...';
+
+    _fetchSlotHeartbeat = setInterval(() => {
+        requestFetchSlot(jobId)
+            .then(s => { if (_fetchSlotHeartbeat && s.position) showQueuePosition(s.position); })
+            .catch(() => {});
+    }, FETCH_SLOT_HEARTBEAT_MS);
+}
+
+function showQueuePosition(position) {
+    const statusBadge = document.getElementById('jobStatusBadge');
+    if (!statusBadge) return;
+    statusBadge.textContent = position ? `Queued at #${position}` : 'Queued';
+    statusBadge.style.background = '#fef3c7';
+    statusBadge.style.color = '#92400e';
+    statusBadge.style.visibility = 'visible';
+}
+
+function releaseFetchSlot(jobId) {
+    if (_fetchSlotHeartbeat) {
+        clearInterval(_fetchSlotHeartbeat);
+        _fetchSlotHeartbeat = null;
+    }
+    fetch(`${API_BASE_URL}/api/job/${jobId}/fetch_slot/release`, { method: 'POST', keepalive: true }).catch(() => {});
 }
 
 
@@ -972,40 +1247,36 @@ function showJobStatus(jobId) {
     // Dashboard is now visible — safe to dismiss the splash loader.
     if (typeof hideInitialLoader === 'function') hideInitialLoader();
     dashboard.innerHTML = `
-        <div class="job-dashboard" style="max-width: min(1100px, calc(100vw - 2rem)); margin: 4rem auto; font-family: 'Inter', sans-serif;">
-            <div class="dashboard-card" style="background: white; border-radius: 20px; padding: 3rem; border: 1px solid #e2e8f0; box-shadow: 0 10px 25px rgba(0,0,0,0.02); text-align: center;">
-                <h1 style="font-size: 2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">Analysis Dashboard</h1>
-                <p style="color: #64748b; margin-bottom: 2.5rem;">Your guide RNA design request is being processed by our high-performance computing cluster.</p>
+        <div class="job-dashboard" style="max-width: min(1100px, calc(100vw - 2rem)); margin: 1.5rem auto; font-family: 'Inter', sans-serif;">
+            <div class="dashboard-card" style="background: white; border-radius: 20px; padding: 1.5rem; border: 1px solid #e2e8f0; box-shadow: 0 10px 25px rgba(0,0,0,0.02); text-align: center;">
+                <h1 style="font-size: 1.4rem; font-weight: 800; color: #23466B; margin-bottom: 0.35rem;">Analysis Dashboard</h1>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1rem;">Your guide RNA design request is being processed.</p>
                 
-                <div style="display: flex; justify-content: center; gap: 3rem; margin-bottom: 3rem; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; padding: 1.5rem 0;">
+                <div style="display: flex; justify-content: center; gap: 3rem; margin-bottom: 1.25rem; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; padding: 0.85rem 0;">
                     <div style="text-align: left;">
                         <span style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: #94a3b8; display: block; margin-bottom: 0.25rem;">Job ID</span>
                         <code style="font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; color: #1e3a5f; font-weight: 700;">${jobId}</code>
                     </div>
                     <div style="text-align: left;">
                         <span style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: #94a3b8; display: block; margin-bottom: 0.25rem;">Status</span>
-                        <span id="jobStatusBadge" style="background: #f1f5f9; color: #475569; padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase;">Initializing</span>
+                        <span id="jobStatusBadge" style="background: #f1f5f9; color: #475569; padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; visibility: hidden;"></span>
                     </div>
                 </div>
 
-                <div id="queueInfo" style="display: none; margin-bottom: 1.5rem; font-size: 0.85rem; color: #64748b;">
-                    Queue position: <span id="queuePos">--</span> &nbsp;·&nbsp; Est. wait: ~<span id="waitTime">--</span> min
-                </div>
-
-                <div class="progress-section" style="margin-bottom: 2.5rem;">
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                <div class="progress-section" style="margin-bottom: 1.25rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
                         <span style="font-size: 0.9rem; font-weight: 700; color: #1e293b;" id="progressLabel">Processing...</span>
                         <span style="font-size: 0.9rem; font-weight: 700; color: #1e3a5f;" id="progressPercent">0%</span>
                     </div>
-                    <div class="progress-container" style="height: 14px; background: #f1f5f9; border-radius: 10px; overflow: hidden; margin-bottom: 1rem;">
+                    <div class="progress-container" style="height: 10px; background: #f1f5f9; border-radius: 10px; overflow: hidden; margin-bottom: 0.6rem;">
                         <div id="jobProgressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #1e3a5f, #3b82f6); transition: width 0.5s ease;"></div>
                     </div>
                     <div id="currentStepMessage" style="font-size: 0.85rem; color: #64748b; font-weight: 500;">Waiting for server...</div>
                 </div>
 
-                <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 3rem;">
-                    <button onclick="copyJobUrl(event)" style="background: white; border: 1px solid #e2e8f0; padding: 0.75rem 1.5rem; border-radius: 10px; font-weight: 700; color: #475569; cursor: pointer; transition: all 0.2s;">Copy Status Link</button>
-                    <button onclick="location.reload()" style="background: #1e3a5f; border: none; padding: 0.75rem 1.5rem; border-radius: 10px; font-weight: 700; color: white; cursor: pointer; transition: all 0.2s;">Refresh Status</button>
+                <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1.25rem;">
+                    <button onclick="copyJobUrl(event)" style="background: white; border: 1px solid #e2e8f0; padding: 0.5rem 1.1rem; border-radius: 10px; font-weight: 700; font-size: 0.85rem; color: #475569; cursor: pointer; transition: all 0.2s;">Copy Status Link</button>
+                    <button onclick="location.reload()" style="background: #23466B; border: none; padding: 0.5rem 1.1rem; border-radius: 10px; font-weight: 700; font-size: 0.85rem; color: white; cursor: pointer; transition: all 0.2s;">Refresh Status</button>
                 </div>
             </div>
         </div>
@@ -1022,7 +1293,6 @@ async function pollJobStatus(jobId) {
         const progressPercent = document.getElementById('progressPercent');
         const statusBadge = document.getElementById('jobStatusBadge');
         const currentStepMessage = document.getElementById('currentStepMessage');
-        const queueInfo = document.getElementById('queueInfo');
 
         if (status.progress) {
             if (progressBar) progressBar.style.width = `${status.progress.percent}%`;
@@ -1034,6 +1304,7 @@ async function pollJobStatus(jobId) {
 
         if (statusBadge) {
             statusBadge.textContent = status.status;
+            statusBadge.style.visibility = 'visible';
             if (status.status === 'queued') {
                 statusBadge.style.background = '#fef3c7';
                 statusBadge.style.color = '#92400e';
@@ -1047,15 +1318,7 @@ async function pollJobStatus(jobId) {
         }
 
         if (status.status === 'queued' || status.status === 'pending') {
-            if (queueInfo) {
-                queueInfo.style.display = 'block';
-                const queuePos = document.getElementById('queuePos');
-                const waitTime = document.getElementById('waitTime');
-                if (queuePos) queuePos.textContent = status.queuePosition || '1';
-                if (waitTime) waitTime.textContent = status.estimatedWaitMinutes || '2-5';
-            }
-        } else {
-            if (queueInfo) queueInfo.style.display = 'none';
+            showQueuePosition(status.queuePosition || 1);
         }
 
         if (status.status === 'completed') {
@@ -1118,6 +1381,22 @@ function displayJobResults(results) {
         if (g2) g2.value = currentGenome;
     }
 
+    // Guide length, restored the same way. Taken from a guide's own spacer
+    // rather than the stored parameters, because older jobs have no
+    // spacerLength and some results carry no parameters block at all - the
+    // spacer length is always the truth about what was designed. Without this
+    // the selector read 20 while a 16-nt job was on screen, and re-submitting
+    // from that page would silently change length.
+    const firstSpacer = (results.guides && results.guides[0] && results.guides[0].spacer) || '';
+    const jobSpacerLen = firstSpacer.length
+                         || (results.parameters ? results.parameters.spacerLength : 0);
+    if (jobSpacerLen >= 16 && jobSpacerLen <= 25) {
+        currentSpacerLen = jobSpacerLen;
+        console.log(`Restored guide length from job: ${currentSpacerLen}`);
+        const l1 = document.getElementById('spacerLenSelect');
+        if (l1) l1.value = String(currentSpacerLen);
+    }
+
     // Restore globals for browser/filters to work
     window.currentGeneInfo = results.geneInfo;
     window.currentExons = results.exons || [];
@@ -1129,6 +1408,15 @@ function displayJobResults(results) {
         if (results.browserState.transcriptId) browserState.transcriptId = results.browserState.transcriptId;
         if (results.browserState.genomicStart) browserState.genomicStart = results.browserState.genomicStart;
     }
+
+    // Display-only gene tracks: neighbouring genes for a gene-ID search, and
+    // the per-gene rows of a located submitted sequence. Carried separately
+    // from the five positional arguments displayResults() takes.
+    window.__extraGeneTracks = {
+        otherExons: results.otherExons || [],
+        otherCDS: results.otherCDS || [],
+        genes: (results.browserState && results.browserState.genes) || null
+    };
 
     // Use existing displayResults function to render the data
     if (results.geneInfo && results.guides) {
@@ -1225,10 +1513,10 @@ function showJobError(jobId, errorMsg) {
     errorCard.innerHTML = `
         <div class="job-card">
             <h2 style="color: #dc2626">❌ Job Error</h2>
-            <p class="job-id-display">Job ID: <code>${jobId}</code></p>
-            
+            <p class="job-id-display">Job ID: <code>${escapeHtml(jobId)}</code></p>
+
             <p class="error-message" style="background: #fef2f2; padding: 1rem; border-radius: 6px; margin: 1rem 0;">
-                ${errorMsg}
+                ${escapeHtml(errorMsg)}
             </p>
             
             <div class="job-actions">
@@ -1251,21 +1539,7 @@ function showJobError(jobId, errorMsg) {
 
 let currentMode = 'gene'; // 'gene' or 'sequence'
 
-function switchToGeneMode() {
-    currentMode = 'gene';
-    document.getElementById('geneSearchMode').style.display = 'block';
-    document.getElementById('pasteSeqMode').style.display = 'none';
-    document.getElementById('geneModeBtn').classList.add('active');
-    document.getElementById('seqModeBtn').classList.remove('active');
-}
 
-function switchToSeqMode() {
-    currentMode = 'sequence';
-    document.getElementById('geneSearchMode').style.display = 'none';
-    document.getElementById('pasteSeqMode').style.display = 'block';
-    document.getElementById('geneModeBtn').classList.remove('active');
-    document.getElementById('seqModeBtn').classList.add('active');
-}
 
 function parseFastaOrPlain(input) {
     const lines = input.trim().split(/\r?\n/);
@@ -1279,16 +1553,6 @@ function parseFastaOrPlain(input) {
     }
 }
 
-function validateSequence(seq) {
-    if (!/^[ATCGN]+$/.test(seq)) {
-        const invalidChars = seq.match(/[^ATCGN]/g);
-        return { valid: false, error: `Invalid characters: ${invalidChars ? invalidChars.slice(0, 5).join(', ') : 'unknown'}` };
-    }
-    if (seq.length < 50) {
-        return { valid: false, error: 'Sequence too short (min 50 bp)' };
-    }
-    return { valid: true, sequence: seq };
-}
 
 function calculateGC(seq) {
     if (!seq) return 0;
@@ -1309,120 +1573,6 @@ function updateSeqStats() {
     document.getElementById('seqStats').textContent = `Length: ${length.toLocaleString()} bp | GC: ${gc}% | Format: ${format}`;
 }
 
-/**
- * Process custom pasted sequence
- */
-async function processCustomSequence() {
-    // Get protein selection from sequence mode
-    const proteinSelect = document.getElementById('proteinSelectSeq');
-    currentProtein = proteinSelect ? proteinSelect.value : 'cas9';
-
-    // Get genome selection from sequence mode
-    const genomeSelect = document.getElementById('genomeSelectSeq');
-    currentGenome = genomeSelect ? genomeSelect.value : 'hg38';
-
-    const rawInput = document.getElementById('seqInput').value;
-    const errorMsgElement = document.getElementById('errorMsgSeq');
-
-    if (!rawInput.trim()) {
-        errorMsgElement.textContent = 'Please paste a DNA sequence';
-        errorMsgElement.style.display = 'block';
-        return;
-    }
-
-    try {
-        // Hide error
-        errorMsgElement.style.display = 'none';
-
-        // Show loading
-        const btnText = document.getElementById('btnTextSeq');
-        const btnLoader = document.getElementById('btnLoaderSeq');
-        btnText.style.display = 'none';
-        btnLoader.style.display = 'inline-block';
-
-        // Parse FASTA or plain sequence
-        const parsed = parseFastaOrPlain(rawInput);
-
-        // Validate sequence
-        const validation = validateSequence(parsed.sequence);
-        if (!validation.valid) {
-            throw new Error(validation.error);
-        }
-
-        const sequence = validation.sequence;
-        const seqName = parsed.name;
-
-        console.log(`Processing custom sequence: "${seqName}" (${sequence.length} bp, Format: ${parsed.isFasta ? 'FASTA' : 'Plain'})`);
-
-        // Create mock gene info (matches structure from gene search)
-        const geneInfo = {
-            symbol: seqName,
-            id: 'custom_sequence',
-            displayLabel: seqName,
-            assembly_name: currentGenome,
-            start: 0,  // Start from 0 for aligned coordinates
-            end: sequence.length - 1,
-            genomicStart: 1,  // For display
-            genomicEnd: sequence.length,
-            strand: 1,
-            seq_region_name: 'custom',
-            chromosome: 'custom',
-            description: `Custom pasted sequence (${parsed.isFasta ? 'FASTA' : 'Plain'} format)`
-        };
-
-        // No CDS/exons for custom sequences
-        const relativeCDS = [];
-        const exons = [];
-        const sequenceStart = 1;
-
-        // Store data (same as gene search)
-        window.currentGeneInfo = geneInfo;
-        window.currentExons = exons;
-        window.currentCDS = relativeCDS;
-        window.currentSequence = sequence;
-
-        browserState.transcriptId = null;
-        browserState.genomicStart = sequenceStart;
-
-        // Find guides (EXACT same call as line 390 in gene search)
-        const guides = findAllGuides(sequence, relativeCDS, exons, sequenceStart, currentProtein, '+');
-
-        // Batch off-target analysis (same as gene search)
-        if (guides.length > 0) {
-            btnText.textContent = `Found ${guides.length} guides. Analyzing off-targets...`;
-            btnText.style.display = 'inline';
-
-            // Assign IDs to guides
-            guides.forEach((g, i) => g.id = `guide_${i}`);
-
-            try {
-                await analyzeGuidesBatch(guides);
-            } catch (e) {
-                console.error("Batch analysis failed:", e);
-            }
-        }
-
-        // Display results (same as gene search)
-        displayResults(geneInfo, guides, exons, relativeCDS, sequence);
-
-        // Hide loading
-        btnText.textContent = 'Design Guides';
-        btnText.style.display = 'inline';
-        btnLoader.style.display = 'none';
-
-    } catch (error) {
-        console.error('Error processing custom sequence:', error);
-        errorMsgElement.textContent = error.message;
-        errorMsgElement.style.display = 'block';
-
-        // Hide loading
-        const btnText = document.getElementById('btnTextSeq');
-        const btnLoader = document.getElementById('btnLoaderSeq');
-        btnText.textContent = 'Design Guides';
-        btnText.style.display = 'inline';
-        btnLoader.style.display = 'none';
-    }
-}
 
 // ============================================================ 
 // SEARCH/DESIGN LOGIC
@@ -1436,241 +1586,56 @@ async function searchGene() {
 }
 
 // OLD searchGene function (kept for reference, not used)
-async function searchGeneOLD() {
-    // Check current mode and delegate
-    if (currentMode === 'sequence') {
-        await processCustomSequence();
-        return;
-    }
 
-    // Gene search mode (existing code)
-    const proteinSelect = document.getElementById('proteinSelect');
-    currentProtein = proteinSelect ? proteinSelect.value : 'cas9';
+// Ensembl REST is intermittently unavailable (500/503) for minutes at a time.
+// Retry transient failures with backoff (~1 min total) instead of failing the
+// job on the first bad response. 4xx (e.g. unknown gene) is returned as-is.
+const ENSEMBL_RETRY_DELAYS_MS = [2000, 4000, 8000, 15000, 30000];
+const ENSEMBL_UNAVAILABLE_MSG = 'Ensembl (the gene database) is temporarily unavailable. Please try again in a few minutes.';
 
-    // Get selected genome
-    const genomeSelect = document.getElementById('genomeSelect');
-    currentGenome = genomeSelect ? genomeSelect.value : 'hg38';
-
-    const symbol = document.getElementById('geneInput').value.trim();
-    if (!symbol) {
-        showError('Please enter a gene symbol');
-        return;
-    }
-
-    console.log(`Searching for ${symbol} in ${GENOME_CONFIG[currentGenome].name} (${GENOME_CONFIG[currentGenome].ensembl})`);
-
-    try {
-        hideError();
-        hideResults();
-
-        // FIX: Clear and reset input field to prevent concatenation
-        document.getElementById('geneInput').value = symbol;
-
-        setLoading(true);
-
-        const geneInfo = await getGeneInfo(symbol);
-
-        // Get CDS with transcript ID FIRST
-        const cdsData = await getCDS(geneInfo.id);
-        const transcriptId = cdsData.transcriptId;
-
-        let sequence, sequenceStart, sequenceEnd;
-
-        // CRITICAL: Use canonical TRANSCRIPT boundaries, not gene boundaries
-        // This ensures the sequence matches the exon structure exactly
-        if (cdsData.canonical) {
-            sequenceStart = cdsData.canonical.start;
-            sequenceEnd = cdsData.canonical.end;
-            console.log(`Using canonical transcript boundaries: ${sequenceStart}-${sequenceEnd} (${((sequenceEnd - sequenceStart + 1) / 1000).toFixed(1)} kb)`);
-        } else if (transcriptId) {
-            // Fallback: get transcript boundaries
-            const transcriptInfo = await getTranscriptInfo(transcriptId);
-            sequenceStart = transcriptInfo.start;
-            sequenceEnd = transcriptInfo.end;
-        } else {
-            // Last resort: use gene boundaries
-            sequenceStart = geneInfo.start;
-            sequenceEnd = geneInfo.end;
-        }
-
-        // Fetch genomic sequence for the transcript region
-        const chr = geneInfo.chromosome;
-        const species = GENOME_CONFIG[currentGenome].ensembl;
-        const regionURL = `${ENSEMBL_API}/sequence/region/${species}/${chr}:${sequenceStart}..${sequenceEnd}:1?content-type=application/json`;
-
-        console.log(`Fetching GENOMIC sequence from ${sequenceStart} to ${sequenceEnd} (${((sequenceEnd - sequenceStart + 1) / 1000).toFixed(1)} kb)`);
-        console.log(`Gene strand: ${geneInfo.strand === 1 ? '+' : '-'}`);
-
-        const seqResponse = await fetch(regionURL);
-        if (!seqResponse.ok) throw new Error('Failed to fetch sequence');
-        const seqData = await seqResponse.json();
-        sequence = seqData.seq;
-
-        // Get exons from canonical transcript object (already fetched by getCDS)
-        let exons;
-        if (cdsData.canonical && cdsData.canonical.Exon) {
-            // Use exons from canonical transcript
-            exons = cdsData.canonical.Exon.map(e => ({
-                id: e.id,
-                start: e.start - sequenceStart,
-                end: e.end - sequenceStart
-            }));
-            console.log(`Using ${exons.length} exons from canonical transcript ${cdsData.transcriptId}`);
-        } else if (cdsData.transcriptId) {
-            // Fallback: fetch from overlap API
-            const transcriptResponse = await fetch(`${apiBase}/overlap/id/${cdsData.transcriptId}?feature=exon;content-type=application/json`);
-            if (transcriptResponse.ok) {
-                const exonData = await transcriptResponse.json();
-                exons = exonData
-                    .filter(e => e.Parent === cdsData.transcriptId || e.transcript_id === cdsData.transcriptId)
-                    .map(e => ({ id: e.id, start: e.start - sequenceStart, end: e.end - sequenceStart }));
-                console.log(`Fetched ${exons.length} exons for transcript ${cdsData.transcriptId}`);
-            } else {
-                exons = await getExons(geneInfo.id);
-                exons = exons.map(e => ({ ...e, start: e.start - sequenceStart, end: e.end - sequenceStart }));
-            }
-        } else {
-            exons = await getExons(geneInfo.id);
-            exons = exons.map(e => ({ ...e, start: e.start - sequenceStart, end: e.end - sequenceStart }));
-        }
-
-        // Convert CDS to relative coordinates
-        const relativeCDS = cdsData.cds.map(c => ({ ...c, start: c.start - sequenceStart, end: c.end - sequenceStart }));
-
-        const geneStrandSymbol = geneInfo.strand === 1 ? '+' : '-';
-        const guides = findAllGuides(sequence, relativeCDS.length > 0 ? relativeCDS : [], exons, sequenceStart, currentProtein, geneStrandSymbol);
-
-        browserState.transcriptId = cdsData.transcriptId;
-        browserState.genomicStart = sequenceStart;
-
-        const alignedGeneInfo = { ...geneInfo, start: 0, end: sequence.length - 1, genomicStart: sequenceStart, genomicEnd: sequenceEnd };
-
-        // Store data for later display
-        window.currentGeneInfo = alignedGeneInfo;
-        window.currentExons = exons;
-        window.currentCDS = relativeCDS;
-        window.currentSequence = sequence;
-
-        // BATCH OFF-TARGET ANALYSIS
-        if (guides.length > 0) {
-            setLoading(true, `Found ${guides.length} guides. Analyzing off-targets (this may take a moment)...`);
-
-            // Assign IDs to guides for backend
-            guides.forEach((g, i) => g.id = `guide_${i}`);
-
-            try {
-                await analyzeGuidesBatch(guides);
-            } catch (e) {
-                console.error("Batch analysis failed:", e);
-            }
-        }
-
-        displayResults(alignedGeneInfo, guides, exons, relativeCDS, sequence);
-    } catch (err) {
-        showError(err.message);
-        setLoading(false);  // Only reset on error
-    }
-}
-
-async function searchByCoordinates(input) {
-    const coords = parseGenomicCoordinates(input);
-    if (!coords) {
-        throw new Error('Invalid coordinate format. Use: chr17:7668421-7687490');
-    }
-
-    const sequence = await fetchSequenceByCoordinates(coords.chromosome, coords.start, coords.end);
-    const overlappingGenes = await findOverlappingGenes(coords.chromosome, coords.start, coords.end);
-
-    const geneInfo = {
-        symbol: overlappingGenes.length > 0
-            ? overlappingGenes.map(g => g.external_name).join(', ')
-            : 'Intergenic Region',
-        description: overlappingGenes.length > 0
-            ? `Genomic region on chr${coords.chromosome} (${overlappingGenes.map(g => g.external_name).join(', ')})`
-            : `Genomic region on chromosome ${coords.chromosome}`,
-        chromosome: coords.chromosome,
-        start: 0,
-        end: sequence.length - 1,
-        genomicStart: coords.start,
-        genomicEnd: coords.end,
-        strand: 1,
-        id: `chr${coords.chromosome}:${coords.start}-${coords.end}`,
-        isCoordinateSearch: true
-    };
-
-    let exons = [];
-    let cds = [];
-
-    if (overlappingGenes.length > 0) {
+async function ensemblFetch(url, options) {
+    for (let attempt = 0; ; attempt++) {
+        let response = null;
         try {
-            const firstGene = overlappingGenes[0];
-            const exonData = await getExons(firstGene.id);
-            exons = exonData
-                .filter(e => e.end >= coords.start && e.start <= coords.end)
-                .map(e => ({
-                    id: e.id,
-                    start: Math.max(e.start - coords.start, 0),
-                    end: Math.min(e.end - coords.start, sequence.length - 1)
-                }));
-
-            const cdsData = await getCDS(firstGene.id);
-            if (cdsData.cds && cdsData.cds.length > 0) {
-                cds = cdsData.cds
-                    .filter(c => c.end >= coords.start && c.start <= coords.end)
-                    .map(c => ({
-                        start: Math.max(c.start - coords.start, 0),
-                        end: Math.min(c.end - coords.start, sequence.length - 1),
-                        transcript_id: cdsData.transcriptId
-                    }));
-                browserState.transcriptId = cdsData.transcriptId;
-            }
-        } catch (error) {
-            console.warn('Could not fetch gene details:', error);
-        }
-    }
-
-    const guides = findAllGuides(sequence, cds, exons, coords.start, currentProtein, '+');
-    browserState.genomicStart = coords.start;
-
-    window.currentGeneInfo = geneInfo;
-    window.currentExons = exons;
-    window.currentCDS = cds;
-    window.currentSequence = sequence;
-
-    // BATCH OFF-TARGET ANALYSIS
-    if (guides.length > 0) {
-        // Show loading state manually since searchByCoordinates doesn't call setLoading initially in this flow
-        const loader = document.getElementById('loader');
-        if (loader) {
-            loader.style.display = 'flex';
-            const loadingText = document.getElementById('loadingText');
-            if (loadingText) loadingText.textContent = `Found ${guides.length} guides. Analyzing off-targets...`;
-        }
-
-        // Assign IDs to guides for backend
-        guides.forEach((g, i) => g.id = `guide_${i}`);
-
-        try {
-            await analyzeGuidesBatch(guides);
+            response = await fetch(url, options);
+            if (response.status !== 429 && response.status < 500) return response;
         } catch (e) {
-            console.error("Batch analysis failed:", e);
-            alert(`Batch off-target analysis error: ${e.message}. Check console for details.`);
+            console.warn('Ensembl network error:', e);
         }
-    }
 
-    displayResults(geneInfo, guides, exons, cds, sequence);
+        if (attempt >= ENSEMBL_RETRY_DELAYS_MS.length) {
+            const err = new Error(ENSEMBL_UNAVAILABLE_MSG);
+            err.ensemblUnavailable = true;
+            throw err;
+        }
+
+        let delay = ENSEMBL_RETRY_DELAYS_MS[attempt];
+        const retryAfter = response ? parseFloat(response.headers.get('Retry-After')) : NaN;
+        if (retryAfter > 0) delay = Math.max(delay, retryAfter * 1000);
+        console.warn(`Ensembl request failed (${response ? response.status : 'network error'}), retry ${attempt + 1}/${ENSEMBL_RETRY_DELAYS_MS.length} in ${delay / 1000}s: ${url}`);
+        const stepMsg = document.getElementById('currentStepMessage');
+        if (stepMsg) stepMsg.textContent = `Ensembl is responding slowly, retrying (${attempt + 1}/${ENSEMBL_RETRY_DELAYS_MS.length})...`;
+        await new Promise(r => setTimeout(r, delay));
+    }
 }
 
 async function getGeneInfo(symbol) {
     const genomeConfig = GENOME_CONFIG[currentGenome];
     const species = genomeConfig.ensembl;
     const apiBase = genomeConfig.api || ENSEMBL_API;
-    const response = await fetch(`${apiBase}/lookup/symbol/${species}/${symbol}?content-type=application/json`);
+    // No Ensembl species for this assembly — the local CSV is authoritative.
+    if (genomeConfig.local_only) return await getGeneInfoLocal(symbol);
+    let response = await ensemblFetch(`${apiBase}/lookup/symbol/${species}/${symbol}?content-type=application/json`);
+    if (!response.ok) {
+        // Not a gene name — try it as a stable ID (most tomato genes only have one)
+        const geneId = await resolveGeneId(symbol);
+        response = await ensemblFetch(`${apiBase}/lookup/id/${encodeURIComponent(geneId)}?species=${GENOME_CONFIG[currentGenome].ensembl};content-type=application/json`);
+    }
     if (!response.ok) throw new Error(`Gene "${symbol}" not found in ${GENOME_CONFIG[currentGenome].name}`);
     const data = await response.json();
     return {
         id: data.id,
-        symbol: data.display_name,
+        symbol: data.display_name || data.id,
         description: data.description,
         chromosome: data.seq_region_name,
         start: data.start,
@@ -1679,9 +1644,67 @@ async function getGeneInfo(symbol) {
     };
 }
 
+// Read a genomic region from our own .2bit instead of Ensembl. Returns the
+// fetch Response, so callers use .ok / .json().seq exactly as before.
+function fetchLocalSequence(chrom, start, end) {
+    const q = new URLSearchParams({
+        genome: currentGenome, chrom: chrom, start: start, end: end
+    });
+    return fetch(`${API_BASE_URL}/api/sequence?${q}`);
+}
+
+// Look a gene up in the local CSV alone, for assemblies Ensembl no longer
+// serves. Returns the same shape as getGeneInfo(), with strand as Ensembl's
+// 1 / -1 so every downstream caller is unchanged.
+async function getGeneInfoLocal(symbol) {
+    const genes = await loadLocalGenes(currentGenome);
+    const name = GENOME_CONFIG[currentGenome].name;
+    if (!genes) throw new Error(`No local gene list for ${name}`);
+    const bare = s => String(s).toLowerCase().replace(/^gene-/, '');
+    const q = bare(symbol);
+    const qn = normGeneKey(symbol);
+    const hit = genes.find(g => bare(g.symbol) === q || bare(g.id) === q)
+        || genes.find(g => bare(g.id).replace(/\.\d+$/, '') === q.replace(/\.\d+$/, ''))
+        || genes.find(g => (g.synonyms || []).some(s => normGeneKey(s) === qn));
+    if (!hit) throw new Error(`Gene "${symbol}" not found in ${name}`);
+    return {
+        id: hit.id,
+        symbol: hit.symbol || hit.id,
+        description: hit.description,
+        chromosome: hit.chromosome,
+        start: hit.start,
+        end: hit.end,
+        strand: hit.strand === '-' ? -1 : 1
+    };
+}
+
+// Map a typed ID to the exact Ensembl stable ID using the local gene list,
+// which also accepts IDs without their version or 'gene-' prefix
+// (e.g. Solyc06g074350 → gene-Solyc06g074350.3).
+async function resolveGeneId(query) {
+    const genes = await loadLocalGenes(currentGenome);
+    if (!genes) return query;
+    const bare = s => s.toLowerCase().replace(/^gene-/, '');
+    const unversioned = s => bare(s).replace(/\.\d+$/, '');
+    const q = bare(query);
+    const qn = normGeneKey(query);
+    const qBare = stripSpeciesTag(qn);
+    const hit = genes.find(g => g.id && (bare(g.id) === q || bare(g.symbol) === q))
+        || genes.find(g => g.id && unversioned(g.id) === unversioned(q))
+        // An alias the community uses: rice OsCKX2 is stored as `Gn1a`, so
+        // "CKX2" and "OsCKX2" only reach the gene through its synonyms.
+        || genes.find(g => g.id && (g.synonyms || []).some(s => normGeneKey(s) === qn))
+        // Last resort, matching the dropdown's own final tier: the same gene
+        // named with or without its species tag (`OsITPK1` vs `ITPK1`).
+        || (qBare.length >= 3 && genes.find(g => g.id && (
+            stripSpeciesTag(normGeneKey(g.symbol)) === qBare ||
+            (g.synonyms || []).some(s => stripSpeciesTag(normGeneKey(s)) === qBare))));
+    return hit ? hit.id : query;
+}
+
 async function getTranscriptInfo(transcriptId) {
     const apiBase = GENOME_CONFIG[currentGenome].api || ENSEMBL_API;
-    const response = await fetch(`${apiBase}/lookup/id/${transcriptId}?content-type=application/json`);
+    const response = await ensemblFetch(`${apiBase}/lookup/id/${transcriptId}?species=${GENOME_CONFIG[currentGenome].ensembl};content-type=application/json`);
     if (!response.ok) throw new Error('Failed to fetch transcript info');
     const data = await response.json();
     return {
@@ -1691,16 +1714,161 @@ async function getTranscriptInfo(transcriptId) {
     };
 }
 
-async function getSequence(geneId) {
-    const apiBase = GENOME_CONFIG[currentGenome].api || ENSEMBL_API;
-    const response = await fetch(`${apiBase}/sequence/id/${geneId}?content-type=application/json`);
-    if (!response.ok) throw new Error('Failed to fetch sequence');
-    return (await response.json()).seq;
+
+/**
+ * Annotation for a genomic REGION rather than for a named gene.
+ *
+ * Gene mode can ask /overlap/id/<geneId> because the user picked the gene. A
+ * pasted sequence has no gene ID - that is the whole problem - but once it has
+ * been located it has coordinates, so we ask by position instead. The same
+ * endpoint also returns `gene` features, whose spans are what distinguish a
+ * real intron (inside a gene, outside its exons) from intergenic DNA. Deciding
+ * on exons alone collapses those two, which is why unannotated windows used to
+ * read "Intron".
+ *
+ * Returns genomic (1-based) coordinates and an `annotated` flag. `annotated`
+ * false means the lookup could not be done at all - the caller must then claim
+ * nothing about the region rather than report it as intergenic.
+ */
+/**
+ * Drop features that do not overlap the window and clamp those that straddle
+ * its edge.
+ *
+ * Ensembl's /overlap/region returns a feature set for every OVERLAPPING
+ * TRANSCRIPT, not only the parts inside the window: a job over a 1,658 bp
+ * window came back with CDS blocks thousands of bases past its end. Those can
+ * never be drawn, and anything crossing the edge must stop at the edge rather
+ * than be painted past where the submitted sequence ends.
+ */
+function clipFeaturesToWindow(features, windowLength) {
+    return (features || []).reduce((out, f) => {
+        if (f.end < 0 || f.start > windowLength - 1) return out;   // wholly outside
+        const start = Math.max(0, f.start);
+        const end = Math.min(windowLength - 1, f.end);
+        if (end < start) return out;
+        out.push({ ...f, start, end,
+                   clippedStart: start !== f.start, clippedEnd: end !== f.end });
+        return out;
+    }, []);
+}
+
+
+async function getRegionAnnotation(chrom, start, end) {
+    const cfg = GENOME_CONFIG[currentGenome] || {};
+    const species = cfg.ensembl;
+    const empty = { genes: [], exons: [], cds: [], annotated: false };
+    if (!species || cfg.local_only) return empty;   // nothing to ask
+
+    const apiBase = cfg.api || ENSEMBL_API;
+    // `transcript` is requested as well so each exon can be attributed to its
+    // GENE: exon features only carry a transcript Parent, and a window can hold
+    // several genes whose features would otherwise be indistinguishable.
+    const url = `${apiBase}/overlap/region/${species}/${chrom}:${start}..${end}`
+              + `?feature=gene;feature=transcript;feature=exon;feature=cds`
+              + `;content-type=application/json`;
+    try {
+        const response = await ensemblFetch(url);
+        if (!response.ok) return empty;
+        const features = await response.json();
+        if (!Array.isArray(features)) return empty;
+        const of = t => features.filter(f => (f.feature_type || '') === t);
+
+        const genes = of('gene').map(g => ({
+            id: g.gene_id || g.id, name: g.external_name || g.gene_id,
+            start: g.start, end: g.end, strand: g.strand, biotype: g.biotype
+        }));
+
+        // transcript -> gene, so exons and CDS can be grouped per gene, plus
+        // which transcript Ensembl itself calls canonical.
+        const txGene = {};
+        const canonicalOf = {};
+        of('transcript').forEach(t => {
+            const tid = t.transcript_id || t.id;
+            if (!tid) return;
+            const gid = t.Parent || t.gene_id;
+            txGene[tid] = gid;
+            if (t.is_canonical && gid) canonicalOf[gid] = tid;
+        });
+
+        const allExons = of('exon').map(e => ({
+            id: e.exon_id || e.id, start: e.start, end: e.end,
+            Parent: e.Parent || e.transcript_id
+        }));
+        const allCDS = of('cds').map(c => ({
+            start: c.start, end: c.end,
+            Parent: c.Parent || c.transcript_id
+        }));
+
+        // ONE transcript per gene, chosen by most coding bases (longest span as
+        // a tie-break). Without this, alternative transcripts stack their exons
+        // on top of each other and the drawn structure is unreadable, and
+        // intronic space looks exonic because some isoform covers it.
+        const codingByTx = {};
+        allCDS.forEach(c => {
+            codingByTx[c.Parent] = (codingByTx[c.Parent] || 0) + (c.end - c.start + 1);
+        });
+        const spanByTx = {};
+        allExons.forEach(e => {
+            const s = spanByTx[e.Parent] || { start: Infinity, end: -Infinity };
+            s.start = Math.min(s.start, e.start); s.end = Math.max(s.end, e.end);
+            spanByTx[e.Parent] = s;
+        });
+        // ONE TRANSCRIPT PER GENE, AND IT IS THE CANONICAL ONE. Everything the
+        // tool reports - region labels, exon IDs, the guide table - is derived
+        // from the canonical transcript, so the picture has to be drawn from
+        // the same set or the two disagree.
+        //
+        // A gene whose canonical transcript does not reach this window is
+        // therefore NOT shown at all. That is the difference between the
+        // canonical/MANE view and a comprehensive one: TP53's window contains
+        // no part of WRAP53's canonical transcript (7,688,477-7,703,502) but
+        // does contain seven non-canonical WRAP53 transcripts, so drawing one
+        // of those made TP53 and WRAP53 look like overlapping genes in a view
+        // whose labels say they are not.
+        //
+        // `is_canonical` is returned by /overlap/region for every Ensembl
+        // division checked - vertebrates, plants, fungi and bacteria - so this
+        // rule applies uniformly. The most-coding fallback is kept only for the
+        // case where NO transcript in the response carries the flag at all.
+        const anyCanonical = Object.keys(canonicalOf).length > 0;
+        const chosenTx = {};          // geneId -> {tid,...}
+        if (anyCanonical) {
+            Object.entries(canonicalOf).forEach(([gid, tid]) => {
+                chosenTx[gid] = { tid, canonical: true };
+            });
+        } else {
+            Object.keys(spanByTx).forEach(tid => {
+                const gid = txGene[tid];
+                if (!gid) return;
+                const best = chosenTx[gid];
+                const score = codingByTx[tid] || 0;
+                const span = spanByTx[tid].end - spanByTx[tid].start;
+                if (!best || score > best.score || (score === best.score && span > best.span)) {
+                    chosenTx[gid] = { tid, score, span, canonical: false };
+                }
+            });
+        }
+        const keep = new Set(Object.values(chosenTx).map(x => x.tid));
+        // Drop genes represented here only by non-canonical transcripts.
+        const keptGenes = new Set(Object.keys(chosenTx));
+
+        const tag = f => ({ ...f, gene: txGene[f.Parent] || null });
+        return {
+            genes: genes.filter(g => keptGenes.has(g.id)),
+            exons: allExons.filter(e => keep.has(e.Parent)).map(tag),
+            cds: allCDS.filter(c => keep.has(c.Parent)).map(tag),
+            transcriptOfGene: chosenTx,
+            annotated: true
+        };
+    } catch (err) {
+        console.warn('Region annotation lookup failed:', err);
+        return empty;
+    }
 }
 
 async function getExons(geneId) {
     const apiBase = GENOME_CONFIG[currentGenome].api || ENSEMBL_API;
-    const response = await fetch(`${apiBase}/overlap/id/${geneId}?feature=exon;content-type=application/json`);
+    const response = await ensemblFetch(`${apiBase}/overlap/id/${geneId}?species=${GENOME_CONFIG[currentGenome].ensembl};feature=exon;content-type=application/json`);
     if (!response.ok) throw new Error('Failed to fetch exons');
     return (await response.json()).map(e => ({
         id: e.exon_id,
@@ -1716,7 +1884,7 @@ async function getExons(geneId) {
 async function getCanonicalTranscript(geneId) {
     try {
         const apiBase = GENOME_CONFIG[currentGenome].api || ENSEMBL_API;
-        const response = await fetch(`${apiBase}/lookup/id/${geneId}?expand=1;content-type=application/json`);
+        const response = await ensemblFetch(`${apiBase}/lookup/id/${geneId}?species=${GENOME_CONFIG[currentGenome].ensembl};expand=1;content-type=application/json`);
         if (!response.ok) return null;
         const data = await response.json();
         if (!data.Transcript || data.Transcript.length === 0) return null;
@@ -1731,18 +1899,47 @@ async function getCanonicalTranscript(geneId) {
         // Fallback: longest transcript (by length)
         return data.Transcript.sort((a, b) => (b.end - b.start) - (a.end - a.start))[0];
     } catch (e) {
+        // Don't silently fall back to gene boundaries when Ensembl is down
+        if (e.ensemblUnavailable) throw e;
         console.warn('Error fetching canonical transcript:', e);
         return null;
     }
 }
 
+// Exons and CDS from the shipped structure file, for assemblies Ensembl no
+// longer serves. Returns getCDS()'s shape, including a `canonical` object with
+// an Exon list, so both search flows take their normal canonical-transcript
+// path and never reach the Ensembl-only getExons().
+async function getCDSLocal(geneId) {
+    const structure = await loadLocalStructure(currentGenome);
+    const entry = structure && structure[geneId];
+    // No structure for this gene — the callers fall back to gene boundaries.
+    if (!entry) return { cds: [], transcriptId: null, canonical: null };
+    const exons = entry.e.map(([start, end], i) => ({
+        id: `${entry.t}.E${i + 1}`, start: start, end: end
+    }));
+    return {
+        cds: entry.c.map(([start, end]) => ({
+            id: entry.t, start: start, end: end, type: 'cds'
+        })),
+        transcriptId: entry.t,
+        canonical: {
+            id: entry.t,
+            start: Math.min(...entry.e.map(x => x[0])),
+            end: Math.max(...entry.e.map(x => x[1])),
+            Exon: exons
+        }
+    };
+}
+
 async function getCDS(geneId) {
+    if (GENOME_CONFIG[currentGenome].local_only) return await getCDSLocal(geneId);
     // 1. Try to get canonical transcript first
     const canonical = await getCanonicalTranscript(geneId);
     const targetTid = canonical ? canonical.id : null;
 
     const apiBase = GENOME_CONFIG[currentGenome].api || ENSEMBL_API;
-    const response = await fetch(`${apiBase}/overlap/id/${geneId}?feature=cds;content-type=application/json`);
+    const response = await ensemblFetch(`${apiBase}/overlap/id/${geneId}?species=${GENOME_CONFIG[currentGenome].ensembl};feature=cds;content-type=application/json`);
     if (!response.ok) {
         console.warn('No CDS found, using all exons');
         return { cds: [], transcriptId: targetTid, canonical: canonical };
@@ -1871,17 +2068,52 @@ function reverseComplement(seq) {
  * @param {string} protein - Protein type (cas9, tnpb_*, etc.)
  * @returns {Array} Array of guide objects with quality scores and region classification
  */
-function findAllGuides(sequence, cds, exons, geneStart, protein = 'cas9', geneStrand = '+') {
+function findAllGuides(sequence, cds, exons, geneStart, protein = 'cas9', geneStrand = '+', geneSpans = null, spacerLenOverride = null) {
     const guides = [];
     const seq = sequence.toUpperCase();
     const config = PROTEIN_CONFIG[protein];
-    const { spacerLen, pamLen, pamOrientation } = config;
+    const { pamLen, pamOrientation } = config;
+    // Taken from the job, never written back into PROTEIN_CONFIG, which is
+    // shared by every job this page runs. Anything outside the offered range
+    // falls back to the protein's own length rather than producing guides of
+    // a nonsense length.
+    const spacerLen = (Number.isInteger(spacerLenOverride)
+                       && spacerLenOverride >= 16 && spacerLenOverride <= 25)
+                      ? spacerLenOverride : config.spacerLen;
 
     /**
      * Helper function to determine region type based on guide position
-     * Checks if the 20bp guide (spacer only) overlaps CDS, Exon, or Intron
+     * Checks if the guide (spacer only) overlaps CDS, Exon, or Intron
      */
-    function classifyGuideRegion(guideStart, guideEnd, cdsRegions, exonRegions) {
+    function classifyGuideRegion(guideStart, guideEnd, cdsRegions, exonRegions, geneSpans = null) {
+        // geneSpans === null means "no gene-span information available", which
+        // is the case for every gene-mode job: the search window IS one gene,
+        // so everything in it is exon, UTR or intron by construction and the
+        // original logic below is correct. An ARRAY (even an empty one) means
+        // the caller located the sequence and fetched annotation for the
+        // region, so a guide can legitimately lie outside every gene.
+        if (Array.isArray(geneSpans)) {
+            const overlapsAny = regions => Array.isArray(regions) && regions.some(r =>
+                !(guideEnd < r.start || guideStart > r.end));
+
+            if (!Array.isArray(exonRegions) || !exonRegions.some(e =>
+                    !(guideEnd < e.start || guideStart > e.end))) {
+                // No exon here. Inside a gene it is a real intron; inside no
+                // gene at all it is intergenic. Never guess between the two.
+                return overlapsAny(geneSpans)
+                    ? { regionType: 'Intron', exonId: 'N/A' }
+                    : { regionType: 'Intergenic', exonId: 'N/A' };
+            }
+            // In an exon: fall through to the shared Exon/UTR split below.
+        }
+
+        // No annotation at all (pasted or NCBI sequence): nothing can be said
+        // about the region. Stored as "-" rather than a fabricated "Intron";
+        // the Location column is hidden for these jobs either way.
+        if (!Array.isArray(exonRegions) || exonRegions.length === 0) {
+            return { regionType: '-', exonId: 'N/A' };
+        }
+
         // Outside any exon → Intron
         const overlapsExon = exonRegions.some(e =>
             !(guideEnd < e.start || guideStart > e.end)
@@ -1928,10 +2160,10 @@ function findAllGuides(sequence, cds, exons, geneStart, protein = 'cas9', geneSt
         if (isMatch) {
             const pos = geneStart + i;
 
-            // Classify based on 20bp guide (spacer) position only
+            // Classify based on the guide (spacer) position only
             const guideStart = pamOrientation === '3prime' ? i : i + pamLen;
             const guideEnd = guideStart + spacerLen - 1;
-            const { regionType, exonId } = classifyGuideRegion(guideStart, guideEnd, cds, exons);
+            const { regionType, exonId } = classifyGuideRegion(guideStart, guideEnd, cds, exons, geneSpans);
 
             // Orientation relative to gene: sense if guide strand matches gene strand
             const orientation = geneStrand === '+' ? 'sense' : 'antisense';
@@ -1983,7 +2215,7 @@ function findAllGuides(sequence, cds, exons, geneStart, protein = 'cas9', geneSt
             // For TnpB (5' PAM) on reverse: Genomic order is [SPACER][PAM], so spacer starts at relativePos
             const guideStart = pamOrientation === '3prime' ? relativePos + pamLen : relativePos;
             const guideEnd = guideStart + spacerLen - 1;
-            const { regionType, exonId } = classifyGuideRegion(guideStart, guideEnd, cds, exons);
+            const { regionType, exonId } = classifyGuideRegion(guideStart, guideEnd, cds, exons, geneSpans);
 
             // Orientation relative to gene: sense if guide strand matches gene strand
             const orientation = geneStrand === '-' ? 'sense' : 'antisense';
@@ -2056,7 +2288,16 @@ function displayResults(geneInfo, guides, exons, cds, sequence) {
     if (header) header.style.display = 'none';
 
     document.getElementById('geneName').textContent = geneInfo.symbol;
-    document.getElementById('geneDescription').textContent = geneInfo.description || 'No description';
+    // Blank, not "No description": Ensembl returns null for most plant genes
+    // and a placeholder only takes up the line without saying anything.
+    document.getElementById('geneDescription').textContent = geneInfo.description || '';
+
+    // Which genome the guides were designed against.
+    const speciesEl = document.getElementById('species');
+    if (speciesEl) {
+        const pair = GENOME_SPECIES[currentGenome];
+        speciesEl.textContent = pair ? `${pair[0]} (${pair[1]})` : (currentGenome || '');
+    }
     const displayStart = geneInfo.genomicStart || geneInfo.start;
     const displayEnd = geneInfo.genomicEnd || geneInfo.end;
     document.getElementById('chromosome').textContent = `Chr${geneInfo.chromosome}:${displayStart.toLocaleString()}-${displayEnd.toLocaleString()}`;
@@ -2067,12 +2308,25 @@ function displayResults(geneInfo, guides, exons, cds, sequence) {
     const transcriptId = cds.length > 0 && cds[0].transcript_id ? ` | Transcript: ${cds[0].transcript_id}` : '';
     document.getElementById('strand').textContent = (geneInfo.strand === 1 ? 'Forward (+)' : 'Reverse (-)') + ' | ' + geneIdText + transcriptId;
     document.getElementById('guideCount').textContent = guides.length;
+    const countLabel = document.querySelector('.guide-count .count-label');
+    if (countLabel) {
+        // The chosen spacer length, read off the guides themselves rather than
+        // from currentSpacerLen, so a job reopened by URL reports the length it
+        // was actually run at even if the selector has since been changed.
+        // "nt" rather than "bp": it matches the selector's own wording and stays
+        // distinct from the card's "Length: N bp", which is the locus size.
+        const shownLen = (guides[0] && guides[0].spacer)
+            ? guides[0].spacer.length : currentSpacerLen;
+        let label = 'Guide Sequences';
+        if (shownLen) label += ` · ${shownLen} nt`;
+        countLabel.textContent = label;
+    }
 
     // Store guides globally for filtering and pagination
     window.allGuides = guides;
     window.filteredGuides = [...guides];
     window.currentPage = 1;
-    window.pageSize = 50;
+    window.pageSize = GUIDES_PER_PAGE;
 
     // Pass both exons, CDS, and geneInfo to browser
     try {
@@ -2087,6 +2341,16 @@ function displayResults(geneInfo, guides, exons, cds, sequence) {
     // Reset location filter to default 'All'
     const locFilter = document.getElementById('locationFilter');
     if (locFilter) locFilter.value = 'all';
+
+    // Every job is placed in the genome - a sequence that cannot be located is
+    // refused - so the Location column, the Region filter and the UCSC button
+    // always apply.
+    const locGroup = document.getElementById('locationFilterGroup');
+    if (locGroup) locGroup.style.display = '';
+    const locHeader = document.getElementById('locationHeader');
+    if (locHeader) locHeader.style.display = '';
+    const ucscBtn = document.getElementById('ucscBtn');
+    if (ucscBtn) ucscBtn.style.display = '';
 
     // Set Default Sort to Efficiency (Smart Ranking: Exon > Intron, then Eff Score)
     const sortSelect = document.getElementById('sortSelect');
@@ -2114,12 +2378,6 @@ function displayResults(geneInfo, guides, exons, cds, sequence) {
 }
 
 // Browser Toggle
-function toggleBrowser() {
-    const content = document.getElementById('browserContent');
-    const icon = document.getElementById('browserToggleIcon');
-    content.classList.toggle('collapsed');
-    icon.classList.toggle('collapsed');
-}
 
 // Filtering — only a Region filter remains (All / Exons / UTRs / Introns).
 // Note: old saved jobs were classified only as 'Exon' or 'Intron' (no UTR
@@ -2141,24 +2399,27 @@ function applyFilters() {
     sortGuides(); // Re-apply sorting after filtering
 }
 
-function clearFilters() {
-    const f = document.getElementById('locationFilter');
-    if (f) f.value = 'all';
-    applyFilters();
-}
 
-// Pagination
+// Pagination (fixed page size; no "All" option, which froze the browser on large jobs)
+const GUIDES_PER_PAGE = 50;
+
 function updatePaginationInfo() {
     const total = window.filteredGuides.length;
-    const pageSizeValue = document.getElementById('pageSize').value;
-    window.pageSize = pageSizeValue === 'all' ? total : parseInt(pageSizeValue);
+    window.pageSize = GUIDES_PER_PAGE;
 
     const totalPages = Math.ceil(total / window.pageSize);
     const start = (window.currentPage - 1) * window.pageSize + 1;
     const end = Math.min(window.currentPage * window.pageSize, total);
 
-    document.getElementById('displayedCount').textContent = total > 0 ? end - start + 1 : 0;
-    document.getElementById('totalCount').textContent = total;
+    // The "Guide RNA List (n of m)" header was removed, so these two elements
+    // no longer exist. Guarded rather than deleted: the counts are still
+    // computed and would be written straight back if the header returns, and
+    // an unguarded assignment here threw and stopped the whole table
+    // rendering.
+    const shownEl = document.getElementById('displayedCount');
+    if (shownEl) shownEl.textContent = total > 0 ? end - start + 1 : 0;
+    const totalEl = document.getElementById('totalCount');
+    if (totalEl) totalEl.textContent = total;
     document.getElementById('pageInfo').textContent = `Page ${window.currentPage} of ${totalPages || 1}`;
 
     // Update button states
@@ -2166,12 +2427,6 @@ function updatePaginationInfo() {
     document.getElementById('prevPageBtn').disabled = window.currentPage === 1;
     document.getElementById('nextPageBtn').disabled = window.currentPage >= totalPages;
     document.getElementById('lastPageBtn').disabled = window.currentPage >= totalPages;
-}
-
-function changePageSize() {
-    window.currentPage = 1;
-    updatePaginationInfo();
-    renderGuides();
 }
 
 function goToPage(action) {
@@ -2216,11 +2471,19 @@ function renderTableView(guides, startIndex) {
     if (guides.length === 0) {
         const row = tbody.insertRow();
         const cell = row.insertCell();
-        cell.colSpan = 13;  // Updated: 13 columns (#, Seq, Pos, Strand, GC, CNN, RNN, MM0-MM3, Loc, Info)
+        cell.colSpan = 15;  // #, Seq, Pos, Strand, GC, CNN, RNN, MM0-MM5, Location, Actions
         cell.style.textAlign = 'center';
         cell.style.padding = '2rem';
         cell.style.color = '#718096';
-        cell.textContent = 'No guides match the current filters';
+        // "No guides match the current filters" was shown even when the job
+        // found none at all, which is a different and much more likely thing:
+        // measured on rice, about 79% of 100 bp windows contain no TTGAT site.
+        const none = !window.allGuides || window.allGuides.length === 0;
+        const tam = (PROTEIN_CONFIG[currentProtein] || {}).pamSequence;
+        cell.textContent = none
+            ? `No guide RNA sites in this region: the selected TnpB ortholog's TAM`
+              + `${tam ? ' (' + tam + ')' : ''} does not occur here.`
+            : 'No guides match the current filters';
         return;
     }
 
@@ -2248,11 +2511,11 @@ function renderTableView(guides, startIndex) {
 
         if (config.pamOrientation === '3prime') {
             // Cas9 (3' PAM): Biologically 5' is always Spacer-PAM
-            cellSeq.innerHTML = `<span class="sequence-spacer">${guide.spacer}</span><span class="sequence-pam">${guide.pam}</span>`;
+            cellSeq.innerHTML = `<span class="sequence-spacer">${escapeHtml(guide.spacer)}</span><span class="sequence-pam">${escapeHtml(guide.pam)}</span>`;
         } else {
             // TnpB (5' PAM): Biologically 5' is always PAM-Spacer
             // This is the biologically correct order for TnpB
-            cellSeq.innerHTML = `<span class="sequence-pam">${guide.pam}</span><span class="sequence-spacer">${guide.spacer}</span>`;
+            cellSeq.innerHTML = `<span class="sequence-pam">${escapeHtml(guide.pam)}</span><span class="sequence-spacer">${escapeHtml(guide.spacer)}</span>`;
         }
 
         // Position
@@ -2263,14 +2526,14 @@ function renderTableView(guides, startIndex) {
         const issues = (guide.quality?.issues || []).concat(guide.quality?.warnings || []);
         let infoHtml = '';
         if (issues.length > 0) {
-            infoHtml = `<sup class="warning-sup" title="${issues.join('\n')}" style="cursor:help; color:#f59e0b; font-size:0.75rem; margin-left:1px; vertical-align:top; font-weight:bold; background:transparent !important; border:none !important;">!</sup>`;
+            infoHtml = `<sup class="warning-sup" title="${escapeHtml(issues.join('\n'))}" style="cursor:help; color:#f59e0b; font-size:0.75rem; margin-left:1px; vertical-align:top; font-weight:bold; background:transparent !important; border:none !important;">!</sup>`;
         }
-        cellPos.innerHTML = `<span>${guide.genomicPosition.toLocaleString()}</span>${infoHtml}`;
+        cellPos.innerHTML = `<span>${escapeHtml(guide.genomicPosition.toLocaleString())}</span>${infoHtml}`;
 
         // Strand (Genomic)
         const cellStrand = row.insertCell();
         const strandClass = guide.strand === '+' ? 'forward' : 'reverse';
-        cellStrand.innerHTML = `<span class="strand-badge ${strandClass}">${guide.strand}</span>`;
+        cellStrand.innerHTML = `<span class="strand-badge ${strandClass}">${escapeHtml(guide.strand)}</span>`;
 
         // GC%
         const cellGC = row.insertCell();
@@ -2278,64 +2541,58 @@ function renderTableView(guides, startIndex) {
         let gcClass = 'gc-optimal';
         if (gc < 40) gcClass = 'gc-low';
         if (gc > 60) gcClass = 'gc-high';
-        cellGC.innerHTML = `<span class="gc-badge ${gcClass}">${guide.gcContent}%</span>`;
+        cellGC.innerHTML = `<span class="gc-badge ${gcClass}">${escapeHtml(guide.gcContent)}%</span>`;
 
-        // CNN Efficiency (New Column)
+        // CNN and RNN scores are shown as plain numbers with no colour band.
+        // The thresholds that used to colour them (>=60 green, >=40 amber) were
+        // absolute cut-offs on an uncalibrated scale: scoring every candidate
+        // guide at the five loci in the manuscript returned 0 of 323 guides at
+        // or above 60, so the top band was unreachable and 99.4% of guides were
+        // marked red. No threshold separating efficient from inefficient guides
+        // has been established for TnpB, so colour is reserved for the columns
+        // that rest on sequence or annotation facts (off-target counts, region).
+        const plain = 'display:inline-block;width:50px;text-align:center;font-variant-numeric:tabular-nums;';
         const cellCNNEff = row.insertCell();
-        const cnnEff = guide.cnnEfficiency !== undefined ? parseFloat(guide.cnnEfficiency) : 0;
-        let cnnEffClass = 'mm-3'; 
-        if (cnnEff >= 60) cnnEffClass = 'mm-0'; 
-        else if (cnnEff >= 40) cnnEffClass = 'mm-1'; 
-        cellCNNEff.innerHTML = `<span class="mm-badge ${cnnEffClass}" style="width: 50px;">${cnnEff.toFixed(1)}</span>`;
+        cellCNNEff.innerHTML = `<span style="${plain}">${fmtScore(guide.cnnEfficiency)}</span>`;
 
-        // RNN Efficiency (New Column)
         const cellRNNEff = row.insertCell();
-        const rnnEff = guide.rnnEfficiency !== undefined ? parseFloat(guide.rnnEfficiency) : 0;
-        let rnnEffClass = 'mm-3'; 
-        if (rnnEff >= 60) rnnEffClass = 'mm-0'; 
-        else if (rnnEff >= 40) rnnEffClass = 'mm-1'; 
-        cellRNNEff.innerHTML = `<span class="mm-badge ${rnnEffClass}" style="width: 50px;">${rnnEff.toFixed(1)}</span>`;
+        cellRNNEff.innerHTML = `<span style="${plain}">${fmtScore(guide.rnnEfficiency)}</span>`;
 
-        // MM0
-        const cellMM0 = row.insertCell();
-        const mm0 = guide.offTargetCounts ? guide.offTargetCounts[0] || 0 : '-';
-        cellMM0.className = 'mm-cell mm-0-bg';
-        cellMM0.textContent = mm0;
-
-        // MM1
-        const cellMM1 = row.insertCell();
-        const mm1 = guide.offTargetCounts ? guide.offTargetCounts[1] || 0 : '-';
-        cellMM1.className = 'mm-cell mm-1-bg';
-        cellMM1.textContent = mm1;
-
-        // MM2
-        const cellMM2 = row.insertCell();
-        const mm2 = guide.offTargetCounts ? guide.offTargetCounts[2] || 0 : '-';
-        cellMM2.className = 'mm-cell mm-2-bg';
-        cellMM2.textContent = mm2;
-
-        // MM3
-        const cellMM3 = row.insertCell();
-        const mm3 = guide.offTargetCounts ? guide.offTargetCounts[3] || 0 : '-';
-        cellMM3.className = 'mm-cell mm-3-bg';
-        cellMM3.textContent = mm3;
+        // MM0–MM5. "–" means the count is unknown rather than zero: either the
+        // off-targets were not analysed for this guide, or the job predates
+        // the search depth being raised to five mismatches.
+        for (let mm = 0; mm <= 5; mm++) {
+            const cell = row.insertCell();
+            cell.className = `mm-cell mm-${mm}-bg`;
+            if (!guide.offTargetCounts) {
+                cell.textContent = '–';
+                cell.title = 'Off-targets were not analysed for this guide';
+            } else if (guide.offTargetCounts[mm] === undefined) {
+                cell.textContent = '–';
+                cell.title = `This job was run before the search depth was raised, so ${mm}-mismatch sites were not enumerated`;
+            } else {
+                cell.textContent = guide.offTargetCounts[mm];
+            }
+        }
 
         // Location
-        const cellLocation = row.insertCell();
-        const regionType = guide.regionType || 'Unknown';
-        const exonId = guide.exonId && guide.exonId !== 'N/A' ? ` (${guide.exonId})` : '';
-        let locationClass = 'location-intron';
-        if (regionType === 'Exon') locationClass = 'location-exon';
-        cellLocation.innerHTML = `<span class="location-badge ${locationClass}">${regionType}${exonId}</span>`;
+        {
+            const cellLocation = row.insertCell();
+            const regionType = guide.regionType || 'Unknown';
+            const exonId = guide.exonId && guide.exonId !== 'N/A' ? ` (${guide.exonId})` : '';
+            let locationClass = 'location-intron';
+            if (regionType === 'Exon') locationClass = 'location-exon';
+            cellLocation.innerHTML = `<span class="location-badge ${locationClass}">${escapeHtml(regionType + exonId)}</span>`;
+        }
 
         // Action Buttons (Design Primers)
         const cellActions = row.insertCell();
         cellActions.className = 'action-cell';
         cellActions.style.textAlign = 'center';
         cellActions.innerHTML = `
-            <button class="action-btn action-btn-primers" onclick="viewGuideInfo(${globalIdx}); event.stopPropagation();" title="Design primers and view detailed off-targets">
-                Design Primers
-            </button>
+            <button class="action-btn action-btn-primers" onclick="viewGuideInfo(${globalIdx}); event.stopPropagation();"
+                    title="Design primers and view detailed off-targets"
+                    aria-label="Design primers for guide ${globalIdx + 1}">Primers</button>
         `;
     });
 }
@@ -2378,6 +2635,8 @@ function viewGuideInfo(idx) {
         gc: guide.gcContent,
         region_type: guide.regionType || '',
         exon_id: guide.exonId || '',
+        total_offtargets: Object.values(guide.offTargetCounts || {}).reduce((a, b) => a + Number(b || 0), 0),
+        offtargets_analyzed: guide.offTargetsAnalyzed === false ? '0' : '1',
         cached_results: JSON.stringify(guide.offTargets || []), // Pass cached results!
         primers: JSON.stringify(guide.primers || null)
     };
@@ -2415,6 +2674,14 @@ function displayGenomeBrowser(geneInfo, guides, exons, cds, sequence) {
     // CRITICAL: Sort exons by genomic position for correct numbering (clone first!)
     browserState.exons = [...exons].sort((a, b) => a.start - b.start);
     browserState.cds = cds;
+
+    // Neighbouring genes (gene mode) and the per-gene rows of a located
+    // submitted sequence. Both are display-only; results are unaffected.
+    // Set from the job's stored results when the page renders them.
+    const _res = window.__extraGeneTracks || {};
+    browserState.otherExons = _res.otherExons || [];
+    browserState.otherCDS = _res.otherCDS || [];
+    browserState.genes = _res.genes || null;
 
 
 
@@ -2596,14 +2863,14 @@ function setupSVGEvents() {
             if (guideData) {
                 try {
                     const info = JSON.parse(guideData);
-                    const html = `<strong>Guide ${info.rank}</strong><br/>` + // Display Rank (e.g. #1)
+                    const html = `<strong>Guide ${escapeHtml(info.rank)}</strong><br/>` + // Display Rank (e.g. #1)
                         `<strong>Position:</strong> ${parseInt(info.position).toLocaleString()}<br/>` +
-                        `<strong>Strand:</strong> ${info.strand}<br/>` +
-                        `<strong>CNN Efficiency:</strong> ${info.cnnEfficiency}%<br/>` + 
-                        `<strong>RNN Efficiency:</strong> ${info.rnnEfficiency}%<br/>` + 
-                        `<strong>Sequence:</strong> ${info.sequence}<br/>` +
-                        `<strong>GC:</strong> ${info.gc}%` +
-                        (info.issues ? `<br/><strong>Issues:</strong> ${info.issues}` : '');
+                        `<strong>Strand:</strong> ${escapeHtml(info.strand)}<br/>` +
+                        `<strong>CNN Efficiency:</strong> ${escapeHtml(info.cnnEfficiency)}${info.cnnEfficiency === NO_SCORE ? '' : '%'}<br/>` +
+                        `<strong>RNN Efficiency:</strong> ${escapeHtml(info.rnnEfficiency)}${info.rnnEfficiency === NO_SCORE ? '' : '%'}<br/>` +
+                        `<strong>Sequence:</strong> ${escapeHtml(info.sequence)}<br/>` +
+                        `<strong>GC:</strong> ${escapeHtml(info.gc)}%` +
+                        (info.issues ? `<br/><strong>Issues:</strong> ${escapeHtml(info.issues)}` : '');
                     showTooltip(e, html);
                 } catch (err) {
                     console.error('Error parsing guide data:', err);
@@ -2619,10 +2886,10 @@ function setupSVGEvents() {
                 try {
                     const info = JSON.parse(exonData);
                     const typeLabel = info.isCDS ? 'CDS' : 'UTR';
-                    const html = `<strong>${info.geneName}</strong> - Exon ${info.exonNumber} of ${info.totalExons}<br/>` +
-                        `<strong>Transcript:</strong> ${info.transcriptId}<br/>` +
+                    const html = `<strong>${escapeHtml(info.geneName)}</strong> - Exon ${escapeHtml(info.exonNumber)} of ${escapeHtml(info.totalExons)}<br/>` +
+                        `<strong>Transcript:</strong> ${escapeHtml(info.transcriptId)}<br/>` +
                         `<strong>Type:</strong> ${typeLabel}<br/>` +
-                        `<strong>Strand:</strong> ${info.strand}<br/>` +
+                        `<strong>Strand:</strong> ${escapeHtml(info.strand)}<br/>` +
                         `<strong>Position:</strong> ${parseInt(info.start).toLocaleString()} - ${parseInt(info.end).toLocaleString()}<br/>` +
                         `<strong>Length:</strong> ${parseInt(info.length).toLocaleString()} bp` +
                         (info.isCDS ? '<br/><em style="color: #10b981;">✓ Guides designed here</em>' : '');
@@ -2663,13 +2930,49 @@ function setupSVGEvents() {
 }
 
 function renderSVG() {
+    // The primer page shares browserState but owns a different renderer.
+    // Drawing here would replace its primer view with an empty gene track, so
+    // send the call where it belongs. Guarding inside the function covers every
+    // caller, including any added later.
+    if (browserState && browserState.mode === 'primer') {
+        renderPrimerView();
+        return;
+    }
     const svg = browserState.svg;
     const { sequence, guides, exons, geneStart, viewStart, viewEnd } = browserState;
 
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    const width = svg.getBoundingClientRect().width;
-    const height = 380; // Reduced height without title/info bars
+    const width = svgLayoutWidth(svg);
+    // Height follows the CONTENT instead of being a fixed 380. The tracks end
+    // at the bottom of the reverse-strand guide row, which for a single gene
+    // row is y=305, so a fixed 380 left ~75 px of empty space below the last
+    // guide and pushed the guide table off a 100%-zoom screen. The gene track
+    // grows with the number of gene rows, so this is computed, not constant.
+    const bpForLayout = (viewEnd - viewStart) / Math.max(1, width);
+    const geneH = geneTrackHeight(width, bpForLayout);
+    const rowsPlus = guideRowsNeeded('+', width, bpForLayout);
+    const rowsMinus = guideRowsNeeded('-', width, bpForLayout);
+    const trackPlusH = guideTrackHeight(rowsPlus);
+    const trackMinusH = guideTrackHeight(rowsMinus);
+    const lastTrackBottom = 80 + geneH + 20            // first guide track top
+                            + trackPlusH + 5           // gap to the second
+                            + trackMinusH;             // end of the second
+    const height = lastTrackBottom + 8;                // small breathing room
+
+    // Every element below is positioned in pixels measured from the on-screen
+    // width. Without a viewBox the drawing does not scale when the box width
+    // changes, so printing (where the page is a different width) left the
+    // contents overflowing and clipped, with the guide rectangles crowding into
+    // a black band of overlapping strokes at the right edge. The viewBox makes
+    // the whole drawing scale to whatever width it is given. On screen the box
+    // equals the viewBox, so the mapping stays 1:1 and tooltip positioning,
+    // which uses getBoundingClientRect, is unaffected.
+    svg.setAttribute('viewBox', `0 0 ${Math.max(1, Math.round(width))} ${height}`);
+    // Without this the element keeps the 380 from the HTML and the saved space
+    // reappears as blank canvas.
+    svg.setAttribute('height', height);
+    svg.setAttribute('preserveAspectRatio', 'xMinYMin meet');
     const bpPerPx = (viewEnd - viewStart) / width;
     const viewingBP = Math.round(viewEnd - viewStart);
 
@@ -2703,12 +3006,19 @@ function renderSVG() {
 
     // Adjusted Y positions - more compact layout
     renderSequenceTrack(svg, 25, width, bpPerPx);    // Was 65
-    renderGeneTrack(svg, 80, width, bpPerPx);        // Was 120
+    const geneTop = 80;                              // geneH computed above, for
+    renderGeneTrack(svg, geneTop, width, bpPerPx, geneH);  // the SVG height
 
-    renderGuideTrack(svg, 180, '+', width, bpPerPx); // Was 230
-    renderGuideTrack(svg, 245, '-', width, bpPerPx); // Was 295
+
+    // Guide tracks follow the gene track rather than sitting at fixed 180/245,
+    // so widening the gene rows (to keep exons a readable size) pushes these
+    // down instead of overlapping them. The 20 px gap matches the old layout
+    // (gene track 80..160, first guide track at 180).
+    const guideTop = geneTop + geneH + 20;
+    renderGuideTrack(svg, guideTop, '+', width, bpPerPx, trackPlusH);
+    renderGuideTrack(svg, guideTop + trackPlusH + 5, '-', width, bpPerPx, trackMinusH);
+
 }
-
 
 
 function renderSequenceTrack(svg, y, width, bpPerPx) {
@@ -2719,15 +3029,22 @@ function renderSequenceTrack(svg, y, width, bpPerPx) {
     svg.appendChild(bg);
 
     const label = createSVGElement('text', { x: 10, y: y + 15, fill: '#1f2937', 'font-size': '13', 'font-weight': 'bold' });
-    label.textContent = 'DNA SEQUENCE';
+    label.textContent = 'SEQUENCE';
     svg.appendChild(label);
 
-    // Explicit Genomic Directionality Labels
-    const leftLabel = createSVGElement('text', { x: 10, y: y + 43, fill: '#64748b', 'font-size': '11', 'font-weight': '800' });
+    // Explicit Genomic Directionality Labels.
+    // These sit on the track's TOP line, not at y+43: that is the baseline the
+    // base letters use, so at viewStart = 0 the first base was drawn straight
+    // on top of the "5'" text (a red T over it, as reported).
+    // y+25 is the only free strip in this 50 px track: the "SEQUENCE" title
+    // occupies y+15, the colour band starts at y+28, and the base letters use
+    // y+43 - which is where these labels used to be, so at viewStart = 0 the
+    // first base was drawn on top of the "5'" text.
+    const leftLabel = createSVGElement('text', { x: 10, y: y + 25, fill: '#64748b', 'font-size': '10', 'font-weight': '800' });
     leftLabel.textContent = "5'"; // Genomic Forward 5'
     svg.appendChild(leftLabel);
 
-    const rightLabel = createSVGElement('text', { x: width - 10, y: y + 43, fill: '#64748b', 'font-size': '11', 'font-weight': '800', 'text-anchor': 'end' });
+    const rightLabel = createSVGElement('text', { x: width - 10, y: y + 25, fill: '#64748b', 'font-size': '10', 'font-weight': '800', 'text-anchor': 'end' });
     rightLabel.textContent = "3'"; // Genomic Forward 3'
     svg.appendChild(rightLabel);
 
@@ -2769,33 +3086,409 @@ function renderSequenceTrack(svg, y, width, bpPerPx) {
 
         ['A', 'T', 'C', 'G'].forEach((nuc, i) => {
             const colors = { 'A': '#10b981', 'T': '#ef4444', 'C': '#3b82f6', 'G': '#f59e0b' };
-            const legendText = createSVGElement('text', { x: width - 90 + (i * 20), y: y + 15, fill: colors[nuc], 'font-size': '10', 'font-weight': 'bold' });
+            // shifted left of the 3' label at width-10
+            const legendText = createSVGElement('text', { x: width - 115 + (i * 20), y: y + 15, fill: colors[nuc], 'font-size': '10', 'font-weight': 'bold' });
             legendText.textContent = nuc;
             svg.appendChild(legendText);
         });
     } else {
-        const warning = createSVGElement('text', { x: width / 2 - 200, y: y + 33, fill: '#6b7280', 'font-size': '12' });
-        warning.textContent = '⚠ Zoom in to see nucleotide sequence (need < 2000 bp visible)';
-        svg.appendChild(warning);
+        // Zoomed out, one pixel covers many bases. Draw ONE SOLID BLOCK per
+        // pixel column, coloured by the base that dominates that column, so
+        // the track reads as a dense sequence bar - the same look as the
+        // per-base bars when zoomed in, just compressed. (A stacked
+        // composition chart was tried first and read as a graph, not as
+        // sequence.) The track used to be blank here apart from a "zoom in"
+        // warning, so it was only ever coloured after zooming.
+        const bandTop = y + 28, bandH = 20;
+        const cols = Math.max(1, Math.floor(width));
+        const colors = { 'A': '#10b981', 'C': '#3b82f6', 'G': '#f59e0b', 'T': '#ef4444' };
+        for (let c = 0; c < cols; c++) {
+            // The view is padded, so when fully zoomed out viewStart is
+            // NEGATIVE (resetView sets -padding) and the first columns lie
+            // before the sequence begins. Clamping from/to without checking
+            // made every one of those columns sample base 0 and draw it, which
+            // painted a solid bar of base 0's colour across the whole 5' margin
+            // - visible only when zoomed out. Columns wholly outside the
+            // sequence must draw nothing.
+            const rawFrom = viewStart + c * bpPerPx;
+            const rawTo = viewStart + (c + 1) * bpPerPx;
+            if (rawTo <= 0 || rawFrom >= sequence.length) continue;
+            const from = Math.max(0, Math.floor(rawFrom));
+            const to = Math.min(sequence.length, Math.max(from + 1, Math.ceil(rawTo)));
+            const counts = { A: 0, C: 0, G: 0, T: 0 };
+            let n = 0;
+            for (let i = from; i < to; i++) {
+                const b = sequence[i].toUpperCase();
+                if (counts[b] !== undefined) { counts[b]++; n++; }
+            }
+            if (!n) continue;
+            let best = 'A';
+            for (const b of ['C', 'G', 'T']) if (counts[b] > counts[best]) best = b;
+            svg.appendChild(createSVGElement('rect', {
+                x: c, y: bandTop, width: 1.05, height: bandH,
+                fill: colors[best], class: 'sequence-base'
+            }));
+        }
+        ['A', 'T', 'C', 'G'].forEach((nuc, i) => {
+            const t = createSVGElement('text', {
+                x: width - 115 + (i * 20), y: y + 15, fill: colors[nuc],
+                'font-size': '10', 'font-weight': 'bold'
+            });
+            t.textContent = nuc;
+            svg.appendChild(t);
+        });
     }
 }
 
 
-function renderGeneTrack(svg, y, svgWidth, bpPerPx) {
+/**
+ * Draw one row per gene for a located submitted sequence.
+ *
+ * Each gene gets its own backbone across ITS OWN span (so no line is drawn
+ * where there is no gene), its own chevron direction (genes in one window
+ * often sit on opposite strands), and only its own exons, with CDS drawn thick
+ * and UTR thin. The gaps left between a gene's own exons are its introns; the
+ * space outside every backbone is intergenic.
+ *
+ * Rows are fitted inside the existing track height rather than extending it,
+ * so nothing below the gene track moves and gene mode's layout is untouched.
+ */
+/**
+ * Height the gene track needs: one row per LANE after packing, plus the
+ * heading. Mirrors the lane assignment in renderMultiGeneRows() - a gene joins
+ * an existing row unless it collides - so the track is exactly as tall as the
+ * drawing requires and no taller.
+ */
+function geneTrackHeight(svgWidth, bpPerPx) {
+    const genes = browserState.genes;
+    if (!Array.isArray(genes) || !genes.length) return GENE_TRACK_HEIGHT;
+    const { viewStart, exons } = browserState;
+    const all = [...(exons || []), ...(browserState.otherExons || [])];
+    const laneEnd = [];
+    [...genes].sort((a, b) => a.start - b.start).forEach(g => {
+        const mine = all.filter(e => e.gene === g.id);
+        const from = mine.length ? Math.min(...mine.map(e => e.start)) : g.start;
+        const to = mine.length ? Math.max(...mine.map(e => e.end)) : g.end;
+        const gx1 = Math.max(0, (from - viewStart) / bpPerPx);
+        const gx2 = Math.min(svgWidth, (to - viewStart) / bpPerPx);
+        if (gx2 <= 0 || gx1 >= svgWidth) return;
+        const caption = `${g.name || g.id} (${g.strandSymbol})`;
+        const occupiedEnd = Math.max(gx2, gx1 + caption.length * 5.2);
+        let lane = laneEnd.findIndex(end => end + 10 <= gx1);
+        if (lane === -1) lane = laneEnd.length;
+        if (lane >= GENE_TRACK_MAX_ROWS) return;
+        laneEnd[lane] = Math.max(laneEnd[lane] || 0, occupiedEnd);
+    });
+    const rows = Math.max(1, laneEnd.length);
+    return Math.max(GENE_TRACK_HEIGHT, 30 + rows * GENE_ROW_HEIGHT);
+}
+
+
+function renderMultiGeneRows(svg, y, h, svgWidth, bpPerPx, centerY, opts = {}) {
+    const { viewStart, viewEnd } = browserState;
+    const exons = opts.exons || browserState.exons;
+    const cds = opts.cds || browserState.cds;
+    const genes = [...(opts.genes || browserState.genes)].sort((a, b) => a.start - b.start);
+
+    // Row height is set so the features inside it stay the size they were in
+    // the original single-gene track (CDS 14, UTR 8): shrinking them to 8/5 to
+    // fit three rows into 80 px made exons small and the CDS/UTR difference
+    // hard to see. The TRACK grows to fit the rows instead - see
+    // geneTrackHeight() and the caller, which moves the guide tracks down.
+    const ROW_H = GENE_ROW_HEIGHT;
+    const top = y + 22;                       // below the track heading
+    const avail = Math.max(ROW_H, h - 26);
+    const MAX_ROWS = Math.max(1, Math.min(opts.maxRows || GENE_TRACK_MAX_ROWS,
+                                          Math.floor(avail / ROW_H)));
+    const rowH = ROW_H;
+
+    // Pack genes into as few rows as possible, the way UCSC and Ensembl do:
+    // a gene shares a row with any gene it does not collide with, and only a
+    // real collision opens a new row. Giving every gene its own row implied
+    // that genes were overlapping when they were merely neighbours.
+    // Strand is NOT used to separate rows - direction is already shown by the
+    // chevrons, the 3' arrowhead and the (+/-) in each label - so two
+    // non-overlapping genes on opposite strands correctly share one row.
+    // The name is drawn from the gene's left edge, so a row is occupied by the
+    // WIDER of the gene's span and its label; otherwise a following gene's
+    // features would sit under the previous gene's name.
+    const GAP = 10;                       // px of clear space between genes
+    const laneEnd = [];                   // lane index -> rightmost px used
+    const placed = [];
+    genes.forEach(g => {
+        // The backbone must span the TRANSCRIPT that is actually drawn, not the
+        // gene record. A gene span covers every isoform, so it is routinely
+        // wider than the one transcript whose exons are shown - WRAP53's gene
+        // starts 2,406 bp before its canonical transcript - and drawing the
+        // gene span painted that overhang as an intron the transcript does not
+        // have. Fall back to the gene span only when no exon of this gene is in
+        // view, where the span is all we know.
+        const mine = (exons || []).filter(e => e.gene === g.id);
+        const from = mine.length ? Math.min(...mine.map(e => e.start)) : g.start;
+        const to = mine.length ? Math.max(...mine.map(e => e.end)) : g.end;
+        const gx1 = Math.max(0, (from - viewStart) / bpPerPx);
+        const gx2 = Math.min(svgWidth, (to - viewStart) / bpPerPx);
+        if (gx2 <= 0 || gx1 >= svgWidth) return;          // not in view
+        const caption = `${g.name || g.id} (${g.strandSymbol})`;
+        const occupiedEnd = Math.max(gx2, gx1 + caption.length * 5.2);
+        let lane = laneEnd.findIndex(end => end + GAP <= gx1);
+        if (lane === -1) { lane = laneEnd.length; }
+        if (lane >= MAX_ROWS) return;                     // counted as hidden
+        laneEnd[lane] = Math.max(laneEnd[lane] || 0, occupiedEnd);
+        // Whether the transcript is CUT OFF at a window edge, taken from the
+        // clip flags rather than guessed from pixels: a transcript that merely
+        // ENDS at the edge is indistinguishable by position from one that
+        // continues past it, and only the former has an end to mark.
+        const cutLeft = mine.some(e => e.clippedStart);
+        const cutRight = mine.some(e => e.clippedEnd);
+        placed.push({ g, lane, gx1, gx2, caption, cutLeft, cutRight });
+    });
+    const shown = placed;
+
+    // Now that a row can hold more than one gene, each gene's blank space ends
+    // where its neighbour on the SAME row begins - otherwise the faint
+    // direction arrows are drawn across the next gene's features.
+    const byLane = {};
+    placed.forEach(e => { (byLane[e.lane] = byLane[e.lane] || []).push(e); });
+    Object.values(byLane).forEach(list => {
+        list.sort((a, b) => a.gx1 - b.gx1);
+        list.forEach((e, i) => {
+            // The gap between two genes on one row is SPLIT AT ITS MIDPOINT:
+            // the left gene's arrows reach the midpoint and the right gene's
+            // start from it, so no position in the gap ever carries two sets
+            // of arrows. Before this, both neighbours filled the whole gap and
+            // it showed as doubled arrows.
+            if (i === 0) {
+                e.freeLeft = 0;
+            } else {
+                const prev = list[i - 1];
+                const prevEnd = Math.max(prev.gx2, prev.gx1 + prev.caption.length * 5.2);
+                e.freeLeft = (prevEnd + e.gx1) / 2;
+            }
+            if (i === list.length - 1) {
+                e.freeRight = svgWidth;
+            } else {
+                e.freeRight = (e.gx2 + list[i + 1].gx1) / 2;
+            }
+        });
+    });
+
+    shown.forEach(({ g, lane, gx1, gx2, caption, freeLeft, freeRight,
+                     cutLeft, cutRight }) => {
+        // Each row is split: the gene name sits in the upper part, the
+        // backbone and exons in the lower part. Drawing the name at the row's
+        // centre put it straight on top of the backbone and the exon boxes.
+        const rowTop = top + rowH * lane;
+        // 30 px row: name in the top ~12 px (9 px glyphs plus descenders),
+        // features centred at +22 so a 14 px exon spans 15..29 and never
+        // touches the text above it.
+        const labelBaseline = rowTop + 10;
+        const cy = rowTop + 22;
+        const fwdGene = g.strandSymbol === '+';
+
+        // backbone across this gene only
+        svg.appendChild(createSVGElement('line', {
+            x1: gx1, y1: cy, x2: gx2, y2: cy, stroke: '#f87171', 'stroke-width': 2
+        }));
+        // chevrons in THIS gene's direction
+        for (let cx = gx1 + 16; cx < gx2 - 8; cx += 46) {
+            svg.appendChild(createSVGElement('polyline', {
+                points: g.strandSymbol === '+'
+                    ? `${cx},${cy - 3} ${cx + 4},${cy} ${cx},${cy + 3}`
+                    : `${cx},${cy - 3} ${cx - 4},${cy} ${cx},${cy + 3}`,
+                fill: 'none', stroke: '#ef4444', 'stroke-width': 1.5, opacity: 0.9
+            }));
+        }
+
+        // A solid arrowhead at the gene's 3' end. Chevrons alone are easy to
+        // miss and a gene narrower than ~24 px gets none at all, yet strand is
+        // exactly what matters when neighbouring genes are antisense to each
+        // other. Drawn ONLY when that end is really in view: for a gene running
+        // past the window edge the backbone was clamped, so an arrowhead there
+        // would assert an end that is not in the submitted sequence.
+        const tipAtRight = fwdGene;
+        // Mark the 3' end only when the drawn transcript genuinely ends inside
+        // the window on that side.
+        const endInView = tipAtRight ? !cutRight : !cutLeft;
+        if (endInView && gx2 - gx1 > 6) {
+            const tx = tipAtRight ? gx2 : gx1;
+            const bx = tipAtRight ? gx2 - 6 : gx1 + 6;
+            svg.appendChild(createSVGElement('polygon', {
+                points: `${tx},${cy} ${bx},${cy - 4} ${bx},${cy + 4}`,
+                fill: '#ef4444', opacity: 0.95
+            }));
+        }
+
+        // Direction arrows in the BLANK part of this gene's row - the space
+        // to the left and right of the gene, where no exon or intron is drawn.
+        // Kept faint so they read as a direction hint for the row and are not
+        // mistaken for the gene extending further; the gene's real limits stay
+        // the backbone and its 3' arrowhead. Nothing is added inside the gene.
+        // A gene clipped at a window edge has no blank space on that side, so
+        // the loops below draw nothing there and no direction is implied past
+        // the end of the submitted sequence.
+        const blankStep = 24;
+        const leftLimit = Math.max(4, (freeLeft || 0) + 6);
+        const rightLimit = Math.min(svgWidth - 4, (freeRight === undefined ? svgWidth : freeRight) - 6);
+        for (let bx = gx1 - 10; bx > leftLimit; bx -= blankStep) {
+            svg.appendChild(createSVGElement('polyline', {
+                points: fwdGene
+                    ? `${bx},${cy - 2.5} ${bx + 3.5},${cy} ${bx},${cy + 2.5}`
+                    : `${bx},${cy - 2.5} ${bx - 3.5},${cy} ${bx},${cy + 2.5}`,
+                fill: 'none', stroke: '#ef4444', 'stroke-width': 1.2,
+                'stroke-linecap': 'round', opacity: 0.3, class: 'row-direction'
+            }));
+        }
+        for (let bx = gx2 + 10; bx < rightLimit; bx += blankStep) {
+            svg.appendChild(createSVGElement('polyline', {
+                points: fwdGene
+                    ? `${bx},${cy - 2.5} ${bx + 3.5},${cy} ${bx},${cy + 2.5}`
+                    : `${bx},${cy - 2.5} ${bx - 3.5},${cy} ${bx},${cy + 2.5}`,
+                fill: 'none', stroke: '#ef4444', 'stroke-width': 1.2,
+                'stroke-linecap': 'round', opacity: 0.3, class: 'row-direction'
+            }));
+        }
+
+        const mine = f => f.gene === g.id;
+        const myExons = (exons || []).filter(mine);
+        const myCDS = (cds || []).filter(mine);
+        // Same proportions as the original single-gene track, so a coding exon
+        // still reads as clearly thicker than a UTR.
+        const exonH = 14;
+        const utrH = 8;
+
+        // Exon numbering, counted from the gene's own 5' end, so a minus-strand
+        // gene numbers from the high coordinate as gene mode does.
+        const ordered = [...myExons].sort((a, b) => a.start - b.start);
+        const exonNumberOf = ex => {
+            const i = ordered.findIndex(o => o.start === ex.start && o.end === ex.end);
+            return fwdGene ? i + 1 : ordered.length - i;
+        };
+        const inCDS = ex => myCDS.some(c => !(ex.end < c.start || ex.start > c.end));
+
+        myExons.forEach(ex => {
+            if (ex.end < viewStart || ex.start > viewEnd) return;
+            // Same classes and data the single-gene renderer uses, so the
+            // existing tooltip handler works here with no new wiring.
+            const g0 = browserState.genomicStart || 0;
+            const tipData = JSON.stringify({
+                geneName: g.name || g.id,
+                exonNumber: exonNumberOf(ex),
+                totalExons: ordered.length,
+                transcriptId: ex.Parent || 'N/A',
+                isCDS: inCDS(ex),
+                strand: g.strandSymbol,
+                start: g0 + ex.start,
+                end: g0 + ex.end,
+                length: ex.end - ex.start + 1
+            });
+            const x1 = Math.max(0, (ex.start - viewStart) / bpPerPx);
+            const x2 = Math.min(svgWidth, (ex.end - viewStart) / bpPerPx);
+            if (x2 <= x1) return;
+            // whole exon as UTR height first, then the coding part thicker
+            svg.appendChild(createSVGElement('rect', {
+                x: x1, y: cy - utrH / 2, width: Math.max(2, x2 - x1), height: utrH,
+                fill: '#3b82f6', stroke: '#2563eb', 'stroke-width': 1, rx: 2,
+                class: 'exon-element utr-element', 'data-exon-info': tipData
+            }));
+            myCDS.forEach(c => {
+                const s = Math.max(c.start, ex.start), e = Math.min(c.end, ex.end);
+                if (e < s) return;
+                const cx1 = Math.max(0, (s - viewStart) / bpPerPx);
+                const cx2 = Math.min(svgWidth, (e - viewStart) / bpPerPx);
+                if (cx2 <= cx1) return;
+                svg.appendChild(createSVGElement('rect', {
+                    x: cx1, y: cy - exonH / 2, width: Math.max(2, cx2 - cx1), height: exonH,
+                    fill: '#3b82f6', stroke: '#2563eb', 'stroke-width': 1, rx: 2,
+                    class: 'exon-element cds-element', 'data-exon-info': tipData
+                }));
+            });
+
+        });
+
+        // Name anchored to the gene's left edge, but flipped to right-aligned
+        // when it would overflow the panel, so it is always fully readable.
+        const approxW = caption.length * 5.2;          // ~5.2 px/char at 9 px
+        const leftX = Math.max(2, gx1);
+        const overflows = leftX + approxW > svgWidth - 4;
+        const t = createSVGElement('text', {
+            x: overflows ? svgWidth - 4 : leftX + 2,
+            y: labelBaseline, fill: '#475569',
+            'font-size': '9', 'font-family': 'sans-serif',
+            'text-anchor': overflows ? 'end' : 'start'
+        });
+        t.textContent = caption;
+        svg.appendChild(t);
+    });
+
+    if (genes.length > shown.length) {
+        const more = createSVGElement('text', {
+            x: 10, y: y + h - 4, fill: '#64748b', 'font-size': '9',
+            'font-family': 'sans-serif'
+        });
+        more.textContent = `+${genes.length - shown.length} more gene(s) in this region`;
+        svg.appendChild(more);
+    }
+}
+
+
+function renderGeneTrack(svg, y, svgWidth, bpPerPx, trackHeight) {
     const { exons, cds, geneStart, sequence, viewStart, viewEnd, geneStrand, geneInfo } = browserState;
-    const h = GENE_TRACK_HEIGHT;
+    // renderSVG already computed this to lay out the tracks below; take it
+    // rather than repeating the lane packing.
+    const h = trackHeight !== undefined ? trackHeight : geneTrackHeight(svgWidth, bpPerPx);
 
     // Track Background
     const trackBg = createSVGElement('rect', { x: 0, y, width: svgWidth, height: h, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 1 });
     svg.appendChild(trackBg);
 
-    // Track Label
+    // A window with no exons (an intergenic locus) has no gene structure to
+    // draw, so the track is a plain line named after what it is.
+    const noStructure = !(exons && exons.length > 0);
     const label = createSVGElement('text', { x: 10, y: y + 18, fill: '#475569', 'font-size': '12', 'font-weight': '700', 'font-family': 'sans-serif' });
-    label.textContent = `Gene Structure (${geneStrand === '+' ? 'Forward >' : '< Reverse'})`;
+    // A located window can hold genes on both strands, so a single "Forward >"
+    // heading would be wrong there; each gene row carries its own strand.
+    const geneRows = Array.isArray(browserState.genes) ? browserState.genes.length : 0;
+    label.textContent = noStructure
+        ? 'Submitted sequence'
+        : (geneRows
+            ? 'Ensembl'
+            : `Gene Structure (${geneStrand === '+' ? 'Forward >' : '< Reverse'})`);
     svg.appendChild(label);
 
     const centerY = y + h / 2;
     const intronHeight = 3; // Thicker intron line for visibility
+
+    // Pasted / NCBI sequence: one plain line across the whole sequence.
+    if (noStructure) {
+        const x1 = Math.max(0, (0 - viewStart) / bpPerPx);
+        const x2 = Math.min(svgWidth, ((sequence ? sequence.length : 0) - viewStart) / bpPerPx);
+        if (x2 > 0 && x1 < svgWidth) {
+            svg.appendChild(createSVGElement('line', {
+                x1: x1, y1: centerY, x2: x2, y2: centerY,
+                stroke: '#2563eb', 'stroke-width': 4, 'stroke-linecap': 'round'
+            }));
+        }
+        return;
+    }
+
+    // A located submitted sequence can span SEVERAL genes, and they may
+    // overlap or sit on opposite strands. Draw one row per gene, using each
+    // gene's own span and strand, the way UCSC does. The single-gene path below
+    // derives one span from the first to the last exon of everything it is
+    // given, which across several genes draws a backbone over the intergenic
+    // space between them, hides which gaps are real introns, and points every
+    // chevron the same way.
+    const multi = Array.isArray(browserState.genes) && browserState.genes.length > 0;
+    if (multi) {
+        // The host gene's features classify guides and live in `exons`/`cds`;
+        // the neighbours' live in `otherExons`/`otherCDS`. Both are drawn.
+        renderMultiGeneRows(svg, y, h, svgWidth, bpPerPx, centerY, {
+            exons: [...(browserState.exons || []), ...(browserState.otherExons || [])],
+            cds: [...(browserState.cds || []), ...(browserState.otherCDS || [])]
+        });
+        return;
+    }
 
     // Calculate actual gene span from exons (first exon start to last exon end)
     if (exons && exons.length > 0) {
@@ -2956,9 +3649,10 @@ function renderGeneTrack(svg, y, svgWidth, bpPerPx) {
 }
 
 
-function renderGuideTrack(svg, y, strand, width, bpPerPx) {
+function renderGuideTrack(svg, y, strand, width, bpPerPx, trackH) {
     const { guides, viewStart, viewEnd } = browserState;
-    const h = GUIDE_TRACK_HEIGHT;
+    const h = trackH !== undefined ? trackH
+                                   : guideTrackHeight(guideRowsNeeded(strand, width, bpPerPx));
 
     // Filter by genomic strand
     const strandGuides = guides.filter(g => g.strand === strand);
@@ -2987,7 +3681,9 @@ function renderGuideTrack(svg, y, strand, width, bpPerPx) {
 
         if (guideEnd >= viewStart && guideStart <= viewEnd) {
             const x = (guideStart - viewStart) / bpPerPx;
-            const w = Math.max(3, (guideEnd - guideStart) / bpPerPx);
+            // The drawn width, not the true span: see guideRowsNeeded().
+            const w = Math.max(3, config.spacerLen / bpPerPx)
+                    + Math.max(3, config.pamLen / bpPerPx);
 
             visibleGuides.push({
                 guide,
@@ -2999,13 +3695,23 @@ function renderGuideTrack(svg, y, strand, width, bpPerPx) {
         }
     });
 
-    // Stacking algorithm
-    const MAX_ROWS = 4;
-    const ROW_HEIGHT = 14;
+    // Stacking algorithm. Guides are stacked in genomic order, which is what
+    // the sliding prune below assumes and what guideRowsNeeded() reserves
+    // height for; stacking in table order inflated the lane count and made it
+    // depend on the chosen sort.
+    visibleGuides.sort((a, b) => a.x - b.x);
+    const MAX_ROWS = GUIDE_MAX_ROWS;
+    const ROW_HEIGHT = GUIDE_ROW_HEIGHT;
     const rowOccupancy = Array(MAX_ROWS).fill(null).map(() => []);
 
     visibleGuides.forEach(vg => {
-        let assignedRow = 0;
+        // Guides that fit nowhere go in the LAST row, not the first. Defaulting
+        // to row 0 piled them on top of the sparsest row, which read as a
+        // drawing fault scattered through the stack; at the bottom the same
+        // guides read as density, which is what they are. Overlap here is real:
+        // on TP53, 63 of 165 adjacent guides are closer together than one guide
+        // is long, because TAM sites cluster.
+        let assignedRow = MAX_ROWS - 1;
 
         for (let row = 0; row < MAX_ROWS; row++) {
             const overlaps = rowOccupancy[row].some(occupied => {
@@ -3086,12 +3792,20 @@ function renderGuideTrack(svg, y, strand, width, bpPerPx) {
 
         const isSelected = browserState.selectedGuide === globalIdx;
         
-        // Efficiency-based Coloring
+        // Still needed below, for the guide-info payload the browser attaches to
+        // each feature. Do not remove it again: dropping this line while removing
+        // the colour logic threw "eff is not defined" on every draw and left the
+        // browser unable to render or navigate.
         const eff = guide.efficiency !== undefined ? parseFloat(guide.efficiency) : 0;
-        let fillColor = '#ef4444'; // Low (<40) - Red
-        if (eff >= 60) fillColor = '#10b981'; // High (>=60) - Green
-        else if (eff >= 40) fillColor = '#f59e0b'; // Medium (>=40) - Yellow
-        
+
+        // Guides are drawn in one colour. They used to be coloured by predicted
+        // efficiency on the same absolute 40/60 thresholds as the table, which in
+        // practice made every guide red because no guide scores above 40. The
+        // thresholds are gone, so red is now simply the guide colour and carries
+        // no claim about activity. Do not reintroduce score-based colouring: the
+        // responses to R1 Q7 and R2 Q3 state that colour is no longer used for
+        // the score, and a reviewer can open the browser.
+        let fillColor = '#ef4444';
         if (isSelected) fillColor = '#3b82f6'; // Selected - Blue
 
         let sequenceDisplay;
@@ -3112,9 +3826,9 @@ function renderGuideTrack(svg, y, strand, width, bpPerPx) {
         const guideInfo = JSON.stringify({
             index: globalIdx,
             rank: rankDisplay,
-            efficiency: eff.toFixed(1),
-            cnnEfficiency: (guide.cnnEfficiency || 0).toFixed(1),
-            rnnEfficiency: (guide.rnnEfficiency || 0).toFixed(1),
+            efficiency: fmtScore(guide.efficiency),
+            cnnEfficiency: fmtScore(guide.cnnEfficiency),
+            rnnEfficiency: fmtScore(guide.rnnEfficiency),
             position: genomicPos,
             strand: guide.strand,
             sequence: sequenceDisplay,
@@ -3204,11 +3918,19 @@ function showTooltip(e, html) {
     tooltip.style.display = 'block'; // Force display
 
     // Get dimensions
+    // Everything below is computed in the tooltip's own layout coordinates.
+    // The page is scaled with CSS `zoom`, so a position:fixed element renders
+    // its left/top multiplied by that scale, while e.clientX/innerWidth are
+    // viewport-space. Dividing both by the scale puts them in one space, so the
+    // tooltip lands at the cursor and the edge-flip triggers at the real edge.
+    const scale = uiScale();
     const rect = tooltip.getBoundingClientRect();
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    const cursorX = e.clientX;
-    const cursorY = e.clientY;
+    const tipW = rect.width / scale;
+    const tipH = rect.height / scale;
+    const viewportWidth = window.innerWidth / scale;
+    const viewportHeight = window.innerHeight / scale;
+    const cursorX = e.clientX / scale;
+    const cursorY = e.clientY / scale;
     const offset = 15; // Distance from cursor
 
     // Default: Right-Bottom
@@ -3216,13 +3938,13 @@ function showTooltip(e, html) {
     let top = cursorY + offset;
 
     // Horizontal: Flip to left if overflowing right
-    if (left + rect.width > viewportWidth - 10) {
-        left = cursorX - rect.width - offset;
+    if (left + tipW > viewportWidth - 10) {
+        left = cursorX - tipW - offset;
     }
 
     // Vertical: Flip to top if overflowing bottom
-    if (top + rect.height > viewportHeight - 10) {
-        top = cursorY - rect.height - offset;
+    if (top + tipH > viewportHeight - 10) {
+        top = cursorY - tipH - offset;
     }
 
     // Safety Clamp: Ensure it never goes off-screen (left/top edges)
@@ -3325,25 +4047,9 @@ function handleGuideClick(idx) {
 
 // updateZoom() function removed - obsolete (had view-locking bug + slider refs)
 
-function updateZoomDisplay() {
-    const viewingBP = Math.round(browserState.viewEnd - browserState.viewStart);
-    document.getElementById('zoomDisplay').textContent = `${browserState.zoom.toFixed(1)} x(${viewingBP.toLocaleString()} bp)`;
-}
 
 // adjustZoom() function removed - obsolete (zoom buttons removed, used deleted updateZoom())
 
-function jumpToGuide() {
-    const idx = parseInt(document.getElementById('guideSelector').value);
-    if (!isNaN(idx)) {
-        const guide = browserState.guides[idx];
-        const center = guide.position + 11;
-        const range = browserState.viewEnd - browserState.viewStart;
-        browserState.viewStart = Math.max(0, center - range / 2);
-        browserState.viewEnd = Math.min(browserState.sequence.length, browserState.viewStart + range);
-        handleGuideClick(idx);
-        renderSVG();
-    }
-}
 
 /**
  * Jump to and highlight a guide in the genome browser (called from table button)
@@ -3394,19 +4100,6 @@ function resetView() {
     renderSVG();
 }
 
-function exportSVG() {
-    const svg = browserState.svg;
-    const serializer = new XMLSerializer();
-    const svgString = serializer.serializeToString(svg);
-    const blob = new Blob([svgString], { type: 'image/svg+xml' });
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `genome_browser_${document.getElementById('geneName').textContent || 'export'}.svg`;
-    a.click();
-    URL.revokeObjectURL(url);
-}
 
 function setLoading(loading) {
     document.getElementById('searchBtn').disabled = loading;
@@ -3420,17 +4113,7 @@ function showError(msg) {
     err.classList.add('show');
 }
 
-function hideError() {
-    document.getElementById('errorMsg').classList.remove('show');
-}
 
-function hideResults() {
-    const r = document.getElementById('results');
-    if (r) {
-        r.style.display = 'none';
-        r.style.visibility = '';  // clear the hidden-during-render flag
-    }
-}
 
 // ========== Export Functions ========== 
 
@@ -3452,17 +4135,19 @@ function exportCSV() {
     const headers = [
         'Rank', 
         'Sequence', 
-        'PAM', 
+        'TAM',          // TnpB uses a transposon-associated motif, not a PAM 
         'Position', 
         'Strand', 
         'GC%', 
-        'CNN Eff (%)',
-        'RNN Eff (%)',
-        'Avg Eff (%)', 
+        'CNN score',
+        'RNN score',
+        'Mean score', 
         'MM0', 
         'MM1', 
         'MM2', 
         'MM3', 
+        'MM4', 
+        'MM5', 
         'Region', 
         'Exon ID',
         'Issues'
@@ -3471,10 +4156,11 @@ function exportCSV() {
     let csv = headers.join(',') + '\n';
 
     guidesToExport.forEach((guide, idx) => {
-        const mm = guide.offTargetCounts || {0:0, 1:0, 2:0, 3:0};
-        const eff = guide.efficiency !== undefined ? parseFloat(guide.efficiency).toFixed(2) : '0.00';
-        const cnnEff = guide.cnnEfficiency !== undefined ? parseFloat(guide.cnnEfficiency).toFixed(2) : '0.00';
-        const rnnEff = guide.rnnEfficiency !== undefined ? parseFloat(guide.rnnEfficiency).toFixed(2) : '0.00';
+        // null = off-targets not analysed for this guide: export NA, never 0
+        const mm = guide.offTargetCounts || {0: 'NA', 1: 'NA', 2: 'NA', 3: 'NA', 4: 'NA', 5: 'NA'};
+        const eff = fmtScore(guide.efficiency, 2);
+        const cnnEff = fmtScore(guide.cnnEfficiency, 2);
+        const rnnEff = fmtScore(guide.rnnEfficiency, 2);
         
         const row = [
             idx + 1, // Rank
@@ -3486,10 +4172,12 @@ function exportCSV() {
             cnnEff,
             rnnEff,
             eff,
-            mm[0] || 0,
-            mm[1] || 0,
-            mm[2] || 0,
-            mm[3] || 0,
+            mm[0] ?? 0,
+            mm[1] ?? 0,
+            mm[2] ?? 0,
+            mm[3] ?? 0,
+            mm[4] ?? 'NA',
+            mm[5] ?? 'NA',
             guide.regionType || 'Unknown',
             guide.exonId || '-',
             `"${(guide.quality?.issues || []).concat(guide.quality?.warnings || []).join('; ')}"`
@@ -3522,9 +4210,15 @@ function exportFASTA() {
     let fasta = '';
 
     guidesToExport.forEach((guide, idx) => {
-        const eff = guide.efficiency !== undefined ? parseFloat(guide.efficiency).toFixed(2) : '0.00';
+        const eff = fmtScore(guide.efficiency, 2);
         const header = `>rank_${idx + 1}_efficiency_${eff} pos:${guide.genomicPosition} strand:${guide.strand} region:${guide.regionType}`;
-        const seq = guide.strand === '+' ? (guide.spacer + guide.pam) : (guide.pam + guide.spacer); // NOTE: This is incorrect for reverse strand, should be reverse complement of (pam+spacer)
+        // Each guide is written 5'->3' in its own orientation, so a '-' guide is
+        // the reverse complement of the forward sequence at pos: that is the
+        // sequence you would order as an oligo. Same convention as CHOPCHOP and
+        // CRISPOR, whose own output was checked against this (33 of their 47
+        // guides are guide-oriented, like ours), and the same pairing of a
+        // forward-strand coordinate with a guide-oriented sequence.
+        const seq = guide.strand === '+' ? (guide.spacer + guide.pam) : (guide.pam + guide.spacer);
         fasta += `${header}\n${seq}\n`;
     });
 
@@ -3551,19 +4245,33 @@ function sortGuides() {
     const sorted = [...window.filteredGuides];
 
     switch (criteria) {
-        case 'efficiency':
-            // Custom Sort: Exons first, then by Efficiency
+        case 'efficiency': {
+            // Custom Sort: Exons first, then by Efficiency.
+            //
+            // With no efficiency model installed every guide's efficiency is
+            // null, so that second comparison returns 0 for every pair and the
+            // ranking collapses to whatever order the guides arrived in. Rank
+            // by specificity instead: fewest off-target sites first, which is
+            // a real property we always have. Guides whose off-targets were
+            // never searched sort last rather than appearing to have none.
+            const scored = sorted.some(g => g.efficiency !== null && g.efficiency !== undefined);
+            const offTargetTotal = g => (g.offTargetsAnalyzed === false || !g.offTargetCounts)
+                ? Number.POSITIVE_INFINITY
+                : Object.values(g.offTargetCounts).reduce((x, y) => x + Number(y || 0), 0);
             sorted.sort((a, b) => {
                 const isExonA = a.regionType === 'Exon' || a.regionType === 'CDS';
                 const isExonB = b.regionType === 'Exon' || b.regionType === 'CDS';
-                
+
                 if (isExonA && !isExonB) return -1;
                 if (!isExonA && isExonB) return 1;
-                
-                // If region type priority is same, sort by efficiency
-                return (b.efficiency || 0) - (a.efficiency || 0);
+
+                if (scored) return (b.efficiency || 0) - (a.efficiency || 0);
+
+                const d = offTargetTotal(a) - offTargetTotal(b);
+                return d !== 0 ? d : (a.genomicPosition || 0) - (b.genomicPosition || 0);
             });
             break;
+        }
         case 'quality':
             sorted.sort((a, b) => b.quality.score - a.quality.score); // High to low
             break;
@@ -3590,120 +4298,41 @@ function sortGuides() {
 // ========== Window Event Listeners ========== 
 
 // Handle window resize - redraw SVG to fit new dimensions
+/**
+ * Which browser renderer the current state belongs to.
+ *
+ * Kept separate from the listener so it can be exercised directly. A resize on
+ * the PRIMER page used to call renderSVG(), the results renderer, which redrew
+ * that page's SVG from a state holding no exons and no guides - so the primer
+ * browser turned into an empty track labelled "Submitted sequence" with a bare
+ * line. Returning to a backgrounded tab whose window had changed size is enough
+ * to fire resize, which is why it appeared after leaving the page a while.
+ */
+function currentBrowserRenderer() {
+    if (!browserState || !browserState.svg || !browserState.sequence) return 'none';
+    return browserState.mode === 'primer' ? 'primer' : 'results';
+}
+
 window.addEventListener('resize', () => {
-    if (browserState.svg && browserState.sequence) {
-        renderSVG();
-    }
+    const which = currentBrowserRenderer();
+    if (which === 'primer') renderPrimerView();
+    else if (which === 'results') renderSVG();
 });
 
 // Enter key triggers search
-document.getElementById('geneInput').addEventListener('keypress', e => {
-    if (e.key === 'Enter') searchGene();
-});
-
-/**
- * Call backend to analyze off-targets for all guides in batch
- */
-async function analyzeGuidesBatch(guides) {
-    if (guides.length === 0) return;
-
-    // Prepare payload
-    const config = PROTEIN_CONFIG[currentProtein] || {};
-
-    const payload = {
-        guides: guides.map(g => ({
-            id: g.id,
-            pam: g.pam,
-            guide: g.spacer
-        })),
-        mismatches: 3,
-        pamOrientation: config.pamOrientation || '5prime',
-        genome: currentGenome
-    };
-
-    const response = await fetch(API_BASE_URL + '/api/analyze_guides_batch', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
+// Guarded: #geneInput only exists on the tool page. Unguarded, this threw a
+// TypeError while the script was still loading on the primer / off-target page,
+// which silently abandoned every top-level statement below it - the modal
+// handler and, worse, the renderSVG override that keeps that page's browser
+// pointed at renderPrimerView. The results renderer then drew its empty
+// "Submitted sequence" track over the primer view and died on guides.filter.
+const geneInputEl = document.getElementById('geneInput');
+if (geneInputEl) {
+    geneInputEl.addEventListener('keypress', e => {
+        if (e.key === 'Enter') searchGene();
     });
-
-    if (!response.ok) {
-        const errText = await response.text();
-        console.error('Batch analysis failed:', errText);
-        alert(`Off-target analysis failed: ${errText}`);
-        throw new Error('Off-target analysis failed');
-    }
-
-    const data = await response.json();
-    if (data.success && data.results) {
-        // Process results and add counts to guides
-        guides.forEach(g => {
-            const rawResults = data.results[g.id] || [];
-
-            // Filter out self-hits based on Chromosome and Position
-            // Cas-OFFinder is 0-based, Ensembl/Guide is 1-based (approx)
-            // Normalize chromosome check (handle 'chr17' vs '17')
-            const geneChr = String(window.currentGeneInfo.chromosome).replace(/^chr/, '');
-
-            const filteredResults = rawResults.filter(ot => {
-                const otChr = String(ot.chromosome).replace(/^chr/, '');
-
-                // Get PAM length dynamically from current protein config
-                const config = PROTEIN_CONFIG[currentProtein] || {};
-                const pamLen = config.pamLen || 4;
-                const spacerLen = config.spacerLen || 20;
-                const totalLen = pamLen + spacerLen;
-
-                // Self-hit definition: Same Chr, Same Strand, Position within guide region, 0 mismatches
-                // Cas-OFFinder returns 0-based positions
-                // Our genomicPosition is also calculated from geneStart (which is 1-based) + i (0-based offset) = 1-based result
-                // So we need to convert to 0-based for comparison
-                const guideStart = g.genomicPosition - 1;  // Convert to 0-based
-                const guideEnd = guideStart + totalLen;  // Full length including PAM
-
-                // Debug logging for first few off-targets
-                if (rawResults.indexOf(ot) < 3) {
-                    console.log(`Checking off-target #${rawResults.indexOf(ot)}:`, {
-                        otChr: otChr,
-                        geneChr: geneChr,
-                        otPosition: ot.position,
-                        guidePosition: g.genomicPosition,
-                        guideStart: guideStart,
-                        guideEnd: guideEnd,
-                        otStrand: ot.strand,
-                        guideStrand: g.strand,
-                        mismatches: ot.mismatches,
-                        pamLen: pamLen,
-                        totalLen: totalLen,
-                        positionDiff: Math.abs(ot.position - guideStart)
-                    });
-                }
-
-                if (ot.mismatches === 0 &&
-                    otChr === geneChr &&
-                    ot.strand === g.strand &&
-                    ot.position >= (guideStart - 5) &&
-                    ot.position <= (guideEnd + 5)) {
-                    console.log(`✓ Filtering out on-target: chr${otChr}:${ot.position} (guide at chr${geneChr}:${g.genomicPosition}, 0-based: ${guideStart})`);
-                    return false; // Skip this (it's the guide itself)
-                }
-                return true; // Keep real off-targets
-            });
-
-            g.offTargets = filteredResults; // Store CLEAN list for Info page
-
-            // Count mismatches from CLEAN list
-            g.offTargetCounts = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
-            filteredResults.forEach(ot => {
-                if (ot.mismatches <= 3) {
-                    g.offTargetCounts[ot.mismatches]++;
-                }
-            });
-        });
-    }
 }
+
 
 // ============================================================ 
 // JOB EXECUTION HELPERS (Client-Side Worker)
@@ -3748,7 +4377,9 @@ async function executeGeneSearch(symbol, genome, protein) {
 
     console.log(`Fetching GENOMIC sequence from ${sequenceStart} to ${sequenceEnd} using ${apiBase}`);
 
-    const seqResponse = await fetch(regionURL);
+    const seqResponse = genomeConfig.local_only
+        ? await fetchLocalSequence(chr, sequenceStart, sequenceEnd)
+        : await ensemblFetch(regionURL);
     if (!seqResponse.ok) throw new Error('Failed to fetch sequence');
     const seqData = await seqResponse.json();
     sequence = seqData.seq;
@@ -3764,7 +4395,7 @@ async function executeGeneSearch(symbol, genome, protein) {
         }));
     } else if (cdsData.transcriptId) {
         // Fallback: fetch from overlap API
-        const transcriptResponse = await fetch(`${apiBase}/overlap/id/${cdsData.transcriptId}?feature=exon;content-type=application/json`);
+        const transcriptResponse = await ensemblFetch(`${apiBase}/overlap/id/${cdsData.transcriptId}?species=${GENOME_CONFIG[currentGenome].ensembl};feature=exon;content-type=application/json`);
         if (transcriptResponse.ok) {
             const exonData = await transcriptResponse.json();
             exons = exonData
@@ -3788,11 +4419,43 @@ async function executeGeneSearch(symbol, genome, protein) {
 
     // 6. Find Guides
     const geneStrandSymbol = geneInfo.strand === 1 ? '+' : '-';
-    let guides = findAllGuides(sequence, relativeCDS.length > 0 ? relativeCDS : [], exons, sequenceStart, currentProtein, geneStrandSymbol);
+    let guides = findAllGuides(sequence, relativeCDS.length > 0 ? relativeCDS : [], exons, sequenceStart, currentProtein, geneStrandSymbol, null, currentSpacerLen);
 
     // Assign IDs locally
     if (guides.length > 0) {
         guides.forEach((g, i) => g.id = `guide_${i}`);
+    }
+
+    // 6b. Every gene overlapping this gene's span, so the browser shows the
+    // locus the same way a submitted sequence does - overlapping genes and
+    // both strands visible - instead of the searched gene alone.
+    // DISPLAY ONLY: `guides`, the region labels, the ranking and the CSV are
+    // still decided by the searched gene's own exons above, which is why the
+    // three input modes return identical results. Fail-silent: on any error
+    // the browser falls back to drawing just this gene.
+    // The searched gene's own features carry no `gene` field (getExons /
+    // getCDS are called per gene, so it was never needed). The packed-row
+    // renderer groups features BY GENE, so without it they belong to no row and
+    // the searched gene's exons are not drawn at all.
+    exons = exons.map(e => ({ ...e, gene: geneInfo.id }));
+    const relativeCDSTagged = relativeCDS.map(c => ({ ...c, gene: geneInfo.id }));
+
+    let regionGenes = null, regionExons = [], regionCDS = [];
+    try {
+        const near = await getRegionAnnotation(geneInfo.chromosome, sequenceStart, sequenceEnd);
+        if (near.annotated && near.genes.length) {
+            const rel = r => ({ ...r, start: r.start - sequenceStart, end: r.end - sequenceStart });
+            regionGenes = near.genes.map(g => ({
+                ...rel(g), strandSymbol: g.strand === 1 ? '+' : '-' }));
+            // The searched gene's own exons are already in `exons`; these are
+            // the others', needed only for drawing.
+            regionExons = clipFeaturesToWindow(
+                near.exons.filter(e => e.gene !== geneInfo.id).map(rel), sequence.length);
+            regionCDS = clipFeaturesToWindow(
+                near.cds.filter(c => c.gene !== geneInfo.id).map(rel), sequence.length);
+        }
+    } catch (err) {
+        console.warn('Region gene lookup skipped:', err);
     }
 
     const alignedGeneInfo = { ...geneInfo, start: 0, end: sequence.length - 1, genomicStart: sequenceStart, genomicEnd: sequenceEnd, transcriptId: transcriptId };
@@ -3801,134 +4464,328 @@ async function executeGeneSearch(symbol, genome, protein) {
         geneInfo: alignedGeneInfo,
         guides: guides,
         exons: exons,
-        cds: relativeCDS,
+        cds: relativeCDSTagged,
+        otherExons: regionExons,
+        otherCDS: regionCDS,
         sequence: sequence,
         browserState: {
             transcriptId: transcriptId,
-            genomicStart: sequenceStart
+            genomicStart: sequenceStart,
+            // Drawn as packed rows, the same as a submitted sequence, so the
+            // locus looks the same whichever way it was reached.
+            genes: regionGenes
         }
     };
+}
+
+/**
+ * Hand a finished guide set to the backend and start polling.
+ * Extracted so the refusal panel's buttons can resume a job that was paused
+ * before any analysis was started.
+ */
+async function submitResultsForAnalysis(jobId, params, results) {
+    console.log('Starting background analysis...');
+    const payload = {
+        ...results,
+        genome: params.genome,
+        protein: params.protein,
+        proteinConfig: PROTEIN_CONFIG[params.protein]
+    };
+    await fetch(`${API_BASE_URL}/api/job/${jobId}/analyze`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    pollJobStatus(jobId);
+}
+
+
+/**
+ * Shown when a submitted sequence cannot be placed at exactly one locus.
+ *
+ * Three states, and none of them invents genomic context:
+ *   ambiguous        - the sequence really does occur at two or more places;
+ *                      the user picks which one they mean
+ *   not_found        - it is not in this assembly at all
+ *   too_repetitive / unmappable_query - it cannot be placed reliably
+ *
+ * In every case the job STOPS - no guides are designed. A cDNA, a synthetic
+ * construct or a sequence from another cultivar will never match genomic DNA
+ * exactly, and designing guides we cannot place was judged more misleading
+ * than useful.
+ */
+function showLocateGate(jobId, params, info) {
+    window.__gateJob = { jobId, params, info };   // keep THIS result, not the global
+    const panel = document.getElementById('locateGate');
+    const dash = document.getElementById('jobDashboard');
+    if (dash) dash.style.display = 'none';
+    if (!panel) {                         // never strand the user on a blank page
+        showJobError(jobId, 'This sequence was not found in the selected genome.');
+        return;
+    }
+
+    // the short common name ("Rice", "Human"), not the long dropdown label
+    const genomeName = (GENOME_SPECIES[params.genome] || [])[0]
+                       || (GENOME_CONFIG[params.genome] || {}).name || params.genome;
+    const esc = s => String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+    let title, body, choices = '';
+
+    if (info.ambiguous && (info.primaries || []).length > 1) {
+        title = 'Found at more than one locus';
+        body = `${info.primaries.length} matches in <strong>${esc(genomeName)}</strong>. Choose one:`;
+        choices = '<div style="display:flex;flex-direction:column;gap:0.5rem;margin:1rem 0;">'
+            + info.primaries.map((h, i) =>
+                `<button class="btn btn-secondary" onclick="resumeJobAtLocus(${i})">`
+                + `${esc(h.chrom)}:${Number(h.start).toLocaleString()}-`
+                + `${Number(h.end).toLocaleString()} (${esc(h.strand)} strand)</button>`).join('')
+            + '</div>';
+    } else if (info.status === 'too_short') {
+        // Saying "not found" here would be untrue: a very short sequence is
+        // usually present many times over, and below 19 bp the packed search
+        // cannot look for it reliably at every byte alignment.
+        title = 'Sequence too short';
+        body = '';
+    } else if (info.status === 'not_found') {
+        title = 'Sequence not found';
+        body = `Not present in <strong>${esc(genomeName)}</strong>.`;
+    } else {
+        title = 'Sequence could not be placed';
+        body = `Not located in <strong>${esc(genomeName)}</strong>.`;
+    }
+
+    panel.innerHTML =
+        `<div class="results-section" style="padding:1.5rem;">
+           <h2 style="margin-top:0;">${esc(title)}</h2>
+           ${body ? `<p>${body}</p>` : ''}
+           ${choices}
+         </div>`;
+    panel.style.display = 'block';
+}
+
+
+/** Picker button: run the job against the locus the user chose. */
+function resumeJobAtLocus(index) {
+    // the panel's own result, so a later locate cannot change what the
+    // buttons refer to
+    const info = (window.__gateJob && window.__gateJob.info) || window.locateResult || {};
+    const hit = (info.primaries || [])[index];
+    if (!hit) return;
+    window.locateOverride = { hit: hit };
+    continueGatedJob();
+}
+
+
+
+async function continueGatedJob() {
+    const g = window.__gateJob;
+    if (!g) return;
+    const panel = document.getElementById('locateGate');
+    if (panel) panel.style.display = 'none';
+    const dash = document.getElementById('jobDashboard');
+    if (dash) dash.style.display = '';
+    try {
+        // Rejoin the queue. executeJobLocally released the fetch slot when it
+        // put up this panel - correct, so an undecided user does not block
+        // everyone - but that means resuming is new work and has to wait its
+        // turn like any other job, instead of jumping the line.
+        await waitForFetchSlot(g.jobId);
+        const results = await executeSequenceSearch(
+            g.params.sequence, g.params.sequenceName, g.params.genome, g.params.protein);
+        if (results && results.__locateGate) {      // should not happen; do not loop
+            showJobError(g.jobId, 'This sequence could not be placed in the selected genome.');
+            return;
+        }
+        await submitResultsForAnalysis(g.jobId, g.params, results);
+    } catch (err) {
+        console.error('Could not continue job after the locate gate:', err);
+        showJobError(g.jobId, `Execution failed: ${err.message}`);
+    } finally {
+        releaseFetchSlot(g.jobId);
+    }
+}
+
+
+/**
+ * Try to place a submitted sequence in the selected genome.
+ *
+ * Exact matches only (N is a wildcard), the same rule CRISPR-P 2.0 uses, and
+ * like CRISPR-P the job STOPS on a miss - no guides are designed for a sequence
+ * we cannot place. That means mRNA/cDNA accessions never match, since their
+ * introns are spliced out.
+ *
+ * Returns the server's whole answer, or null if the request itself failed. The
+ * caller decides: a single primary locus is used, anything else (not found,
+ * repetitive, invalid, or two genuinely different loci) goes to the panel.
+ * Alternate scaffolds do not count as a second locus - they are the same locus
+ * written twice.
+ *
+ * The server caches the answer on the job, so reloading a page whose job is
+ * still pending does not repeat the genome scan.
+ */
+async function locateSubmittedSequence(sequence, genome) {
+    try {
+        const response = await fetch('/api/locate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ genome: genome, sequence: sequence,
+                                   jobId: currentJobId || undefined })
+        });
+        if (!response.ok) return null;
+        const data = await response.json();
+        window.locateResult = data;            // for the banner and the picker
+        return data;
+    } catch (err) {
+        console.warn('Sequence location failed:', err);
+        return null;
+    }
 }
 
 async function executeSequenceSearch(sequence, name, genome, protein) {
     currentGenome = genome;
     currentProtein = protein;
 
+    // A locus chosen from the two-locus picker arrives here as
+    // window.locateOverride.
+    const override = window.locateOverride;
+    window.locateOverride = null;
+
+    if (override && override.hit) {
+        return await executeLocatedSequenceSearch(sequence, name, genome, protein, override.hit);
+    }
+
+    // A submitted sequence must be found in the selected genome. If it cannot
+    // be placed, the job stops with a "not found" message and no guides are
+    // reported - designing on a sequence we cannot locate is what made every
+    // paste-mode guide read "Intron". __locateGate tells executeJobLocally to
+    // show that message instead of starting the analysis.
+    // The gate is handed THIS call's result, not window.locateResult: if the
+    // request itself failed, that global still holds the previous answer and
+    // the panel would describe the wrong sequence.
+    const info = await locateSubmittedSequence(sequence, genome);
+    if (info && info.status === 'found' && !info.ambiguous && info.chosen) {
+        return await executeLocatedSequenceSearch(sequence, name, genome, protein, info.chosen);
+    }
+    return { __locateGate: info || { status: 'not_found' } };
+}
+
+
+/**
+ * A submitted sequence that WAS located: run it through the gene-mode pipeline.
+ *
+ * The one transformation that makes this possible: if the sequence matched the
+ * genome's minus strand, the paste is the reverse complement of the genomic
+ * sequence, so it is flipped to genome-forward orientation first. Everything
+ * downstream - findAllGuides, the relative-coordinate exon maths, the browser,
+ * the BED export - already assumes genome-forward input, exactly as gene mode
+ * supplies it (gene mode fetches /sequence/region/...:1 regardless of which
+ * strand the gene is on). Flipping here therefore makes a located paste behave
+ * identically to a gene lookup, instead of needing every guide's coordinates
+ * projected individually.
+ */
+async function executeLocatedSequenceSearch(sequence, name, genome, protein, hit) {
+    const flipped = hit.strand === '-';
+    const forward = flipped ? reverseComplement(sequence.toUpperCase()) : sequence.toUpperCase();
+    const sequenceStart = hit.start;          // 1-based genomic, as gene mode uses
+    const sequenceEnd = hit.end;
+
+    const ann = await getRegionAnnotation(hit.chrom, sequenceStart, sequenceEnd);
+
+    // Same conversion gene mode performs: annotation arrives in genomic
+    // coordinates, findAllGuides works in offsets from the window's start.
+    const toRelative = r => ({ ...r, start: r.start - sequenceStart, end: r.end - sequenceStart });
+    const windowLength = forward.length;
+    let relExons = clipFeaturesToWindow(ann.exons.map(toRelative), windowLength);
+    let relCDS = clipFeaturesToWindow(ann.cds.map(toRelative), windowLength);
+    // null, not [], when annotation could not be fetched: an empty array means
+    // "no genes here" and would wrongly label every guide Intergenic.
+    const relGeneSpans = ann.annotated ? ann.genes.map(toRelative) : null;
+
+    // Which gene the window sits in, for the sense/antisense column and so the
+    // header can name it. Largest overlap wins; ties are not possible here.
+    const overlap = g => Math.min(g.end, sequenceEnd) - Math.max(g.start, sequenceStart);
+    const host = ann.genes.filter(g => overlap(g) > 0)
+                          .sort((a, b) => overlap(b) - overlap(a))[0] || null;
+    const geneStrandSymbol = host ? (host.strand === 1 ? '+' : '-') : (flipped ? '-' : '+');
+
+    // Alternate scaffolds are the same locus written twice, so they are
+    // reported as a footnote rather than offered as a choice.
+    const altCount = ((window.locateResult || {}).alts || []).length;
+
+    const label = name || 'Submitted sequence';
     const geneInfo = {
-        symbol: name || 'Custom Sequence',
-        id: 'custom_sequence',
-        displayLabel: name || 'Custom Sequence',
+        symbol: label,
+        id: host ? host.id : 'located_sequence',
+        displayLabel: host ? `${label} (${host.name || host.id})` : label,
         assembly_name: genome,
         start: 0,
-        end: sequence.length - 1,
-        genomicStart: 1,
-        genomicEnd: sequence.length,
-        strand: 1,
-        seq_region_name: 'custom',
-        chromosome: 'custom',
-        description: `Custom pasted sequence (${sequence.length} bp)`
+        end: forward.length - 1,
+        genomicStart: sequenceStart,
+        genomicEnd: sequenceEnd,
+        strand: geneStrandSymbol === '+' ? 1 : -1,
+        seq_region_name: hit.chrom,
+        chromosome: hit.chrom,
+        locatedHit: hit,
+        locatedFlipped: flipped,
+        annotated: ann.annotated,
+        hostGene: host,
+        description: `Submitted sequence located at ${hit.chrom}:`
+            + `${sequenceStart.toLocaleString()}-${sequenceEnd.toLocaleString()}`
+            + ` (${hit.strand} strand`
+            + (flipped ? ', shown in genome orientation' : '') + ')'
+            + (host ? ` in ${host.name || host.id}` : ' — no annotated gene here')
+            + (altCount ? ` · also on ${altCount} alternate scaffold`
+                          + (altCount > 1 ? 's' : '') : '')
+            + (ann.annotated ? '' : ' — no annotation available for this region')
     };
 
-    const relativeCDS = [];
-    const exons = [];
-    const sequenceStart = 1;
+    // CLASSIFICATION USES THE HOST GENE ONLY, which is what makes the three
+    // input modes agree: gene mode can only ever see the gene that was
+    // searched, so letting a neighbouring gene's - or a pseudogene's - exon
+    // decide the label made the same guide come out Intron in gene mode and
+    // Exon/UTR here. Other genes are kept for DRAWING, below; they never
+    // change a reported value.
+    const hostExons = host ? relExons.filter(e => e.gene === host.id) : relExons;
+    const hostCDS = host ? relCDS.filter(c => c.gene === host.id) : relCDS;
+    const otherExons = host ? relExons.filter(e => e.gene !== host.id) : [];
+    const otherCDS = host ? relCDS.filter(c => c.gene !== host.id) : [];
 
-    let guides = findAllGuides(sequence, relativeCDS, exons, sequenceStart, currentProtein, '+');
-
-    if (guides.length > 0) {
-        guides.forEach((g, i) => g.id = `guide_${i}`);
-    }
+    const guides = findAllGuides(forward, hostCDS, hostExons, sequenceStart,
+                                 currentProtein, geneStrandSymbol, relGeneSpans,
+                                 currentSpacerLen);
+    guides.forEach((g, i) => g.id = `guide_${i}`);
 
     return {
         geneInfo: geneInfo,
         guides: guides,
-        exons: exons,
-        cds: relativeCDS,
-        sequence: sequence,
+        exons: hostExons,
+        cds: hostCDS,
+        // Neighbouring genes' features: drawn in the browser, never used to
+        // classify a guide.
+        otherExons: otherExons,
+        otherCDS: otherCDS,
+        sequence: forward,
         browserState: {
-            transcriptId: null,
-            genomicStart: sequenceStart
+            transcriptId: host ? (ann.transcriptOfGene[host.id] || {}).tid || null : null,
+            genomicStart: sequenceStart,
+            // EVERY gene overlapping the window, drawn as packed rows: a
+            // submitted sequence asks "what is at this locus", so the answer is
+            // what is there. Gene mode asks about one named gene and shows only
+            // that gene - a deliberate difference of input, not an
+            // inconsistency; the guides, positions and labels are identical
+            // either way (see H_three_mode_comparison.csv).
+            genes: ann.annotated ? ann.genes.map(g => ({
+                ...toRelative(g),
+                strandSymbol: g.strand === 1 ? '+' : '-'
+            })) : null
         }
     };
 }
 
 
-/**
- * Open off-target analysis page with data via POST
- * Uses JS-created form to avoid HTML attribute quoting issues with large JSON
- */
-function openOffTargetPage(index) {
-    const guide = window.filteredGuides[index];
-    if (!guide) {
-        console.error('Guide not found at index', index);
-        return;
-    }
 
-    // Create form dynamically
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = '/offtargets';
-    form.target = '_blank';
-
-    const fields = {
-        pam: guide.pam,
-        guide: guide.spacer,
-        mismatches: 4,
-        guide_rank: index + 1,  // Guide number in the results table
-        // Context for Primers and Genome Browser
-        genome: window.currentGeneInfo?.assembly_name || currentGenome,
-        chromosome: window.currentGeneInfo?.chromosome,
-        position: guide.genomicPosition, // 1-based start
-        strand: guide.strand,
-        // Display metadata for the page header
-        gene_symbol: (window.currentGeneInfo?.symbol || window.currentGeneInfo?.displayLabel || ''),
-        cnn: guide.cnnEfficiency,
-        rnn: guide.rnnEfficiency,
-        gc: guide.gcContent,
-        region_type: guide.regionType || '',
-        exon_id: guide.exonId || '',
-        cached_results: JSON.stringify(guide.offTargets || []),
-        primers: JSON.stringify(guide.primers || null)
-    };
-
-    console.log('Opening off-target page with:', {
-        pam: guide.pam,
-        spacer: guide.spacer,
-        strand: guide.strand,
-        position: guide.genomicPosition
-    });
-    
-    for (const [key, value] of Object.entries(fields)) {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = key;
-        input.value = value;
-        form.appendChild(input);
-    }
-    
-    document.body.appendChild(form);
-    form.submit();
-    document.body.removeChild(form);
-}
-
-function showPrimers(idx) {
-    const guide = window.allGuides[idx];
-    if (!guide || !guide.primers) return;
-
-    // Handle both old format (object) and new format (list)
-    let p = guide.primers;
-    if (Array.isArray(p)) {
-        p = p[0]; // Show top ranked primer in popup
-    }
-
-    document.getElementById('modalPrimerLeft').textContent = p.left;
-    document.getElementById('modalPrimerRight').textContent = p.right;
-    document.getElementById('modalPrimerLeftTm').textContent = p.left_tm;
-    document.getElementById('modalPrimerRightTm').textContent = p.right_tm;
-    document.getElementById('modalPrimerProduct').textContent = p.product_size + ' bp';
-
-    document.getElementById('primerModal').style.display = 'flex';
-}
 
 function closePrimerModal() {
     document.getElementById('primerModal').style.display = 'none';
@@ -3946,85 +4803,6 @@ window.onclick = function(event) {
     }
 }
 
-function renderPrimerTrack(svg, y, width, bpPerPx) {
-    const { primers, viewStart, viewEnd, genomicStart } = browserState;
-    if (!primers || primers.length === 0) return;
-
-    // Use top 5 primers
-    const primersToShow = Array.isArray(primers) ? primers.slice(0, 5) : [primers];
-    const trackH = 30;
-    
-    // Background
-    const totalH = primersToShow.length * trackH + 20;
-    const bg = createSVGElement('rect', { x: 0, y: y, width: width, height: totalH, fill: '#f8fafc', stroke: '#e2e8f0', 'stroke-width': 1 });
-    svg.appendChild(bg);
-    
-    const label = createSVGElement('text', { x: 10, y: y + 15, fill: '#475569', 'font-size': '11', 'font-weight': 'bold' });
-    label.textContent = 'Validation Primers';
-    svg.appendChild(label);
-    
-    // Render each pair
-    primersToShow.forEach((p, i) => {
-        const rowY = y + 25 + (i * trackH);
-        
-        // Coordinates: Primer3 [rel_start, len]
-        // We need to map relative to sequence start (0)
-        // browserState.sequence is the context.
-        // browserState.genomicStart is the start of this context.
-        // viewStart is relative to this context (0-based).
-        
-        // Primer3 coordinates are relative to the input sequence (context).
-        // Left: [start, len]
-        const l_start = p.left_pos[0];
-        const l_len = p.left_pos[1];
-        
-        // Right: [start, len] (start is 5' on reverse strand)
-        const r_start = p.right_pos[0];
-        const r_len = p.right_pos[1];
-        
-        // Convert Right to 0-based forward coordinates (right-most base of binding site)
-        const r_end_idx = r_start + 1;
-        const r_start_idx = r_end_idx - r_len;
-        
-        // Render
-        const l_x = (l_start - viewStart) / bpPerPx;
-        const l_w = Math.max(3, l_len / bpPerPx);
-        
-        const r_x = (r_start_idx - viewStart) / bpPerPx;
-        const r_w = Math.max(3, r_len / bpPerPx);
-        
-        // Draw dashed line
-        if (r_x > l_x) {
-             const line = createSVGElement('line', {
-                x1: l_x + l_w, y1: rowY + 6,
-                x2: r_x, y2: rowY + 6,
-                stroke: '#cbd5e1', 'stroke-width': 1, 'stroke-dasharray': '3,3'
-            });
-            svg.appendChild(line);
-        }
-        
-        // Left Primer (Blue)
-        if (l_start + l_len >= viewStart && l_start <= viewEnd) {
-            const rect = createSVGElement('rect', {
-                x: l_x, y: rowY, width: l_w, height: 12, fill: '#3b82f6', rx: 2
-            });
-            svg.appendChild(rect);
-            const num = createSVGElement('text', {
-                x: 10, y: rowY + 10, fill: '#64748b', 'font-size': '10', 'font-weight': 'bold'
-            });
-            num.textContent = `#${p.rank}`;
-            svg.appendChild(num);
-        }
-        
-        // Right Primer (Pink)
-        if (r_end_idx >= viewStart && r_start_idx <= viewEnd) {
-            const rect = createSVGElement('rect', {
-                x: r_x, y: rowY, width: r_w, height: 12, fill: '#db2777', rx: 2
-            });
-            svg.appendChild(rect);
-        }
-    });
-}
 
 function initPrimerBrowser(sequence, targetStart, targetLen, primers, guideInfo = {}) {
     console.log('Initializing Primer Browser', { sequenceLen: sequence.length, targetStart, targetLen, primers, guideInfo });
@@ -4077,6 +4855,7 @@ function initPrimerBrowser(sequence, targetStart, targetLen, primers, guideInfo 
 
     // Setup browser state with all required properties
     browserState = {
+        mode: 'primer',
         sequence: sequence,
         primers: primers || [],
         geneEnd: sequence.length,
@@ -4270,8 +5049,7 @@ function renderPrimerView() {
     // Clear SVG
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    const svgRect = svg.getBoundingClientRect();
-    const width = svgRect.width;
+    const width = svgLayoutWidth(svg);
     const height = 350;
 
     // Safety check for zero width
@@ -4280,6 +5058,16 @@ function renderPrimerView() {
         requestAnimationFrame(() => renderPrimerView());
         return;
     }
+
+    // Same contract as renderSVG, which has always set this. Without a viewBox
+    // the drawing coordinates are absolute, so whenever the element's rendered
+    // width differs from `width` the picture is CUT rather than scaled. On
+    // screen the two always agree, so nothing showed; in print the stylesheet
+    // forces `width: 100%; height: auto` onto a 1000px canvas, and the browser
+    // graphic lost everything past the sheet. With the viewBox the same
+    // override scales the whole picture, exactly as on the results page.
+    // Screen rendering is unchanged: viewBox and element are the same ratio.
+    svg.setAttribute('viewBox', `0 0 ${Math.max(1, Math.round(width))} ${height}`);
 
     // Core calculation - this is the key to proper scaling
     const viewRange = viewEnd - viewStart;
@@ -4348,24 +5136,20 @@ function renderPrimerView() {
     });
     svg.appendChild(seqBg);
 
-    const seqLabel = createSVGElement('text', {
-        x: 10, y: seqY + 15,
-        fill: '#1f2937', 'font-size': '12', 'font-weight': 'bold'
-    });
-    seqLabel.textContent = 'SEQUENCE';
-    svg.appendChild(seqLabel);
-
     // Directionality indicators based on strand
     const guideStrandRaw = browserState.guideStrand || '+';
     const isReverseStrand = guideStrandRaw === '-' || guideStrandRaw === '-1' ||
                             guideStrandRaw === -1 || guideStrandRaw === 'minus' ||
                             String(guideStrandRaw).trim() === '-';
     
-    const leftLabel = createSVGElement('text', { x: 10, y: seqY + 43, fill: '#64748b', 'font-size': '11', 'font-weight': '800' });
+    // seqY+25, not seqY+43: the bars occupy seqY+28..48 and the letters use
+    // seqY+43, so these labels were being drawn on top of the sequence itself.
+    // Same spacing as the main browser's sequence track.
+    const leftLabel = createSVGElement('text', { x: 10, y: seqY + 25, fill: '#64748b', 'font-size': '10', 'font-weight': '800' });
     leftLabel.textContent = isReverseStrand ? "3'" : "5'";
     svg.appendChild(leftLabel);
 
-    const rightLabel = createSVGElement('text', { x: width - 10, y: seqY + 43, fill: '#64748b', 'font-size': '11', 'font-weight': '800', 'text-anchor': 'end' });
+    const rightLabel = createSVGElement('text', { x: width - 10, y: seqY + 25, fill: '#64748b', 'font-size': '10', 'font-weight': '800', 'text-anchor': 'end' });
     rightLabel.textContent = isReverseStrand ? "5'" : "3'";
     svg.appendChild(rightLabel);
 
@@ -4386,7 +5170,7 @@ function renderPrimerView() {
                 // Show letters when very zoomed in
                 const text = createSVGElement('text', {
                     x: baseX + baseWidth / 2,
-                    y: seqY + 40,
+                    y: seqY + 43,
                     fill: color,
                     'font-size': '14',
                     'font-weight': 'bold',
@@ -4398,7 +5182,7 @@ function renderPrimerView() {
             } else {
                 // Show colored bars
                 const bar = createSVGElement('rect', {
-                    x: baseX, y: seqY + 25,
+                    x: baseX, y: seqY + 28,
                     width: Math.max(1, baseWidth), height: 20,
                     fill: color
                 });
@@ -4416,13 +5200,6 @@ function renderPrimerView() {
         fill: '#fef2f2', stroke: '#fecaca', 'stroke-width': 1
     });
     svg.appendChild(targetBg);
-
-    const targetLabel = createSVGElement('text', {
-        x: 10, y: targetY + 15,
-        fill: '#991b1b', 'font-size': '12', 'font-weight': 'bold'
-    });
-    targetLabel.textContent = 'TARGET GUIDE';
-    svg.appendChild(targetLabel);
 
     // Draw target guide with PAM and Spacer separately (like results page)
     const pamLen = browserState.pamLen || 5;
@@ -4614,20 +5391,6 @@ function renderPrimerView() {
             const rightStart = right5Prime - rightLen + 1;  // leftmost position
             const rightEnd = right5Prime + 1;  // exclusive end (one past the rightmost base)
 
-            // Rank label (always visible at left edge)
-            const rankBg = createSVGElement('rect', {
-                x: 2, y: rowY + 2, width: 22, height: 14,
-                fill: '#d1d5db', rx: 3
-            });
-            svg.appendChild(rankBg);
-
-            const rankText = createSVGElement('text', {
-                x: 13, y: rowY + 13,
-                fill: '#374151', 'font-size': '10', 'font-weight': 'bold', 'text-anchor': 'middle'
-            });
-            rankText.textContent = `#${i + 1}`;
-            svg.appendChild(rankText);
-
             // Forward Primer (Blue)
             if (isVisible(leftStart, leftEnd)) {
                 const x = seqToX(leftStart);
@@ -4750,3 +5513,41 @@ renderSVG = function() {
         originalRenderSVG();
     }
 };
+
+// ---------------------------------------------------------------------------
+// PRINT CANVAS
+// The print stylesheet lays the page out on a canvas `--print-canvas` wide so
+// that a printout keeps the screen's proportions - see the "PRINT CANVAS - rev
+// 3" note in style.css for why that is the only way to scale text and vector
+// graphics by the same factor on paper. The screen's layout width depends on
+// the window, so it is measured here from the live document rather than
+// assumed; the stylesheet falls back to 1800px if this never runs.
+//
+// getBoundingClientRect is scaled by `zoom`, so dividing by uiScale() yields
+// the CSS layout width - the same measure svgLayoutWidth() uses, which is what
+// makes the SVG line up with the rest of the page.
+// ---------------------------------------------------------------------------
+(function setupPrintCanvas() {
+    if (typeof document === 'undefined' || !document.documentElement) return;
+    const apply = () => {
+        try {
+            const scale = (typeof uiScale === 'function' ? uiScale() : 1) || 1;
+            const w = Math.round(
+                document.documentElement.getBoundingClientRect().width / scale);
+            if (w > 0) {
+                document.documentElement.style.setProperty('--print-canvas', w + 'px');
+            }
+        } catch (e) {
+            /* the stylesheet's 1800px fallback covers this */
+        }
+    };
+    window.addEventListener('beforeprint', apply);
+    // Some engines fire only a print media-query change, not beforeprint.
+    if (window.matchMedia) {
+        const mq = window.matchMedia('print');
+        if (mq && mq.addEventListener) {
+            mq.addEventListener('change', (e) => { if (e.matches) apply(); });
+        }
+    }
+    apply();   // set it once up front too, in case neither event arrives
+})();

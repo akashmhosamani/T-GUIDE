@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 /* =====================================================
    NAVIGATION BAR - T-GUIDE (Inlined for reliability)
@@ -17,7 +16,7 @@
 }
 
 .nav-container {
-    min-width: 1200px;
+    min-width: 1000px;
     max-width: 1600px;
     margin: 0 auto;
     padding: 0 3rem;
@@ -92,7 +91,7 @@
    FIXED DESKTOP LAYOUT (Non-Responsive)
    ===================================================== */
 .container {
-    min-width: 1200px;
+    min-width: 1000px;
     max-width: 1600px;
     padding: 0 3rem;
     margin: 0 auto;
@@ -111,7 +110,7 @@
 }
 
 .footer-content {
-    min-width: 1200px;
+    min-width: 1000px;
     max-width: 1600px;
     margin: 0 auto;
     padding: 0 3rem;
@@ -220,11 +219,11 @@
 
 /* Navbar - Keep desktop style always */
 .navbar {
-    min-width: 1200px;
+    min-width: 1000px;
 }
 
 .nav-container {
-    min-width: 1200px;
+    min-width: 1000px;
     max-width: 1600px;
     margin: 0 auto;
     padding: 0 3rem;
@@ -243,6 +242,12 @@
    ===================================================== */
 
 :root {
+    /* UI scale - see GLOBAL UI SCALE at the end of this file. Every viewport
+       unit used for layout is divided by this, because CSS `zoom` scales
+       lengths but NOT vw/vh: without the division, edge-to-edge containers
+       come out short by exactly this factor and pull away from the window. */
+    --ui-scale: 0.8;
+
     /* Primary Palette - Navy Blue */
     --primary: #1e3a5f;
     /* Navy - Main brand color */
@@ -366,7 +371,7 @@ body {
         radial-gradient(ellipse at 50% 100%, rgba(30, 58, 95, 0.08) 0%, transparent 50%),
         linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
     background-attachment: fixed;
-    min-height: 100vh;
+    min-height: calc(100vh / var(--ui-scale));
     padding-top: 56px;
     /* Navbar height */
     -webkit-font-smoothing: antialiased;
@@ -376,7 +381,7 @@ body {
    LAYOUT
    ===================================================== */
 .container {
-    min-width: 1200px;
+    min-width: 1000px;
     max-width: 1600px;
     padding: 0 3rem;
     margin: 0 auto;
@@ -593,6 +598,26 @@ body {
     font-size: 0.8rem;
     color: var(--text-secondary);
     line-height: 1.3;
+}
+
+/* The gene's other names. Quieter than the description, and kept to one
+   line: rice genes can carry half a dozen aliases and the dropdown shows
+   eight of them at once. */
+.autocomplete-item .gene-syn {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Only drawn when the match came from an alias (CKX2/Gn1a); muted so the
+   two names stay readable as separate names. */
+.autocomplete-item .gene-alias-sep {
+    color: var(--text-muted);
+    font-weight: 400;
+    padding: 0 1px;
 }
 
 .autocomplete-loading {
@@ -1219,7 +1244,7 @@ h1 {
 .gene-info h2 {
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--primary);
     margin: 0;
 }
 
@@ -1384,22 +1409,6 @@ h1 {
     box-shadow: var(--shadow-md);
 }
 
-.browser-legend {
-    display: flex;
-    gap: var(--space-4);
-    justify-content: center;
-    padding: var(--space-2) 0;
-    flex-wrap: wrap;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-}
-
 .legend-box {
     display: inline-block;
     border-radius: 2px;
@@ -1410,13 +1419,6 @@ h1 {
    ===================================================== */
 .guides-section {
     background: var(--bg-card);
-}
-
-.guides-section .section-header {
-    padding: 1rem 1.5rem !important;
-    background: var(--bg-card);
-    border-bottom: 1px solid var(--border-light);
-    margin-bottom: 0;
 }
 
 .view-toggle {
@@ -1857,7 +1859,7 @@ h1 {
     border-radius: var(--radius-lg);
     width: 100%;
     max-width: 900px;
-    max-height: 85vh;
+    max-height: calc(85vh / var(--ui-scale));
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-md);
@@ -2022,7 +2024,7 @@ h1 {
     }
 
     .container {
-    min-width: 1200px;
+    min-width: 1000px;
     max-width: 1600px;
     padding: 0 3rem;
     margin: 0 auto;
@@ -2090,7 +2092,7 @@ h1 {
     border-radius: var(--radius-lg);
     width: 100%;
     max-width: 950px;
-    max-height: 85vh;
+    max-height: calc(85vh / var(--ui-scale));
     display: flex;
     flex-direction: column;
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
@@ -2245,28 +2247,6 @@ h1 {
     border-color: var(--primary);
     background: #f1f5f9;
     box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.2);
-}
-
-/* =====================================================
-   BROWSER LEGEND
-   ===================================================== */
-.browser-legend {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 0.75rem 1rem;
-    background: var(--bg-section);
-    border-top: 1px solid var(--border-light);
-    flex-wrap: wrap;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.8125rem;
-    color: var(--text-secondary);
 }
 
 .legend-box {
@@ -3107,7 +3087,7 @@ html, body {
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
-    min-width: 1200px !important;
+    min-width: 1000px !important;
     display: block !important;
     overflow-x: auto !important;
     background-color: #f8fafc !important;
@@ -3118,7 +3098,7 @@ html, body {
 .team-section, 
 .team-hero {
     padding-top: 100px !important;
-    min-width: 1200px !important;
+    min-width: 1000px !important;
     max-width: 1600px !important; 
     margin-left: auto !important;
     margin-right: auto !important;
@@ -3216,7 +3196,7 @@ body {
 .nav-container {
     width: 100% !important;
     max-width: 1600px !important;
-    min-width: 1200px !important;
+    min-width: 1000px !important;
     margin: 0 auto !important;
     height: 100% !important;
     display: flex !important;
@@ -3229,7 +3209,7 @@ body {
 /* Main Content Containers: Centered */
 .container, .team-section, .team-hero {
     max-width: 1600px !important;
-    min-width: 1200px !important;
+    min-width: 1000px !important;
     margin: 0 auto !important;
     padding: 40px 2rem !important; /* Padding for breathing room below navbar */
     display: block !important;
@@ -3252,7 +3232,7 @@ body {
 /* Footer Content: Centered box inside dark bar */
 .footer-content {
     max-width: 1600px !important;
-    min-width: 1200px !important;
+    min-width: 1000px !important;
     margin: 0 auto !important;
     display: flex !important;
     flex-direction: row !important;
@@ -3283,22 +3263,63 @@ body {
     text-align: center;
 }
 
-.mm-0, .mm-0-bg { background-color: #dcfce7; color: #166534; } /* Success/High */
-.mm-1, .mm-1-bg { background-color: #fef9c3; color: #854d0e; } /* Warning/Medium */
-.mm-2, .mm-2-bg { background-color: #ffedd5; color: #9a3412; } /* Warning/Low */
-.mm-3, .mm-3-bg { background-color: #fee2e2; color: #991b1b; } /* Danger/Very Low */
+/* Results-table mismatch columns: ONE neutral tint for all six.
+   They used to run green -> yellow -> orange -> red for MM0-MM3 with MM4/MM5
+   left grey, which was wrong twice over. The class is picked from the COLUMN
+   index, not the cell's value (`mm-cell mm-${mm}-bg`), so a guide with 376
+   perfect-match off-target sites still showed its MM0 count on green - the
+   worst possible guide wearing the "good" colour. And colouring by mismatch
+   count contradicts the tool's own criterion: where a mismatch falls matters
+   more than how many there are, which is why sites are ordered by distance
+   from the TAM and flagged on the 12 nt seed. The six columns are tinted as
+   one block so they still read as a group; the numbers carry the meaning. */
+.mm-0-bg, .mm-1-bg, .mm-2-bg,
+.mm-3-bg, .mm-4-bg, .mm-5-bg { background-color: #f8fafc; color: #334155; }
+
+/* The per-site badges on the guide detail page keep their own scale - there the
+   number is the label for one site, not a column heading. */
+.mm-0 { background-color: #dcfce7; color: #166534; }
+.mm-1 { background-color: #fef9c3; color: #854d0e; }
+.mm-2 { background-color: #ffedd5; color: #9a3412; }
+.mm-3 { background-color: #fee2e2; color: #991b1b; }
+.mm-4 { background-color: #f1f5f9; color: #475569; }
+.mm-5 { background-color: #f8fafc; color: #64748b; }
+
+/* Six mismatch columns have to fit beside everything else, so keep them tight
+   and stop the headers wrapping. */
+.guides-table th.mm-header {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    white-space: nowrap;
+    text-align: center;
+}
+.guides-table td.mm-cell { padding-left: 6px; padding-right: 6px; min-width: 30px; }
 
 .mm-cell {
     text-align: center;
     font-weight: 500;
 }
 
+/* Results-table header. This rule carries !important, so it also overrode the
+   .group-header background further up - every header cell came out #f8fafc,
+   the same tone as the body rows and the mismatch columns, which is why the
+   header read as unstyled. Tinted towards the navy used across the site, with
+   the group row a shade deeper so the two header tiers separate, and both
+   clearly above the #f8fafc mismatch cells. */
 .guides-table th {
-    background-color: #f8fafc !important;
-    color: #475569 !important;
+    background-color: #1e3a5f !important;   /* --primary, the site navy */
+    color: #ffffff !important;
     padding: 12px 10px !important;
-    border-bottom: 2px solid #e2e8f0 !important;
+    border-bottom: 2px solid #16304f !important;
     vertical-align: middle !important;
+}
+
+/* The upper tier: "Efficiency" and "Off-targets (Mismatches)". Needs its own
+   !important to beat the rule above. */
+.guides-table th.group-header {
+    background-color: #16304f !important;   /* a shade deeper than the row below */
+    color: #ffffff !important;
+    border-bottom: 1px solid #2c4a73 !important;
 }
 
 .guides-table td {
@@ -3323,7 +3344,7 @@ body {
 }
 
 .guides-table thead tr {
-    background-color: #f8fafc !important;
+    background-color: #1e3a5f !important;
 }
 
 /* =====================================================
@@ -3348,11 +3369,14 @@ body {
    ===================================================== */
 .container:has(#results),
 .container.wide-container {
-    /* Take essentially the full viewport width — only a tiny
-       gutter on each side so the cards don't touch the edge. */
-    max-width: calc(100vw - 0.5rem) !important;
-    padding-left: 0.25rem !important;
-    padding-right: 0.25rem !important;
+    /* Take essentially the full viewport width, with a side gutter below. */
+    max-width: calc(100vw / var(--ui-scale) - 0.5rem) !important;
+    /* Side gutter for the cards. Was 0.25rem, which through the UI scale was
+       about 6 visual px and read as the cards touching the window edge. This
+       is deliberately wider than the navbar's 2rem so the cards sit clearly
+       inside the window; it is the one number to tune for this page. */
+    padding-left: 3.5rem !important;
+    padding-right: 3.5rem !important;
 }
 
 /* =====================================================
@@ -3377,13 +3401,13 @@ body {
    ===================================================== */
 .nav-container,
 .footer-content {
-    max-width: calc(100vw - 1rem) !important;
+    max-width: calc(100vw / var(--ui-scale) - 1rem) !important;
 }
 
 .container:not(:has(#results)):not(.wide-container),
 .team-section,
 .team-hero {
-    max-width: min(2000px, calc(100vw - 1rem)) !important;
+    max-width: min(2000px, calc(100vw / var(--ui-scale) - 1rem)) !important;
 }
 
 /* =====================================================
@@ -3443,9 +3467,22 @@ body {
 /* The results header used to share a bottom-border with
    the next section; now that they're separate cards, drop
    that border. */
+/* The summary card is filled with a light BLUE - a visible colour rather than
+   the near-white tint tried first, which read as faded - with a slightly deeper
+   blue edge so the border does not look grey against it. Nothing dark, so it
+   still sits under the navy table header. !important is needed because the card
+   rule above forces `background: var(--bg-card)` (white) and `border` as a
+   shorthand; that override is also why this card never showed the
+   `--bg-section` its own base rule asks for. Text stays dark: navy reads
+   9.4:1 here and --text-secondary 6.2:1, but --text-muted would be 4.0:1, under
+   the 4.5 floor for small text, which is why the description is nudged darker
+   below. */
 .results-section > .results-header {
-    border-bottom: 1px solid var(--border-light) !important;
+    background: #dbeafe !important;
+    border: 1px solid #bfd7f5 !important;
 }
+
+.results-header .gene-info p { color: var(--text-secondary); }
 
 /* The genome-browser section had a bottom-border to
    separate it from the table below. As its own card it
@@ -3585,7 +3622,7 @@ body:has(> footer.footer),
 body:has(> .footer) {
     display: flex !important;
     flex-direction: column !important;
-    min-height: 100vh !important;
+    min-height: calc(100vh / var(--ui-scale)) !important;
     /* border-box so the 56px navbar padding-top counts INSIDE
        the 100vh min-height instead of stacking on top of it
        (otherwise the page is taller than the viewport by 56px
@@ -3615,11 +3652,15 @@ body > footer.footer {
     /* Edge-to-edge, matching the tool/results page (.container:has(#results)).
        The /offtargets (primer + off-target) page only carries .wide-container,
        not #results, so without this it was being capped narrow here. */
-    max-width: calc(100vw - 0.5rem) !important;
+    max-width: calc(100vw / var(--ui-scale) - 0.5rem) !important;
     min-width: 0 !important;
     width: 100% !important;
-    padding-left: 0.25rem !important;
-    padding-right: 0.25rem !important;
+    /* Side gutter for the cards. Was 0.25rem, which through the UI scale was
+       about 6 visual px and read as the cards touching the window edge. This
+       is deliberately wider than the navbar's 2rem so the cards sit clearly
+       inside the window; it is the one number to tune for this page. */
+    padding-left: 3.5rem !important;
+    padding-right: 3.5rem !important;
     margin-left: auto !important;
     margin-right: auto !important;
     box-sizing: border-box !important;
@@ -3642,3 +3683,425 @@ body > footer.footer {
     box-sizing: border-box !important;
 }
 
+
+
+/* ------------------------------------------------------------------ */
+/* Printing. Added 2026-11-11: printing the results page clipped the  */
+/* genome browser and dropped every background colour, so the guide   */
+/* fills, exon shading and mismatch cells came out blank.             */
+/* ------------------------------------------------------------------ */
+
+
+/* Minimal track key, shown inline in the browser's button row. Swatches only -
+   the drawing conventions are documented in docs.html, not repeated on screen. */
+.browser-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.85rem;
+    margin-left: auto;
+    margin-right: 0.85rem;
+    font-size: 0.68rem;
+    color: var(--text-muted, #64748b);
+    white-space: nowrap;
+}
+.browser-key span { display: inline-flex; align-items: center; gap: 0.25rem; }
+.browser-key i { display: inline-block; border-radius: 2px; flex: 0 0 auto; }
+.browser-key .k-cds    { width: 14px; height: 8px; background: #3b82f6; border: 1px solid #2563eb; }
+.browser-key .k-utr    { width: 14px; height: 4px; background: #3b82f6; border: 1px solid #2563eb; }
+.browser-key .k-intron { width: 15px; height: 2px; background: #f87171; border-radius: 0; }
+.browser-key .k-guide  { width: 14px; height: 8px; background: #ef4444; border: 1px solid #dc2626; }
+@media (max-width: 900px) { .browser-key { display: none; } }
+
+/* =====================================================
+   GLOBAL UI SCALE
+   -----------------------------------------------------
+   The layout is built for a large desktop monitor. On a
+   roughly 1000-1200px viewport it filled the window edge
+   to edge and had to be scrolled, which read as
+   "oversized" at the browser's default 100% zoom, while
+   80% looked right.
+
+   Scaling the root to 0.8 is the same mechanism the
+   browser's own 80% zoom uses, so it reproduces that look
+   on every page at once and hands the layout 1.25x more
+   CSS pixels to lay out in. A viewer's own browser zoom
+   still composes with this, so they can scale further in
+   either direction.
+
+   Printing is excluded: the print rules already shrink
+   type to fit the page, and scaling again would make the
+   output too small.
+   ===================================================== */
+html {
+    zoom: var(--ui-scale);
+}
+
+/* =====================================================
+   RESULTS-PAGE BLUE-TEAL THEME
+   -----------------------------------------------------
+   Supplied palette, applied to the RESULTS PAGE ONLY as
+   instructed - the nav bar, the page background and the
+   other pages are deliberately untouched, even though
+   the brief also lists them.
+
+   Nothing biological is recoloured: the genome browser's
+   SVG is drawn in JavaScript (DNA bases, exon/UTR/intron
+   blocks, strand arrows, spacer marks) and none of it is
+   touched here, only the panel around it. No layout,
+   spacing, structure or text is changed.
+
+   Declared as variables so the palette lives in one
+   place; they are referenced only by the scoped rules
+   below, so defining them changes nothing elsewhere.
+   ===================================================== */
+:root {
+    --rp-bg-secondary:   #EDF3F9;
+    --rp-card:           #FFFFFF;
+    --rp-navy:           #23466B;   /* structure: table header, guide count */
+    --rp-button:         #3478C8;   /* primary action */
+    --rp-button-hover:   #2D68B0;
+    --rp-teal:           #16A39A;
+    --rp-text:           #25364A;
+    --rp-text-muted:     #64748B;
+    --rp-border:         #DFE7EF;
+    --rp-row-alt:        #F4F7FB;
+    --rp-row-hover:      #EAF3FC;
+    --rp-success:        #15966B;
+    --rp-btn-light:      #EDF2F7;
+    --rp-btn-light-hover:#DDE7F2;
+}
+
+/* --- gene summary card: white, navy title, navy count panel --- */
+.results-section > .results-header {
+    background: var(--rp-card) !important;
+    border: 1px solid var(--rp-border) !important;
+}
+.results-header .gene-info h2 { color: var(--rp-navy); }
+.results-header .gene-info p,
+.results-header .stat,
+.results-header .stat strong { color: var(--rp-text-muted); }
+/* --- compact two-row summary -------------------------------------------
+   Row 1: gene symbol, its description, then the guide count, all on one
+   line. Row 2: the species/locus/length/strand chips. This halves the
+   card's height compared with the big number parked on the right.
+
+   The stats live INSIDE .gene-info in the markup, so `display: contents`
+   promotes that wrapper's three children to grid items of .results-header
+   and the two rows can be laid out without touching the HTML. */
+.results-header {
+    display: grid !important;
+    grid-template-columns: auto auto auto 1fr;
+    grid-template-areas:
+        "name desc count ."
+        "stats stats stats stats";
+    align-items: baseline;
+    gap: 0.45rem 0.6rem;
+    justify-content: start;
+}
+.results-header .gene-info { display: contents; }
+.results-header .gene-info h2 { grid-area: name; }
+.results-header .gene-info p { grid-area: desc; margin: 0; min-width: 0; }
+.results-header .guide-count { grid-area: count; justify-self: start; }
+.results-header .stats { grid-area: stats; margin: 0; }
+
+/* the count, now an inline chip rather than a tall block */
+.results-header .guide-count {
+    background: var(--rp-navy);
+    border-radius: 999px;
+    padding: 2px 11px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    text-align: left;
+    min-width: 0;
+    white-space: nowrap;
+}
+.results-header .count-number { color: #ffffff; font-size: 0.9rem; line-height: 1.4; }
+.results-header .count-label { color: #c8d6e5; font-size: 0.62rem; letter-spacing: 0.04em; }
+
+/* the metadata as plain coloured text - no pill, border or background, so the
+   line reads as part of the card rather than as four controls.
+
+   Each item takes its own colour, picked to clear 4.5:1 on the white card as
+   11-12px text AND to sit well away from the card's ordinary dark text. A first
+   attempt used slate and navy for two of them; both were within ~40 RGB units
+   of the normal text, so those items simply looked uncoloured. The palette's own
+   teal (#16A39A) is 3.12:1 on white and its primary blue exactly 4.5:1, so both
+   are deepened. The colours are
+   decorative only - every item still carries its visible "Species:" / "Locus:"
+   label, so nothing is conveyed by colour alone.
+
+   Targeted by the field id rather than by position, so reordering the markup
+   cannot mismatch the colours. */
+.results-header .stats { display: flex; flex-wrap: wrap; gap: 0.2rem 1.15rem; }
+.results-header .stat {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    font-size: 0.78rem;
+}
+.results-header .stat strong { font-weight: 600; color: inherit; }
+
+.results-header .stat:has(#species)    { color: #2A6FB8; }   /* blue    5.2:1 */
+.results-header .stat:has(#chromosome) { color: #0E7A73; }   /* teal    5.2:1 */
+.results-header .stat:has(#location)   { color: #7A5BA6; }   /* violet  5.4:1 */
+.results-header .stat:has(#strand)     { color: #A0562B; }   /* bronze  5.4:1 */
+
+/* --- genome browser panel: frame only --- */
+.results-section > .genome-browser-section {
+    background: var(--rp-card) !important;
+    border: 1px solid var(--rp-border) !important;
+}
+
+/* --- guide results table --- */
+.guides-table th,
+.guides-table thead tr { background-color: var(--rp-navy) !important; }
+.guides-table th {
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+/* The two header tiers share one colour; a white-alpha hairline separates them,
+   since a light border would be invisible on navy. */
+.guides-table th.group-header {
+    background-color: var(--rp-navy) !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+.guides-table td { color: var(--rp-text); border-bottom: 1px solid var(--rp-border); }
+.guides-table tbody tr:nth-child(even) { background: var(--rp-row-alt); }
+.guides-table tbody tr:hover { background: var(--rp-row-hover); }
+/* The mismatch columns inherit the row, so striping and hover read across the
+   whole row instead of the block sitting lighter on alternate rows. */
+.mm-0-bg, .mm-1-bg, .mm-2-bg,
+.mm-3-bg, .mm-4-bg, .mm-5-bg { background-color: transparent; color: var(--rp-text); }
+
+/* --- buttons inside the results area --- */
+.results-section .quick-btn {
+    background: var(--rp-btn-light);
+    color: var(--rp-navy);
+    border: 1px solid var(--rp-border);
+}
+.results-section .quick-btn:hover {
+    background: var(--rp-btn-light-hover);
+    color: var(--rp-navy);
+}
+.guides-table .action-btn-primers {
+    background: var(--rp-btn-light) !important;
+    color: var(--rp-navy) !important;
+    border: 1px solid var(--rp-border) !important;
+    padding: 4px 10px !important;
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    min-width: 0 !important;
+}
+.guides-table .action-btn-primers:hover {
+    background: var(--rp-btn-light-hover) !important;
+    border-color: #C6D5E6 !important;
+    color: var(--rp-navy) !important;
+}
+
+/* --- region badges: exon reads as success, everything else neutral --- */
+.guides-table .location-exon,
+.guides-table .location-cds { background: #E6F6EF; color: var(--rp-success); }
+.guides-table .location-intron { background: var(--rp-bg-secondary); color: var(--rp-text-muted); }
+
+@media print {
+    /* PRINT: scale the page down, do not reflow it.
+       -----------------------------------------------------------------
+       The layout has a hard 1000px floor. A sheet gives ~717 px (A4) or
+       ~739 px (Letter) at 96dpi, so at full size it overflowed. Earlier
+       attempts released the floor and let cells wrap, which reflowed the
+       whole page into something that did not resemble the screen - and
+       once overflow was visible the table simply stretched its card, so
+       the last column and the genome browser spilled outside their
+       outlines.
+
+       `html { zoom: var(--ui-scale) }` already exists at the end of this
+       file, and `zoom` is a LAYOUT property, so it applies when printing.
+       Setting the scale to 0.7 here makes the 1000px layout occupy 700
+       device px: it fits the sheet AND keeps every proportion exactly as
+       on screen. Nothing else needs to move.
+
+       Printing with "Background graphics" enabled in the dialog is the
+       right setting; print-color-adjust below also asks for it, but the
+       dialog can still override. */
+    /* PRINT CANVAS
+       -----------------------------------------------------------------
+       `zoom` is not honoured by the print engine here, so no scaling
+       trick works - and worse, the container rule
+       `max-width: calc(100vw / var(--ui-scale) - 0.5rem)` DIVIDES by the
+       scale (it exists because `zoom` shrinks the result on screen). With
+       zoom ignored that division only inflates the box: on a 1047 px
+       landscape sheet it asked for 1301 px, which is why the table kept
+       getting wider and leaving the page the harder the scale was pushed.
+
+       So: no zoom, and no viewport maths. The canvas is pinned to a flat
+       1000 px - the same width the screen layout is built around, so the
+       proportions are the screen's - and every container fills it in
+       percentages. Landscape at a 6 mm margin gives 1077 px (A4) or
+       1011 px (Letter), both of which hold 1000 px with nothing to clip.
+
+       To match the on-screen SIZE as well as the proportions, set the
+       print dialog's scale to about 80%, or tick "Fit to printable area".
+       That is the one scaling the engine does apply reliably. */
+    /* PRINT CANVAS - rev 3, "the screen's photo"
+       -----------------------------------------------------------------
+       Rev 2 pinned the canvas to a flat 1000 px so it fitted a landscape
+       sheet at 100% dialog scale. That fits, but it is NOT the screen:
+       the screen lays this page out at ~1900 CSS px, so on a 1000 px
+       canvas every piece of TEXT occupies nearly twice the share of the
+       width it does on screen. Vector content made the mismatch obvious
+       - the genome browser has a viewBox, so it scaled down with the
+       canvas, while the tables beside it did not scale at all and came
+       out looking zoomed in next to a shrunken picture.
+
+       Nothing in CSS scales text and graphics together on paper: `zoom`
+       is the screen's mechanism and is not applied by this print engine,
+       and `transform: scale()` does not reflow pagination, so it would
+       cut multi-page content. The one uniform scale that works is the
+       print dialog's own ("Fit to printable area"), which scales the
+       whole page box, text and vectors alike.
+
+       So the canvas is now the SCREEN's layout width and the dialog does
+       the shrinking. `--print-canvas` is written by a `beforeprint`
+       listener in script.js, measured from the live document, so this is
+       the reader's actual window rather than an assumed size; 1800 px is
+       the fallback if that script did not run. Because the canvas now
+       matches the screen, every gutter, font size and ratio inside it is
+       already the screen's - nothing else needs adjusting.
+
+       REQUIRES, in the print dialog: Scale = "Fit to printable area"
+       (or ~55-60%), Layout = Landscape, Background graphics = on. At
+       100% the right-hand side is cut off, because the page box is then
+       wider than the sheet. */
+    :root { --ui-scale: 1; }
+
+    @page {
+        size: landscape;
+        margin: 6mm;
+    }
+
+    html, body {
+        width: var(--print-canvas, 1800px) !important;
+        min-width: var(--print-canvas, 1800px) !important;
+        max-width: var(--print-canvas, 1800px) !important;
+        overflow-x: visible !important;
+    }
+    .container, .container.wide-container,
+    .nav-container, .footer-content, .home-content, .team-hero {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    /* Keep the fills and shaded cells. Browsers strip backgrounds by default. */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+    }
+
+    /* The navbar is `position: fixed !important`. A fixed box is painted onto
+       every sheet, or over the content, and body reserves 56 px for it that
+       nothing then fills. */
+    .navbar { position: static !important; backdrop-filter: none !important; }
+    body { padding-top: 0 !important; }
+
+    /* A min-height in vh means "at least one PAGE tall" once the viewport IS a
+       page, which pads the document out and can add a whole blank sheet. */
+    body, body:has(> .footer), .home-shell { min-height: 0 !important; }
+
+    /* Sticky headers gain nothing on paper - thead already repeats on each page
+       through display: table-header-group - and can land out of position. */
+    .offtarget-table th, #otTable th, .docs-nav { position: static !important; }
+
+    /* Clipping is the quietest failure: on screen a scrollbar rescues the
+       overflow, on paper it is simply gone. */
+    .results-section,
+    .results-section > .results-header,
+    .results-section > .genome-browser-section,
+    .results-section > .guides-section,
+    .genome-browser-svg-container,
+    .table-container {
+        overflow: visible !important;
+    }
+
+    /* The browser is one picture: never split it across a page boundary. */
+    #browserContent, .genome-browser-svg-container, #genomeBrowser {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    #genomeBrowser { width: 100% !important; height: auto !important; }
+
+    /* The hover tooltip is absolutely positioned and would print detached from
+       whatever it was describing. Everything else in the interface is kept: a
+       printout of this page is used as a figure of the tool. */
+    .svg-tooltip { display: none !important; }
+
+    /* Let the results table break across pages but keep its header on each. */
+    .guides-table thead { display: table-header-group; }
+    .guides-table tr { break-inside: avoid; page-break-inside: avoid; }
+
+    /* Keep each card on one sheet where it fits.
+
+       `.table-card` is deliberately NOT in this list. It wraps the off-target
+       table, which runs to as many rows as the job produced (up to a thousand),
+       while a landscape sheet gives only 748 px of height - and the navbar,
+       guide line, browser card and primer card have already spent ~510 px of
+       it, leaving about nine rows' worth. A box that carries
+       `break-inside: avoid` and cannot fit the space left is not kept together:
+       the engine pushes it whole to the next sheet. So the property did not
+       prevent a split, it simply left the bottom third of page 1 blank and
+       began the table on page 2. Letting the card flow fills page 1 first;
+       `thead` still repeats on each sheet and no single row is ever cut,
+       because the row rule below keeps its own `avoid`. */
+    .results-header, .primer-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* The mismatch columns reserve 30 px each for a one or two digit number,
+       and the caveat line under "Efficiency" is `white-space: nowrap` at
+       0.64REM - rem, so no table font-size can touch it - holding a
+       two-column group open at ~174 px. Both are pure width with nothing to
+       show for it, so they are released on paper even though the type itself
+       is left at its designed size. */
+    .guides-table td.mm-cell { min-width: 0 !important; }
+    .guides-table th span { white-space: normal !important; }
+
+    /* ------------------------------------------------------------------
+       THE /offtargets PAGE (primers + off-target table)
+       The results page was fixed first. This page then printed wrongly for
+       three reasons of its own:
+
+       1. Its genome browser had no viewBox. `renderSVG` has always set one;
+          `renderPrimerView` did not, so the `width: 100%` above shrank the
+          ELEMENT while the drawing stayed at the screen's layout width and
+          the picture was cut, not scaled - roughly half of it lost, and the
+          bottom half too once `height: auto` dropped it to the SVG default.
+          Fixed in renderPrimerView; the override now has a ratio to work on.
+
+       2. The page's own <style> block sits AFTER this file's <link>, so at
+          equal specificity IT wins. Its `.table-card { overflow: hidden }`
+          therefore beat any plain rule here and clipped whatever left the
+          card once `.table-container` was released to `visible`. Hence the
+          !important below - the same reason the primer header rules carry it.
+
+       3. Its 3.5rem side gutter used to be reduced here, because on the
+          old flat 1000 px canvas it ate 11% of the sheet. With the canvas
+          now equal to the screen's own width that gutter is once again
+          exactly the proportion it is on screen, so the override has been
+          removed - keeping it would make this page print UNLIKE the
+          screen, which is the whole point of rev 3 above. */
+    .table-card, .primer-section, .browser-container {
+        overflow: visible !important;
+    }
+    .primer-table thead, #otTable thead { display: table-header-group; }
+    .primer-table tr, #otTable tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
