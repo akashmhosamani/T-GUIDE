@@ -14,7 +14,7 @@ their own licence rather than a copy made by us.
 
 | | |
 |---|---|
-| Paper | Marquart KF, Mathis N, Mollaysa A, *et al.* Effective genome editing with an enhanced ISDra2 TnpB system and deep learning-predicted ωRNAs. *Nat Methods* 2024;21:2092-2109. |
+| Paper | Marquart KF, Mathis N, Mollaysa A, *et al.* Effective genome editing with an enhanced ISDra2 TnpB system and deep learning-predicted ωRNAs. *Nat Methods* 2024;21:2084-2093. |
 | DOI | [10.1038/s41592-024-02418-z](https://doi.org/10.1038/s41592-024-02418-z) |
 | Open access | https://pmc.ncbi.nlm.nih.gov/articles/PMC7617648/ |
 | Code | https://github.com/uzh-dqbm-cmi/Tnpb |

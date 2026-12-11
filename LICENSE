@@ -31,7 +31,7 @@ T-GUIDE integrates the TEEP efficiency-prediction model (CNN/RNN) developed by
 the University of Zurich (uzh-dqbm-cmi/Tnpb), which is distributed under its own
 separate, NON-COMMERCIAL academic license. The TEEP model is NOT included in
 this repository and is NOT covered by the MIT license above. Users must obtain
-it directly from the original authors (see docs/INSTALL.md) and comply with the
+it directly from the original authors (see ml/README.md) and comply with the
 TEEP license terms. If you use T-GUIDE, you must also cite the TEEP publication:
 
   Marquart et al. "Effective genome editing with an enhanced ISDra2 TnpB system

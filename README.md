@@ -375,7 +375,7 @@ is separate work:
 
 > Marquart KF, Mathis N, Mollaysa A, et al. Effective genome editing with
 > an enhanced ISDra2 TnpB system and deep learning-predicted ωRNAs.
-> *Nat Methods* 2024;21:2092-2109. doi:10.1038/s41592-024-02418-z
+> *Nat Methods* 2024;21:2084-2093. doi:10.1038/s41592-024-02418-z
 
 Cas-OFFinder:
 
