@@ -1,5 +1,4 @@
-
-
+import os
 def post_fork(server, worker):
     """
     Called just after a worker has been forked.
@@ -15,7 +14,7 @@ def post_fork(server, worker):
     except Exception as e:
         server.log.error("Failed to initialize job queue in worker %s: %s", worker.pid, str(e))
 
-bind = ["0.0.0.0:5010"]
+bind = ["0.0.0.0:%s" % os.environ.get("PORT", "5010")]
 workers = 1
 threads = 8
 timeout = 300

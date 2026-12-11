@@ -358,7 +358,9 @@ for key, data in GENOMES.items():
 # ============================================================
 
 # Backend API port
-BACKEND_PORT = 5010
+# Port the server listens on. Override with the PORT environment variable:
+#   PORT=8000 python backend.py
+BACKEND_PORT = int(os.environ.get('PORT', 5010))
 
 # Enable CORS (needed for local development)
 ENABLE_CORS = True
