@@ -104,20 +104,85 @@ with a different one; T-GUIDE serves its sequence and annotation from the local
 2bit instead. A `-` in the UCSC column means no matching assembly is available
 there, and the browser button is hidden for that genome.
 
-## Genomes not on this list
+## Adding your own genome
 
-Any assembly you have can be added - see *Adding your own genome* in the
-[README](README.md). FASTA is accepted: drop it in `genomes/` and it is
-converted on the next start. The 33 below are simply the ones the public
-instance ships with.
+The 33 above are only what the tool ships with. Any assembly you have can be
+added: four small edits and a restart.
+
+**1. Put the genome in `genomes/`.** FASTA is fine - `.fa`, `.fa.gz`, `.fasta`,
+`.fna` and similar are all accepted. Name it after the genome:
+
+    genomes/Vigna_mungo_v1.fa.gz
+
+It is converted to `Vigna_mungo_v1.2bit` on the next start, once, by the bundled
+pure-Python converter. The `file:` entry below may name either the FASTA or the
+`.2bit`; the tool reads the `.2bit` either way.
+
+**2. `config.py`** - add an entry just below the line `GENOMES = {`:
+
+```python
+    'Vigna_mungo_v1': {
+        'name': 'Black gram (Vigna mungo)',
+        'file': 'Vigna_mungo_v1.2bit',
+        'ensembl': 'vigna_mungo',
+        'chr_prefix': ''
+    },
+```
+
+**3. `static/js/script.js`** - the same facts, just below
+`const GENOME_CONFIG = {`:
+
+```javascript
+    'Vigna_mungo_v1': {
+        name: 'Black gram (Vigna mungo)',
+        ensembl: 'vigna_mungo',
+        api: ENSEMBL_API_MAIN,
+        file: 'Vigna_mungo_v1.2bit',
+        chr_prefix: ''
+    },
+```
+
+**4. `tool.html`** - one line, just below `<select id="genomeSelect" ...>`:
+
+```html
+<option value="Vigna_mungo_v1">Black gram (Vigna mungo)</option>
+```
+
+Restart the server. The genome is in the dropdown and off-target search works
+on it. The same key must appear in all three files, and `file:` must match the
+name in `genomes/`.
+
+#### The two fields worth understanding
+
+**`ensembl`** is the species name Ensembl uses, as listed at
+[rest.ensembl.org/info/species](https://rest.ensembl.org/info/species). With a
+correct name, gene-symbol search works for your genome straight away.
+
+If Ensembl has no entry for your assembly, set `'ensembl': None` in `config.py`
+and `ensembl: null` plus `local_only: true` in `script.js`. Guide design from a
+pasted sequence or coordinates then works normally, and gene-symbol search is
+simply off for that genome. The bundled rice blast genome is set up this way if
+you want a worked example.
+
+**`chr_prefix`** reconciles naming. Ensembl returns coordinates on `1`, `2`,
+`X`; some assemblies call the same sequences `chr1`, `chr2`, `chrX`. Use
+`'chr'` if your `.2bit` uses `chr` names and Ensembl does not, otherwise leave
+it empty. If a gene is found but the sequence looks wrong, check this first.
 
 ## Gene autocomplete (optional)
 
-The gene box offers suggestions from a CSV per genome in `static/downloads/`,
-listed in `GENOME_CSV` in `static/js/gene_search.js`. These are **not
-required**: typing a gene symbol or an Ensembl ID works without them, because
-the lookup itself goes to the Ensembl REST API. They only fill the dropdown.
+The dropdown's suggestions come from a CSV per genome in
+`static/downloads/`, registered in `GENOME_CSV` in
+`static/js/gene_search.js`. Columns are read by header name, so order does not
+matter and extra columns are ignored:
 
-The format is described under *Gene autocomplete for a new genome* in the
-[README](README.md). All 33 CSVs together come to about 84 MB and are not
-included here.
+    Gene_Symbol,Ensembl_ID,Chromosome,Start,End,Description,Synonyms
+    TP53,ENSG00000141510,17,7668402,7687550,tumor protein p53,P53|LFS1
+
+`Synonyms` is optional and pipe-separated; it is worth filling in, because many
+genes are commonly known by a name Ensembl does not use as the primary symbol
+(rice `OsCKX2` is stored as `Gn1a`, maize `tb1` as `TCP1`). `Strand` is also
+accepted for genomes with no Ensembl entry.
+
+Without a CSV the dropdown simply offers no suggestions for that genome.
+Typing a gene symbol or an Ensembl ID still works whenever `ensembl` is set.

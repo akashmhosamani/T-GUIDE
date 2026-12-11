@@ -1,8 +1,5 @@
 # T-GUIDE
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21487017.svg)](https://doi.org/10.5281/zenodo.21487017)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
 A web tool for designing TnpB guide RNAs. You give it a gene, a pasted
 sequence or an NCBI accession; it finds every TAM-flanked target on both
 strands, predicts editing efficiency, searches the whole genome for
@@ -16,19 +13,11 @@ catalogues and the efficiency model are downloaded separately, each with
 one command, so the repository stays small and you install only what you
 need. See [GENOMES.md](GENOMES.md) and [ml/README.md](ml/README.md).
 
-It ships the **tool interface alone**. The public site's home, documentation,
-gene-browser and team pages are not included, so what you get is the working
-application without our institutional pages. `/` serves the tool directly.
+It ships the tool interface only; `/` serves it directly.
 
-There is **no analytics, tracking or telemetry**: no visitor counter, no
-third-party scripts, nothing that reports on who is using it. The services it
-does contact are the ones the analysis needs - Ensembl and NCBI for sequence
-and annotation, UCSC for chromosome-name tables - plus one cosmetic exception:
-`static/css/style.css` begins with an `@import` of two Google Fonts, so each
-page load fetches them from `fonts.googleapis.com`. Nothing about the user's
-work is sent, but their IP address does reach Google. If you would rather it
-did not, delete that first line of `style.css`; the interface falls back to
-system fonts and is perfectly usable.
+There is **no analytics, tracking or telemetry** and no third-party requests.
+The only services contacted are the ones the analysis needs: Ensembl and NCBI
+for sequence and annotation, UCSC for chromosome-name tables.
 
 ## What it does
 
@@ -67,11 +56,10 @@ shortest path.
 
 ## Requirements
 
-- **Python 3.12** (3.10+ should work; 3.12.12 is what the live instance runs)
+- **Python 3.12** (3.10+ should work)
 - **Cas-OFFinder 2.4.1**, which needs an OpenCL runtime
-- `wget` and `curl`, for downloading genomes. `faToTwoBit` is optional:
-  `fasta_to_2bit.py` is a pure-Python replacement, and its output has
-  been checked byte-for-byte against faToTwoBit's.
+- `wget` and `curl`, for downloading genomes. `faToTwoBit` is optional -
+  `fasta_to_2bit.py` replaces it.
 - About 2 GB of disk for the application and virtual environment, plus
   whatever genomes you choose. One small genome is a few megabytes; all 33
   come to roughly 19 GB.
@@ -84,62 +72,13 @@ shortest path.
     git clone <this-repository> tguide
     cd tguide
 
-**Use conda for the environment.** You need it for Cas-OFFinder anyway, and the
-efficiency model needs a recent `libstdc++` that a plain `venv` does not
-provide - see the note below.
+**Use conda**, not `venv`: it is needed for Cas-OFFinder anyway, and the
+efficiency model needs a newer `libstdc++` than a plain `venv` provides
+([ml/README.md](ml/README.md) describes the symptom if you hit it).
 
     conda create -p ./env python=3.12
     conda activate ./env
     pip install -r requirements.txt
-
-A plain `venv` works for everything except the efficiency model:
-
-    python3 -m venv env
-    source env/bin/activate          # Windows: env\Scripts\activate
-    pip install -r requirements.txt
-
-#### Why conda, concretely
-
-The TEEP model imports `scipy` and `pandas`, whose compiled wheels need
-`CXXABI_1.3.15` / `GLIBCXX_3.4.29` from `libstdc++`. Distributions a few years
-old ship an older one - this project's own server has only `CXXABI_1.3.13` - and
-on such a system a `venv` install loads the tool fine but fails the moment it
-tries to score, logging:
-
-    Error importing TEEP model components: /lib64/libstdc++.so.6:
-    version `CXXABI_1.3.15' not found (required by .../scipy/...)
-
-The efficiency columns then show `-` while everything else works, which is easy
-to misread as "the weights are missing". A conda environment ships its own
-`libstdc++` and avoids this. If you are already committed to a `venv`, install
-a modern runtime beside it:
-
-    conda install -c conda-forge libstdcxx-ng
-
-and point the process at it with `LD_LIBRARY_PATH=/path/to/env/lib`.
-
-### Cas-OFFinder
-
-The off-target search is an external binary, not a Python package:
-
-    conda install -c bioconda cas-offinder
-
-Bioconda builds it for **linux-64, linux-aarch64, osx-64 and osx-arm64** -
-there is no Windows package.
-
-Version matters: T-GUIDE parses the **2.4.x** output format (seven columns,
-guide id last). Cas-OFFinder 3.x changed that format, so a 3.x binary will not
-be read correctly even though it runs. The conda package is 2.4.1, which is
-what you want.
-
-Or build it from https://github.com/snugel/cas-offinder. It needs an
-OpenCL runtime - `pocl` works on a CPU-only machine:
-
-    conda install -c conda-forge pocl
-
-T-GUIDE finds the binary automatically, looking in `env/bin`, then
-`$CONDA_PREFIX/bin`, then your `PATH`, then the usual conda locations. No
-configuration needed if it is in any of those.
 
 ### At least one genome
 
@@ -157,114 +96,17 @@ or skip it and use the bundled converter, which needs nothing extra:
 [GENOMES.md](GENOMES.md) lists all 33 download names. One file per genome is
 all that is needed; off-target search reads the assembly directly.
 
-## Adding your own genome
-
-T-GUIDE is not limited to the 33 assemblies in [GENOMES.md](GENOMES.md). Adding
-your own is three small edits and a restart - no build step, nothing generated.
-
-**1. Put the genome in `genomes/`.** A FASTA is fine - just name it after the
-genome and leave it there:
-
-    genomes/Vigna_mungo_v1.fa.gz
-
-`.fa`, `.fa.gz`, `.fasta`, `.fna` and a few other extensions are all accepted.
-On the next start T-GUIDE converts it to `Vigna_mungo_v1.2bit` once, prints a
-line saying so, and uses the `.2bit` from then on. It does not matter whether
-you write `'file': 'Vigna_mungo_v1.2bit'` or `'file': 'Vigna_mungo_v1.fa.gz'`
-in the config entry below - either spelling is converted and then read as
-`.2bit`. Nothing external is needed -
-the converter is pure Python and ships with the tool. You can also run it
-yourself if you prefer:
-
-    python fasta_to_2bit.py my_genome.fa.gz genomes/Vigna_mungo_v1.2bit
-
-Either way the `file:` entries below name the **`.2bit`**, because that is the
-format the tool reads: sequence lookup, primer design and the pasted-sequence
-locator all read its packed byte stream directly, which is what makes them
-fast. Converting is a one-time cost of a few seconds for a microbial genome and
-a few minutes for a large plant or animal one.
-
-**2. `config.py`** - add an entry just below the line `GENOMES = {`:
-
-```python
-    'Vigna_mungo_v1': {
-        'name': 'Black gram (Vigna mungo)',
-        'file': 'Vigna_mungo_v1.2bit',
-        'ensembl': 'vigna_mungo',
-        'chr_prefix': ''
-    },
-```
-
-**3. `static/js/script.js`** - the same facts, just below
-`const GENOME_CONFIG = {`:
-
-```javascript
-    'Vigna_mungo_v1': {
-        name: 'Black gram (Vigna mungo)',
-        ensembl: 'vigna_mungo',
-        api: ENSEMBL_API_MAIN,
-        file: 'Vigna_mungo_v1.2bit',
-        chr_prefix: ''
-    },
-```
-
-**4. `tool.html`** - one line, just below `<select id="genomeSelect" ...>`:
-
-```html
-<option value="Vigna_mungo_v1">Black gram (Vigna mungo)</option>
-```
-
-Restart the server. The genome is in the dropdown and off-target search works
-on it. The same key must appear in all three files, and `file:` must match the
-name in `genomes/`.
-
-### The two fields worth understanding
-
-**`ensembl`** is the species name Ensembl uses, as listed at
-[rest.ensembl.org/info/species](https://rest.ensembl.org/info/species). With a
-correct name, gene-symbol search works for your genome straight away.
-
-If Ensembl has no entry for your assembly, set `'ensembl': None` in `config.py`
-and `ensembl: null` plus `local_only: true` in `script.js`. Guide design from a
-pasted sequence or coordinates then works normally, and gene-symbol search is
-simply off for that genome. The bundled rice blast genome is set up this way if
-you want a worked example.
-
-**`chr_prefix`** reconciles naming. Ensembl returns coordinates on `1`, `2`,
-`X`; some assemblies call the same sequences `chr1`, `chr2`, `chrX`. Use
-`'chr'` if your `.2bit` uses `chr` names and Ensembl does not, otherwise leave
-it empty. If a gene is found but the sequence looks wrong, check this first.
-
-### Gene autocomplete for a new genome
-
-Optional. The dropdown's suggestions come from a CSV per genome in
-`static/downloads/`, registered in `GENOME_CSV` in
-`static/js/gene_search.js`. Columns are read by header name, so order does not
-matter and extra columns are ignored:
-
-    Gene_Symbol,Ensembl_ID,Chromosome,Start,End,Description,Synonyms
-    TP53,ENSG00000141510,17,7668402,7687550,tumor protein p53,P53|LFS1
-
-`Synonyms` is optional and pipe-separated; it is worth filling in, because many
-genes are commonly known by a name Ensembl does not use as the primary symbol
-(rice `OsCKX2` is stored as `Gn1a`, maize `tb1` as `TCP1`). `Strand` is also
-accepted for genomes with no Ensembl entry.
-
-Without a CSV the dropdown simply offers no suggestions for that genome.
-Typing a gene symbol or an Ensembl ID still works whenever `ensembl` is set.
-
 ### The efficiency model (optional)
 
-The CNN and RNN score columns need the published TEEP weights. Everything
-else - guides, TAMs, off-targets, primers, the browser - works without
-them. [ml/README.md](ml/README.md) explains where they come from and how
-to install them.
+The CNN and RNN score columns need the published TEEP weights, which are not
+bundled - see [ml/README.md](ml/README.md). Skip it and everything else still
+works: those two columns show `-` and nothing else changes.
 
-**If you skip this, everything else still works.** The server logs
-`TEEP model not installed` once and the CNN and RNN columns show **`-`** for
-every guide - a dash rather than 0.0, because a zero would be read as a real
-prediction of no activity. Guide identification, TAM matching,
-off-target search, primer design and the genome browser are unaffected.
+## Adding your own genome
+
+T-GUIDE is not limited to the 33 assemblies it knows about. Any genome you have
+as FASTA or `.2bit` can be registered with four small edits and a restart -
+see *Adding your own genome* in [GENOMES.md](GENOMES.md).
 
 ## Running it
 
@@ -285,22 +127,14 @@ Raise `threads` instead.
 
 ### Behind a web server
 
-Proxy your HTTPS virtual host to port 5010. Apache:
+Proxy your HTTPS virtual host to port 5010 and leave the port closed to the
+internet. Apache:
 
     ProxyPass        / http://127.0.0.1:5010/
     ProxyPassReverse / http://127.0.0.1:5010/
 
-Nginx:
-
-    location / {
-        proxy_pass http://127.0.0.1:5010;
-        proxy_set_header Host              $host;
-        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-Port 5010 does not need to be open to the internet; only the proxy has to
-reach it. There is no built-in rate limiting, so put that in the proxy if
+Nginx needs `proxy_pass http://127.0.0.1:5010;` plus the usual `Host` and
+`X-Forwarded-*` headers. There is no built-in rate limiting, so add it here if
 the instance is public.
 
 ### Off-target search covers every guide
@@ -320,7 +154,6 @@ All optional, and all off by default so that a fresh clone behaves sensibly:
 | `TGUIDE_CANONICAL_URL` | If set, GET/HEAD requests arriving with any other `Host` are redirected here. Use it to stop people reaching the app directly on its port and bypassing your proxy. Unset means no redirects. |
 | `TGUIDE_ALLOWED_HOSTS` | Extra `Host` values to serve directly when the above is set. |
 
-
 ### As a service
 
     [Unit]
@@ -337,9 +170,9 @@ All optional, and all off by default so that a fresh clone behaves sensibly:
     [Install]
     WantedBy=multi-user.target
 
-Gunicorn writes `backend.log` in the working directory and does not rotate
-it. On the live instance nine months of traffic came to 16 MB; add a
-`logrotate` rule with `copytruncate` if you would rather not watch it.
+Gunicorn writes `backend.log` in the working directory and does not rotate it -
+roughly 2 MB per million requests. Add a `logrotate` rule with `copytruncate`
+if you would rather not watch it grow.
 
 ## Layout
 
@@ -363,12 +196,6 @@ working directories, cleaned hourly after 48 hours) and `data/chromalias/`
 
 A manuscript describing T-GUIDE is under review; this section will carry
 the reference once it is published.
-
-The software itself is archived on Zenodo and citable directly:
-
-> Hosamani AM, et al. T-GUIDE: a web platform for TnpB guide RNA design,
-> off-target analysis and primer design. Zenodo.
-> doi:10.5281/zenodo.21487017
 
 If you use the efficiency scores, please also cite the TEEP model, which
 is separate work:
