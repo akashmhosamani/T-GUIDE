@@ -19,38 +19,19 @@ Ensembl and NCBI for sequence and annotation, and UCSC for chromosome names.
 
 ## What it does
 
-- **Three ways in.** A gene symbol or Ensembl ID, a pasted sequence, or an NCBI
-  accession - optionally a slice, as `NC_029263.1:20379823-20385975`. All three
-  give the same guides for the same locus.
-- **Guide identification.** Both strands, spacer 16-25 nt (20 by default),
-  across 51 curated TnpB orthologues covering 18 distinct TAMs.
-- **Efficiency prediction.** The published TEEP CNN and RNN scores, reported
-  separately. Not our model - see [ml/README.md](ml/README.md).
+- **Three ways in.** A gene symbol or Ensembl ID, a pasted sequence, or an NCBI accession - optionally a slice, as `NC_029263.1:20379823-20385975`. All three give the same guides for the same locus.
+- **Guide identification.** Spacer 16-25 nt (20 by default),across 51 curated TnpB orthologues TAMs.
+- **Efficiency prediction.** The published TEEP CNN and RNN scores, reported separately. Not our model - see [ml/README.md](ml/README.md).
 - **Off-target search.** Cas-OFFinder over the whole assembly, up to 5
-  mismatches, grouped by where the mismatches fall: 1-12 (seed, no tolerance),
-  13-15 (partial), 16+ (little effect).
+  mismatches.
 - **Primer design.** Primer3 pairs flanking each cut site.
-- **Annotation.** Each guide labelled exon, intron, UTR or intergenic, with a
-  gene-model view and a UCSC link where one exists.
+- **Annotation.** Each guide labelled with a gene-model view and a UCSC link where one exists.
 
-## Platform
-
-Cas-OFFinder is a C++ program needing an OpenCL runtime. It is the only
-non-Python piece, and the only reason platform matters.
-
-| | |
-|---|---|
-| **Linux** | Supported, and the only platform we test on. |
-| **macOS** | Expected to work. Untested by us. |
-| **Windows** | Not supported - bioconda has no Windows build of Cas-OFFinder, and gunicorn is POSIX-only. Use WSL2 or a container. |
 
 ## Requirements
 
 - **Python 3.12** (3.10+ should work)
 - **Cas-OFFinder 2.4.1** and an OpenCL runtime
-- `wget` and `curl` for downloading genomes
-- Disk: a few megabytes per small genome, about 19 GB for all 33. Large
-  assemblies need several GB of RAM during the off-target search.
 
 ## Installation
 
